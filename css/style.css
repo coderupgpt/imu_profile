@@ -1176,7 +1176,7 @@ body:not(.welcome-page) {
   max-width: 110px;
   padding: 4px 8px;
   color: var(--text);
-  background: #fff;
+  background: var(--panel);
   border: 1px solid var(--blue);
   border-radius: 8px;
   font: inherit;
@@ -1190,9 +1190,8 @@ body:not(.welcome-page) {
 
 .language-picker--floating {
   position: fixed;
-  top: 18px;
-  right: 20px;
-  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: 82px;
+  right: calc(16px + env(safe-area-inset-right, 0px));
   z-index: 1010;
 }
 
@@ -1768,25 +1767,36 @@ body:not(.welcome-page) {
   --shadow: 0 20px 60px rgba(194, 65, 12, 0.14);
 }
 
-/* THEME SELECTOR */
+/* FIXED SITE PREFERENCES */
+
+.site-controls {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 1010;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
 
 .theme-picker {
-  position: fixed;
-  top: 15px;
-  left: 20px;
-  z-index: 1000;
-  width: 95px;
+  width: 132px;
+  min-height: 36px;
   padding: 5px 8px;
-  font-size: 12px;
+  font: inherit;
+  font-size: 0.78rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
   color: var(--text);
   font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--shadow);
 }
-
 
 .theme-picker:focus-visible {
   outline: 3px solid var(--blue);
@@ -1794,10 +1804,129 @@ body:not(.welcome-page) {
 }
 
 @media (max-width: 520px) {
-  .theme-picker {
-    top: 58px;
-    right: 12px;
-    padding: 7px 10px;
-    font-size: 0.82rem;
+  .site-controls {
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    gap: 5px;
+    padding: 5px;
   }
+
+  .theme-picker {
+    width: 120px;
+    min-height: 36px;
+    padding: 5px 6px;
+    font-size: 0.74rem;
+  }
+
+  .language-picker-select {
+    max-width: 96px;
+  }
+}
+
+:root[data-theme="day"] {
+  --bg: #fbf7ed;
+  --panel: #fffdf7;
+  --panel2: #f3ead7;
+  --text: #29251d;
+  --muted: #625a4b;
+  --blue: #c26a12;
+  --cyan: #0f766e;
+  --line: rgba(120, 83, 33, 0.2);
+  --shadow: 0 20px 60px rgba(80, 57, 25, 0.12);
+}
+
+:root[data-theme="casual"] {
+  --bg: #fff3f8;
+  --panel: #fffafd;
+  --panel2: #ffe2ee;
+  --text: #39243b;
+  --muted: #705b73;
+  --blue: #db2777;
+  --cyan: #0891b2;
+  --line: rgba(190, 24, 93, 0.19);
+  --shadow: 0 20px 60px rgba(131, 24, 67, 0.14);
+}
+
+:root[data-theme="professional"] {
+  --bg: #edf2f7;
+  --panel: #f8fafc;
+  --panel2: #e2e8f0;
+  --text: #172033;
+  --muted: #475569;
+  --blue: #1d4ed8;
+  --cyan: #0f766e;
+  --line: rgba(30, 58, 95, 0.18);
+  --shadow: 0 20px 60px rgba(23, 42, 69, 0.12);
+}
+
+:root[data-theme="night"] {
+  --bg: #0d1424;
+  --panel: #172033;
+  --panel2: #202c42;
+  --text: #e5eaf2;
+  --muted: #b6c2d3;
+  --blue: #60a5fa;
+  --cyan: #5eead4;
+  --line: rgba(203, 213, 225, 0.16);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-theme="day"] body {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(251, 191, 36, 0.2), transparent 31%),
+    radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.18), transparent 33%),
+    linear-gradient(125deg, #fffdf7, #f8f1df 52%, #fff8f1),
+    url("../assets/skills-background.jpg") center / cover fixed;
+}
+
+:root[data-theme="professional"] body {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(59, 130, 246, 0.16), transparent 31%),
+    radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.12), transparent 33%),
+    linear-gradient(125deg, #f8fafc, #eaf0f6 52%, #f1f5f9),
+    url("../assets/skills-background.jpg") center / cover fixed;
+}
+
+:root[data-theme="casual"] body {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(244, 114, 182, 0.24), transparent 31%),
+    radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.2), transparent 33%),
+    linear-gradient(125deg, #fffafd, #fff0f6 52%, #edfbff),
+    url("../assets/skills-background.jpg") center / cover fixed;
+}
+
+:root[data-theme="night"] body {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.18), transparent 32%),
+    radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.15), transparent 34%),
+    linear-gradient(135deg, #0d1424, #111b2e 55%, #101827);
+}
+
+:root[data-theme="night"] .nav {
+  background: rgba(15, 23, 42, 0.92);
+}
+
+:root[data-theme="night"] .card,
+:root[data-theme="night"] .welcome-hero,
+:root[data-theme="night"] .calculator-game,
+:root[data-theme="night"] .game-detail-hero,
+:root[data-theme="night"] .empty {
+  background: var(--panel);
+}
+
+:root[data-theme="night"] .form input,
+:root[data-theme="night"] .form textarea,
+:root[data-theme="night"] .game-controls input,
+:root[data-theme="night"] .word-cell {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+:root[data-theme="night"] .nav-links {
+  background: var(--panel);
+}
+
+:root[data-theme="night"] .word-cell.is-found {
+  color: #dcfce7;
+  background: #166534;
 }

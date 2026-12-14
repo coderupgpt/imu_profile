@@ -215,14 +215,22 @@ const themeOptions = [
   { name: "Blue", value: "blue" },
   { name: "Green", value: "green" },
   { name: "Purple", value: "purple" },
-  { name: "Orange", value: "orange" }
+  { name: "Orange", value: "orange" },
+  { name: "Night mode", value: "night" },
+  { name: "Day mode", value: "day" },
+  { name: "Casual", value: "casual" },
+  { name: "Professional", value: "professional" }
 ];
 
-// Create theme selector
-const themePicker = document.createElement("select");
+// Keep the site preferences together and fixed while the page scrolls.
+const siteControls = document.createElement("div");
+siteControls.className = "site-controls";
+siteControls.setAttribute("role", "group");
+siteControls.setAttribute("aria-label", "Website preferences");
 
+const themePicker = document.createElement("select");
 themePicker.className = "theme-picker";
-themePicker.setAttribute("aria-label", "Choose website color theme");
+themePicker.setAttribute("aria-label", "Choose website theme");
 
 themeOptions.forEach((theme) => {
   const option = document.createElement("option");
@@ -263,8 +271,8 @@ themePicker.addEventListener("change", () => {
   applyTheme(themePicker.value);
 });
 
-// Add selector to website
-document.body.appendChild(themePicker);
+siteControls.appendChild(themePicker);
+document.body.appendChild(siteControls);
 
 // Load saved theme
 applyTheme(savedTheme);

@@ -1167,24 +1167,9 @@
   });
   languagePicker.appendChild(languageLabel);
   languagePicker.appendChild(languageSelect);
-  const navInner = document.querySelector(".nav-inner");
-  const navLinks = navInner && navInner.querySelector(".nav-links");
-  const contactLink = navLinks && navLinks.querySelector('a[href="contact.html"]');
-  const menuButton = navInner && navInner.querySelector(".menu-btn");
-  if (navInner && navLinks) {
-    const positionToggle = () => {
-      if (window.matchMedia("(max-width: 800px)").matches && menuButton) {
-        navInner.insertBefore(languagePicker, menuButton);
-      } else if (contactLink) {
-        navLinks.insertBefore(languagePicker, contactLink.nextSibling);
-      } else {
-        navLinks.appendChild(languagePicker);
-      }
-    };
-    positionToggle();
-    window.addEventListener("resize", positionToggle);
-  } else if (navInner) {
-    navInner.appendChild(languagePicker);
+  const siteControls = document.querySelector(".site-controls");
+  if (siteControls) {
+    siteControls.appendChild(languagePicker);
   } else {
     languagePicker.classList.add("language-picker--floating");
     document.body.appendChild(languagePicker);
