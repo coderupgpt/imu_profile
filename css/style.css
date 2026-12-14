@@ -1189,10 +1189,9 @@ body:not(.welcome-page) {
 }
 
 .language-picker--floating {
-  position: fixed;
-  bottom: 82px;
-  right: calc(16px + env(safe-area-inset-right, 0px));
-  z-index: 1010;
+  width: min(92%, 1100px);
+  justify-content: flex-end;
+  margin: 12px auto 0;
 }
 
 .first-page-tab {
@@ -1767,15 +1766,14 @@ body:not(.welcome-page) {
   --shadow: 0 20px 60px rgba(194, 65, 12, 0.14);
 }
 
-/* FIXED SITE PREFERENCES */
+/* TOP-OF-PAGE SITE PREFERENCES */
 
 .site-controls {
-  position: fixed;
-  right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-  z-index: 1010;
+  width: min(92%, 1100px);
+  margin: 12px auto 0;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 7px;
   padding: 6px;
   background: var(--panel);
@@ -1805,10 +1803,15 @@ body:not(.welcome-page) {
 
 @media (max-width: 520px) {
   .site-controls {
-    right: calc(10px + env(safe-area-inset-right, 0px));
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: 94%;
+    margin-top: 8px;
     gap: 5px;
     padding: 5px;
+  }
+
+  .language-picker--floating {
+    width: 94%;
+    margin-top: 8px;
   }
 
   .theme-picker {

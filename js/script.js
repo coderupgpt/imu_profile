@@ -222,7 +222,7 @@ const themeOptions = [
   { name: "Professional", value: "professional" }
 ];
 
-// Keep the site preferences together and fixed while the page scrolls.
+// Keep the site preferences together at the top of every page.
 const siteControls = document.createElement("div");
 siteControls.className = "site-controls";
 siteControls.setAttribute("role", "group");
@@ -272,7 +272,7 @@ themePicker.addEventListener("change", () => {
 });
 
 siteControls.appendChild(themePicker);
-document.body.appendChild(siteControls);
+document.body.insertBefore(siteControls, document.body.firstChild);
 
 // Load saved theme
 applyTheme(savedTheme);

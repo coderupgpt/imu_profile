@@ -1172,7 +1172,7 @@
     siteControls.appendChild(languagePicker);
   } else {
     languagePicker.classList.add("language-picker--floating");
-    document.body.appendChild(languagePicker);
+    document.body.insertBefore(languagePicker, document.body.firstChild);
   }
   languageSelect.addEventListener("change", () => {
     setLanguage(languageSelect.value, true);
