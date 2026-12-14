@@ -1727,7 +1727,7 @@ body:not(.welcome-page) {
 
 
 /* ===============================
-   4 COLOR THEMES
+   4 COLOR THEMES                         //14/12/2026
 ================================ */
 
 /* BLUE - Default */
@@ -1769,21 +1769,24 @@ body:not(.welcome-page) {
 }
 
 /* THEME SELECTOR */
+
 .theme-picker {
   position: fixed;
-  top: 62px;
-  right: 20px;
-  z-index: 100;
-  padding: 9px 14px;
+  top: 15px;
+  left: 20px;
+  z-index: 1000;
+  width: 95px;
+  padding: 5px 8px;
+  font-size: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--panel);
   color: var(--text);
-  font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow);
 }
+
 
 .theme-picker:focus-visible {
   outline: 3px solid var(--blue);
