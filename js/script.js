@@ -206,3 +206,65 @@ if (profileSearch && searchResults) {
   });
 }
 
+
+// ===============================
+// 4 COLOR THEME SWITCHER
+// ===============================
+
+const themeOptions = [
+  { name: "Blue", value: "blue" },
+  { name: "Green", value: "green" },
+  { name: "Purple", value: "purple" },
+  { name: "Orange", value: "orange" }
+];
+
+// Create theme selector
+const themePicker = document.createElement("select");
+
+themePicker.className = "theme-picker";
+themePicker.setAttribute("aria-label", "Choose website color theme");
+
+themeOptions.forEach((theme) => {
+  const option = document.createElement("option");
+  option.value = theme.value;
+  option.textContent = theme.name;
+  themePicker.appendChild(option);
+});
+
+// Get saved theme
+let savedTheme = "blue";
+
+try {
+  savedTheme = localStorage.getItem("portfolio-theme") || "blue";
+} catch (error) {
+  savedTheme = "blue";
+}
+
+// Apply theme
+function applyTheme(theme) {
+  const validTheme = themeOptions.some(
+    (option) => option.value === theme
+  );
+
+  const selectedTheme = validTheme ? theme : "blue";
+
+  document.documentElement.dataset.theme = selectedTheme;
+  themePicker.value = selectedTheme;
+
+  try {
+    localStorage.setItem("portfolio-theme", selectedTheme);
+  } catch (error) {
+    // Theme still works for the current page.
+  }
+}
+
+// Change theme when user selects an option
+themePicker.addEventListener("change", () => {
+  applyTheme(themePicker.value);
+});
+
+// Add selector to website
+document.body.appendChild(themePicker);
+
+// Load saved theme
+applyTheme(savedTheme);
