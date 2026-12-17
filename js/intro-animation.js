@@ -2,6 +2,15 @@ const introScreen = document.querySelector("[data-intro-screen]");
 
 if (introScreen) {
   const welcomeContent = document.querySelectorAll(".welcome-main, .footer");
+
+  if (introScreen.hidden) {
+    welcomeContent.forEach((element) => {
+      if ("inert" in element) {
+        element.inert = false;
+      }
+      element.removeAttribute("aria-hidden");
+    });
+  } else {
   const supportsInert = "inert" in document.createElement("div");
   const savedTabIndexes = [];
   const introSeenKey = "imran-portfolio-intro-seen";
@@ -75,5 +84,6 @@ if (introScreen) {
       // The intro still works if sessionStorage is unavailable.
     }
     introTimeout = window.setTimeout(finishIntro, 3000);
+  }
   }
 }

@@ -47,7 +47,7 @@ body {
       rgba(239, 246, 255, 0.82) 48%,
       rgba(255, 241, 248, 0.84)
     ),
-    url("../assets/skills-background.jpg") center / cover fixed;
+    url("../assets/skills-background-optimized.jpg") center / cover fixed;
   color: var(--text);
   font-family: "DM Sans", sans-serif;
   line-height: 1.65;
@@ -2019,7 +2019,7 @@ body:not(.welcome-page) {
     radial-gradient(circle at 12% 12%, rgba(251, 191, 36, 0.2), transparent 31%),
     radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.18), transparent 33%),
     linear-gradient(125deg, #fffdf7, #f8f1df 52%, #fff8f1),
-    url("../assets/skills-background.jpg") center / cover fixed;
+    url("../assets/skills-background-optimized.jpg") center / cover fixed;
 }
 
 :root[data-theme="professional"] body {
@@ -2027,7 +2027,7 @@ body:not(.welcome-page) {
     radial-gradient(circle at 12% 12%, rgba(59, 130, 246, 0.16), transparent 31%),
     radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.12), transparent 33%),
     linear-gradient(125deg, #f8fafc, #eaf0f6 52%, #f1f5f9),
-    url("../assets/skills-background.jpg") center / cover fixed;
+    url("../assets/skills-background-optimized.jpg") center / cover fixed;
 }
 
 :root[data-theme="casual"] body {
@@ -2035,7 +2035,7 @@ body:not(.welcome-page) {
     radial-gradient(circle at 12% 12%, rgba(244, 114, 182, 0.24), transparent 31%),
     radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.2), transparent 33%),
     linear-gradient(125deg, #fffafd, #fff0f6 52%, #edfbff),
-    url("../assets/skills-background.jpg") center / cover fixed;
+    url("../assets/skills-background-optimized.jpg") center / cover fixed;
 }
 
 :root[data-theme="night"] body {

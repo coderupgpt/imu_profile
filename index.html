@@ -7,6 +7,30 @@
   <title>Home | Imran Ahmad</title>
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
   <script>document.documentElement.classList.add("intro-pending");</script>
+  <script>
+    window.setTimeout(function () {
+      var unlockIntro = function () {
+        var intro = document.querySelector("[data-intro-screen]");
+        if (intro) {
+          intro.hidden = true;
+        }
+
+        document.documentElement.classList.remove("intro-pending");
+        document.querySelectorAll(".welcome-main, .footer").forEach(function (element) {
+          if ("inert" in element) {
+            element.inert = false;
+          }
+          element.removeAttribute("aria-hidden");
+        });
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", unlockIntro, { once: true });
+      } else {
+        unlockIntro();
+      }
+    }, 2500);
+  </script>
   <link rel="stylesheet" href="css/style.css">
 
   <meta name="google-site-verification"
