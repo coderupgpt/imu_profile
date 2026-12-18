@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Imran Ahmad Salesforce learning hub is coming soon.">
+  <meta name="description" content="Explore Salesforce Admin and Developer chapters, topics and practice scenarios by Imran Ahmad.">
   <title>Learn Salesforce | Imran Ahmad</title>
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css">
@@ -28,16 +28,75 @@
   </header>
 
   <main class="container learning-page">
-    <section class="page-hero learning-hero learning-coming-soon">
+    <section class="page-hero learning-hero">
       <div class="eyebrow">Salesforce learning hub</div>
-      <h1>Coming Soon</h1>
-      <p>
-        The complete Salesforce Admin and Developer learning experience is being prepared.
-        Chapters, practice questions and real-time scenarios will be available here soon.
-      </p>
-      <a class="btn primary" href="index.html#portfolio">Back to Portfolio</a>
+      <h1>Salesforce Roadmap</h1>
+      <p>Explore the complete syllabus in small folders. Open a folder, choose a topic, and study its answer in English or Hinglish.</p>
+      <div class="learning-overview" aria-label="Learning roadmap overview">
+        <div><strong id="learning-folder-count">54</strong><span>Folders</span></div>
+        <div><strong id="learning-topic-count">—</strong><span>Topics</span></div>
+        <div><strong id="learning-answer-count">50</strong><span>Sourced answers</span></div>
+      </div>
+    </section>
+
+    <div class="learning-control-panel">
+      <form id="learning-search" class="learning-search" role="search">
+        <label for="learning-query">Search roadmap</label>
+        <div class="learning-search-row">
+          <input id="learning-query" type="search" placeholder="Try “Apex”, “Flow”, “Security”..." aria-label="Search Salesforce learning resources">
+          <button class="btn primary" type="submit">Search</button>
+        </div>
+      </form>
+      <div class="learning-control-row">
+        <div class="learning-language-toggle" aria-label="Answer language">
+          <span>Answer language</span>
+          <div>
+            <button class="learning-language active" type="button" data-answer-language="english">English</button>
+            <button class="learning-language" type="button" data-answer-language="hinglish">Hinglish</button>
+          </div>
+        </div>
+        <div id="learning-search-meta" class="learning-search-meta" aria-live="polite"></div>
+      </div>
+      <div class="learning-toolbar">
+        <div class="learning-filter-group" aria-label="Filter Salesforce learning resources">
+          <button class="learning-filter active" type="button" data-track="all">All</button>
+          <button class="learning-filter" type="button" data-track="fundamentals">Fundamentals</button>
+          <button class="learning-filter" type="button" data-track="admin">Admin</button>
+          <button class="learning-filter" type="button" data-track="developer">Developer</button>
+          <button class="learning-filter" type="button" data-track="advanced">Advanced</button>
+          <button class="learning-filter" type="button" data-track="cloud">Clouds</button>
+          <button class="learning-filter" type="button" data-track="projects">Projects</button>
+          <button class="learning-filter" type="button" data-track="interview">Interview</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="learning-section">
+      <div class="learning-section-heading">
+        <h2>Roadmap folders</h2>
+        <p>Open one folder at a time. Tap a topic to read its answer.</p>
+      </div>
+      <div id="roadmap-results" class="roadmap-list"></div>
     </section>
   </main>
+
+  <div class="topic-image-modal" id="topic-image-modal" hidden>
+    <div class="topic-image-dialog" role="dialog" aria-modal="true" aria-labelledby="topic-image-title">
+      <button class="topic-image-close" type="button" id="topic-image-close" aria-label="Close topic image">×</button>
+      <p class="topic-image-eyebrow">Topic visual</p>
+      <h2 id="topic-image-title">Topic</h2>
+      <div id="topic-image-content" class="topic-image-content"></div>
+    </div>
+  </div>
+
+  <div class="topic-answer-modal" id="topic-answer-modal" hidden>
+    <div class="topic-answer-dialog" role="dialog" aria-modal="true" aria-labelledby="topic-answer-title">
+      <button class="topic-answer-close" type="button" id="topic-answer-close" aria-label="Close full answer">×</button>
+      <p class="topic-answer-eyebrow">Full topic answer</p>
+      <h2 id="topic-answer-title">Topic</h2>
+      <div id="topic-answer-content" class="topic-answer-modal-content"></div>
+    </div>
+  </div>
 
   <a class="btn secondary page-utility-tab first-page-tab" href="index.html#portfolio" aria-label="Go to the welcome page">
     <span aria-hidden="true">←</span> Welcome
@@ -48,5 +107,15 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/salesforce-roadmap.js"></script>
+  <script src="js/salesforce-topic-answers-batch1.js"></script>
+  <script src="js/salesforce-topic-details-batch1.js"></script>
+  <script src="js/salesforce-topic-details-batch2.js"></script>
+  <script src="js/salesforce-topic-details-batch3.js"></script>
+  <script src="js/salesforce-topic-details-batch4.js"></script>
+  <script src="js/salesforce-topic-details-batch5.js"></script>
+  <script src="js/salesforce-topic-details-remainder-static.js"></script>
+  <script src="js/salesforce-topic-range-status.js"></script>
+  <script src="js/salesforce-learning.js"></script>
 </body>
 </html>
