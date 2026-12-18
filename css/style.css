@@ -2405,7 +2405,7 @@ body:not(.welcome-page) {
 
 .roadmap-folder-content {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 18px;
   padding: 0 20px 20px;
   border-top: 1px solid var(--line);
@@ -2468,36 +2468,12 @@ body:not(.welcome-page) {
 }
 
 .topic-card {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 8px;
-  align-items: start;
+  width: 100%;
 }
 
 .topic-card .topic-answer {
   min-width: 0;
-}
-
-.topic-image-button {
-  min-height: 36px;
-  border: 1px solid rgba(37, 99, 235, 0.35);
-  border-radius: 9px;
-  background: #eff6ff;
-  color: #1d4ed8;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.76rem;
-  font-weight: 750;
-}
-
-.topic-card > .topic-image-button {
-  margin-top: 1px;
-}
-
-.topic-image-button-inline {
-  display: block;
-  margin-bottom: 12px;
-  padding: 7px 10px;
+  width: 100%;
 }
 
 .topic-answer {
@@ -2799,10 +2775,6 @@ body:not(.welcome-page) {
 
   .roadmap-topic-count {
     grid-column: 2;
-  }
-
-  .topic-card {
-    grid-template-columns: 64px minmax(0, 1fr);
   }
 
   .topic-detail-buttons {
