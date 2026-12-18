@@ -4942,17 +4942,17 @@ const salesforceTopicDetailsRemainderStatic = {
     ]
   },
   "workspace-api": {
-    "definition": "Workspace API is a Salesforce roadmap concept within “Salesforce UI & User Experience” / “Lightning UX”. It should be studied in the context of Salesforce setup, implementation, security, limits, or integration requirements.",
-    "realtime": "In a practical Salesforce scenario, Workspace API may be applied by a learner or administrator/developer to solve a business need within “Salesforce UI & User Experience”; validate exact behavior in the target Salesforce release and product license.",
+    "definition": "Workspace API is a Lightning Console JavaScript API for interacting with console workspaces. It allows console components to open, close, focus, refresh, or navigate console tabs and subtabs and work with workspace context.",
+    "realtime": "A support agent opens a Case subtab from a custom console component and focuses or refreshes it after the user completes an action.",
     "english": [
-      "Use Workspace API between Salesforce and a mock external system.",
-      "Test Workspace API for success, timeout, and retry.",
-      "Log request and response details safely with Workspace API."
+      "Open a Case record subtab from a custom console component.",
+      "Close or focus a tab after completing an action.",
+      "Refresh a related tab when underlying record data changes."
     ],
     "hinglish": [
-      "Use karein Workspace API between Salesforce and a mock external system.",
-      "Test karein Workspace API for success, timeout, and retry.",
-      "Log request and response details safely with Workspace API."
+      "Custom console component se Case record subtab open karein.",
+      "Action complete hone ke baad tab close ya focus karein.",
+      "Underlying record data change hone par related tab refresh karein."
     ]
   },
   "custom-tabs": {

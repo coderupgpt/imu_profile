@@ -2896,22 +2896,6 @@ const salesforceRoadmap = [
         ]
       }
     ]
-  },
-  {
-    "number": 54,
-    "title": "Salesforce Certifications",
-    "sections": [
-      {
-        "title": "Topics",
-        "topics": [
-          "[Salesforce Career Paths](https://trailhead.salesforce.com/career-path?utm_source=chatgpt.com) – Admin, Developer aur Architect learning paths.",
-          "[Developer Beginner Trail](https://trailhead.salesforce.com/content/learn/trails/force_com_dev_beginner?trk=public_profile_see-credential&utm_source=chatgpt.com) – Beginner developer roadmap.",
-          "[Developer Advanced Trail](https://trailhead.salesforce.com/content/learn/trails/force_com_dev_advanced?utm_source=chatgpt.com) – Advanced development.",
-          "[Salesforce Development Tools and Concepts](https://trailhead.salesforce.com/content/learn/trails/dive-deeper-into-salesforce-development-tools-and-concepts?utm_source=chatgpt.com) – VS Code, CLI, Apex aur DevOps.",
-          "[Official Apex Developer Documentation](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-intro-learning-apex.html?utm_source=chatgpt.com) – Apex reference and best practices."
-        ]
-      }
-    ]
   }
 ];
 

@@ -50,6 +50,8 @@ function topicDetailsMarkup(topic) {
     (window.salesforceTopicDetailsBatch3 || {})[canonicalTopic(topic)] ||
     (window.salesforceTopicDetailsBatch4 || {})[canonicalTopic(topic)] ||
     (window.salesforceTopicDetailsBatch5 || {})[canonicalTopic(topic)] ||
+    (window.salesforceTopicDetailsInterview || {})[canonicalTopic(topic)] ||
+    (window.salesforceTopicDetailsCurated || {})[canonicalTopic(topic)] ||
     (window.salesforceTopicDetailsRemainderStatic || {})[canonicalTopic(topic)] ||
     (window.salesforceTopicDetailsRemainder || {})[canonicalTopic(topic)];
   if (!detail) return "";
@@ -60,10 +62,6 @@ function topicDetailsMarkup(topic) {
       <details>
         <summary>Definition</summary>
         <p>${detail.definition}</p>
-      </details>
-      <details>
-        <summary>Real-time nature</summary>
-        <p>${detail.realtime}</p>
       </details>
       <details>
         <summary>3 Examples</summary>
