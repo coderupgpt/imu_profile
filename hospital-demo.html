@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Try a fictional, no-login interactive demo of the Rukhsar Hospital Management System.">
+  <title>Hospital System Demo | Imran Ahmad</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/hospital-demo.css">
+  <script defer src="js/hospital-demo.js"></script>
+</head>
+<body>
+  <header class="demo-topbar">
+    <a class="demo-brand" href="hospital-demo.html" aria-label="Rukhsar Hospital demo home">
+      <span class="demo-brand-mark" aria-hidden="true">+</span>
+      <span>
+        <strong>RUKHSAR HOSPITAL</strong>
+        <small>Hospital Management</small>
+      </span>
+    </a>
+    <div class="demo-topbar-actions">
+      <span class="demo-no-login">Interactive demo · No login</span>
+      <button class="demo-reset-button" type="button" data-reset-demo>Reset demo</button>
+      <a class="demo-back-link" href="projects.html">← Portfolio</a>
+    </div>
+  </header>
+
+  <main class="demo-shell" id="demo-app">
+    <section class="demo-intro">
+      <div>
+        <p class="demo-eyebrow">FICTIONAL SALESFORCE-STYLE ORG</p>
+        <h1>Hospital management demo</h1>
+        <p>Switch between the administrator’s full-control view and staff’s daily-work view.</p>
+      </div>
+      <span class="demo-org-badge"><span aria-hidden="true">●</span> Demo environment</span>
+    </section>
+
+    <section class="demo-role-picker" aria-label="Choose demo role">
+      <div class="demo-role-picker-controls" role="group" aria-label="Preview as admin or staff">
+        <span>Preview access as</span>
+        <button class="demo-role-button is-selected" type="button" data-role="admin" aria-pressed="true">Admin</button>
+        <button class="demo-role-button" type="button" data-role="staff" aria-pressed="false">Staff</button>
+      </div>
+      <p id="demo-role-summary" aria-live="polite">Admin preview: manage doctors, review all records and configure demo automation.</p>
+    </section>
+
+    <p class="demo-safety-note" role="note">
+      <strong>Safe demo:</strong> This is a browser-only simulation, not a connection to Salesforce.
+      It needs no account or password. Use fictional details only; demo changes reset when you refresh.
+      The Admin/Staff switch previews sample access and is not a real security control.
+    </p>
+
+    <nav class="demo-tabs" role="tablist" aria-label="Hospital demo sections">
+      <button id="tab-dashboard" class="demo-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-tab="dashboard">Dashboard</button>
+      <button id="tab-patients" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-patients" data-tab="patients" tabindex="-1">Patients</button>
+      <button id="tab-doctors" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-doctors" data-tab="doctors" tabindex="-1">Doctors</button>
+      <button id="tab-appointments" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-appointments" data-tab="appointments" tabindex="-1">Appointments</button>
+      <button id="tab-prescriptions" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-prescriptions" data-tab="prescriptions" data-admin-only="true" tabindex="-1">Prescriptions</button>
+      <button id="tab-billing" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-billing" data-tab="billing" tabindex="-1">Billing & Payments</button>
+      <button id="tab-admin" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-admin" data-tab="admin" data-admin-only="true" tabindex="-1">Admin setup</button>
+      <button id="tab-recycle" class="demo-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-recycle" data-tab="recycle" data-admin-only="true" tabindex="-1">Recycle Bin</button>
+    </nav>
+
+    <section id="panel-dashboard" class="demo-panel" role="tabpanel" aria-labelledby="tab-dashboard" data-panel="dashboard">
+      <div class="demo-panel-heading">
+        <div>
+          <h2>Hospital overview</h2>
+          <p>Sample activity in this demo session.</p>
+        </div>
+        <button class="demo-button demo-button-primary" type="button" data-create="appointment">＋ Book appointment</button>
+      </div>
+      <div class="demo-metrics">
+        <article class="demo-metric"><span>Total Patients</span><strong data-metric="patients">0</strong><small>Fictional records</small></article>
+        <article class="demo-metric"><span>Total Doctors</span><strong data-metric="doctors">0</strong><small>Demo roster</small></article>
+        <article class="demo-metric"><span>Today's Appointments</span><strong data-metric="today">0</strong><small>All statuses</small></article>
+        <article class="demo-metric"><span>All Appointments</span><strong data-metric="appointments">0</strong><small>All statuses</small></article>
+        <article class="demo-metric"><span>Pending Appointments</span><strong data-metric="pendingAppointments">0</strong><small>Awaiting visit</small></article>
+        <article class="demo-metric"><span>Completed Appointments</span><strong data-metric="completedAppointments">0</strong><small>Visit complete</small></article>
+        <article class="demo-metric"><span>Pending Bills</span><strong data-metric="pending">0</strong><small>Awaiting payment</small></article>
+        <article class="demo-metric"><span>Paid Payments</span><strong data-metric="paid">0</strong><small>Demo payments</small></article>
+        <article class="demo-metric" data-admin-only="true"><span>Revenue Report</span><strong data-metric="revenue">₹0</strong><small>Paid sample bills</small></article>
+      </div>
+      <div class="demo-card">
+        <div class="demo-card-heading">
+          <div><h3>Recent appointments</h3><p>Update a scheduled visit to see automatic billing.</p></div>
+          <button class="demo-button demo-button-secondary" type="button" data-tab-link="appointments">All appointments</button>
+        </div>
+        <div class="demo-table-wrap">
+          <table>
+            <thead><tr><th>Appointment</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="dashboard-appointments"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="demo-admin-dashboard" data-admin-only="true">
+        <div class="demo-card">
+          <div class="demo-card-heading"><div><h3>Recent bills</h3><p>Payment tracking overview.</p></div><button class="demo-button demo-button-secondary" type="button" data-tab-link="billing">All bills</button></div>
+          <div class="demo-table-wrap"><table><thead><tr><th>Billing record</th><th>Appointment</th><th>Total_Amounts</th><th>Payment status</th></tr></thead><tbody id="dashboard-bills"></tbody></table></div>
+        </div>
+        <div class="demo-card">
+          <div class="demo-card-heading"><div><h3>Recent prescriptions</h3><p>Visible to authorized users in this simulation.</p></div><button class="demo-button demo-button-secondary" type="button" data-tab-link="prescriptions">All prescriptions</button></div>
+          <div class="demo-table-wrap"><table><thead><tr><th>Patient</th><th>Medicine</th><th>Date</th></tr></thead><tbody id="dashboard-prescriptions"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-patients" class="demo-panel" role="tabpanel" aria-labelledby="tab-patients" data-panel="patients" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Patients</h2><p>Manage fictional patient details. Age is calculated from date of birth.</p></div>
+        <button class="demo-button demo-button-primary" type="button" data-create="patient">＋ New patient</button>
+      </div>
+      <div class="demo-card demo-table-wrap">
+        <table>
+          <thead><tr><th>Patient</th><th>Age · Patient_Age__c</th><th>DOB · DOB__c</th><th>Gender · Gender__c</th><th>Blood group · Blood_Group__c</th><th>Address · Address__c</th><th>Email · Email__c</th><th>Phone · Phone_Number__c</th><th>Registered · Registration_Date__c</th><th>Record ID</th><th>Actions</th></tr></thead>
+          <tbody id="patient-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-doctors" class="demo-panel" role="tabpanel" aria-labelledby="tab-doctors" data-panel="doctors" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Doctors</h2><p>Staff can view doctor profiles; only Admin can manage them.</p></div>
+        <button class="demo-button demo-button-primary" type="button" data-create="doctor" data-admin-only="true">＋ Add doctor</button>
+      </div>
+      <div class="demo-card demo-table-wrap">
+        <table>
+          <thead><tr><th>Doctor</th><th>Specialization · Specialization__c</th><th>Experience · Experience__c</th><th>Consultation fee · Consultation_Fee__c</th><th>Age · Age__c</th><th>VISA · VISA__c</th><th>Available · Available__c</th><th>Record ID</th><th>Actions</th></tr></thead>
+          <tbody id="doctor-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-appointments" class="demo-panel" role="tabpanel" aria-labelledby="tab-appointments" data-panel="appointments" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Appointments</h2><p>Admin and Staff can create and edit appointments. Past dates are blocked.</p></div>
+        <button class="demo-button demo-button-primary" type="button" data-create="appointment">＋ Book appointment</button>
+      </div>
+      <div class="demo-card demo-table-wrap">
+        <table>
+          <thead><tr><th>Name · Name</th><th>Patient · Patient__c</th><th>Doctor · Doctor__c</th><th>Date · Appointment_Date__c</th><th>Time · Appointment_Time__c</th><th>Status · Status__c</th><th>Reason · Reason__c</th><th>Consultation · Consultation_Fee__c</th><th>Actions</th></tr></thead>
+          <tbody id="appointment-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-prescriptions" class="demo-panel" role="tabpanel" aria-labelledby="tab-prescriptions" data-panel="prescriptions" data-admin-only="true" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Prescriptions</h2><p>Admin and authorized users can manage prescription records.</p></div>
+        <button class="demo-button demo-button-primary" type="button" data-create="prescription">＋ New prescription</button>
+      </div>
+      <p class="demo-inline-warning">Training placeholders only — this demo is not for medical use.</p>
+      <div class="demo-card demo-table-wrap">
+        <table>
+          <thead><tr><th>Appointment · Appointments__c</th><th>Patient</th><th>Doctor</th><th>Medicine · Medicine_Name__c</th><th>Dosage · Dosage__c</th><th>Duration · Duration__c</th><th>Instructions · Instructions__c</th><th>Date · Prescription_Date__c</th><th>Actions</th></tr></thead>
+          <tbody id="prescription-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-billing" class="demo-panel" role="tabpanel" aria-labelledby="tab-billing" data-panel="billing" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Billing & payments</h2><p>Admin manages charges; Staff can only mark a pending bill as paid.</p></div>
+        <button class="demo-button demo-button-primary" type="button" data-create="bill" data-admin-only="true">＋ Create bill</button>
+      </div>
+      <div class="demo-card demo-table-wrap">
+        <table>
+          <thead><tr><th>Name · Name</th><th>Appointment · Appointment__c</th><th>Consultation · Consultation_Fee__c</th><th>Medicine · Medicine_Charges__c</th><th>Other · Other_Charges__c</th><th>Payment date · Payment_Date__c</th><th>Status · Payment_Status__c</th><th>Total · Total_Amounts</th><th>Actions</th></tr></thead>
+          <tbody id="billing-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-admin" class="demo-panel" role="tabpanel" aria-labelledby="tab-admin" data-panel="admin" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Administrator control center</h2><p>Full record controls, permissions and system automation overview.</p></div>
+      </div>
+      <div class="demo-card demo-admin-table-wrap">
+        <h3>Object permissions preview</h3>
+        <table class="demo-permission-table">
+          <thead><tr><th>Object</th><th>Admin</th><th>Staff</th></tr></thead>
+          <tbody>
+            <tr><th>Patient</th><td>Create · Read · Edit · Delete</td><td>Create · Read · Edit</td></tr>
+            <tr><th>Doctor</th><td>Create · Read · Edit · Delete</td><td>Read only</td></tr>
+            <tr><th>Appointment</th><td>Create · Read · Edit · Delete</td><td>Create · Read · Edit</td></tr>
+            <tr><th>Billing</th><td>Create · Read · Edit · Delete</td><td>Read · Mark Paid only</td></tr>
+            <tr><th>Prescription</th><td>Create · Read · Edit · Delete</td><td>No access configured</td></tr>
+          </tbody>
+        </table>
+        <p class="demo-permission-note">The Staff preview combines receptionist, appointment and billing tasks. Real Salesforce access also depends on record sharing and page configuration. View All and Modify All are disabled in this example.</p>
+      </div>
+      <div class="demo-admin-grid">
+        <article class="demo-card demo-admin-setting">
+          <div><h3>Recycle Bin and undelete</h3><p>Deleted demo records appear in the Admin-only Recycle Bin and can be restored. Salesforce Undelete is a restore operation, not a separate CRUD permission.</p></div>
+          <button class="demo-button demo-button-secondary" type="button" data-tab-link="recycle">Open Recycle Bin</button>
+        </article>
+        <article class="demo-card demo-access-card">
+          <h3>System configuration</h3>
+          <p>Manage staff access using assigned Salesforce profiles and permission sets. This preview illustrates permissions; it does not change real Salesforce users.</p>
+        </article>
+      </div>
+      <div class="demo-card demo-admin-table-wrap">
+        <h3>Automation and calculations</h3>
+        <table class="demo-permission-table">
+          <thead><tr><th>Automation</th><th>Demo behavior</th></tr></thead>
+          <tbody>
+            <tr><th>Apex Trigger</th><td>Completing an appointment creates its billing record.</td></tr>
+            <tr><th>Salesforce Flow</th><td>Appointment confirmation and billing workflow are represented in the demo.</td></tr>
+            <tr><th>Formula Fields</th><td>Patient_Age__c is calculated from DOB__c; Total_Amounts is calculated from consultation, medicine and other charges.</td></tr>
+            <tr><th>Validation Rule</th><td>Prevents creating or moving an appointment to a past date.</td></tr>
+            <tr><th>Lightning Web Components</th><td>Interactive dashboard and record views are simulated in this page.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-recycle" class="demo-panel" role="tabpanel" aria-labelledby="tab-recycle" data-panel="recycle" data-admin-only="true" hidden>
+      <div class="demo-panel-heading">
+        <div><h2>Recycle Bin</h2><p>Restore an Admin-deleted fictional record.</p></div>
+      </div>
+      <div class="demo-card demo-table-wrap">
+        <table><thead><tr><th>Record type</th><th>Record</th><th>Deleted</th><th>Action</th></tr></thead><tbody id="recycle-rows"></tbody></table>
+      </div>
+      <p class="demo-permission-note">In Salesforce, restore availability depends on record state, retention and assigned access. Undelete is not a separate CRUD checkbox.</p>
+    </section>
+
+    <p class="demo-toast" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <dialog class="demo-dialog" id="delete-confirm-dialog" aria-labelledby="delete-dialog-title">
+    <div class="demo-dialog-heading">
+      <h2 id="delete-dialog-title">Move record to Recycle Bin?</h2>
+      <button class="demo-icon-button" type="button" data-cancel-delete aria-label="Close dialog">×</button>
+    </div>
+    <p id="delete-dialog-message">This fictional record can be restored from the Admin Recycle Bin.</p>
+    <div class="demo-dialog-actions">
+      <button class="demo-button demo-button-secondary" type="button" data-cancel-delete>Cancel</button>
+      <button class="demo-button demo-button-danger" type="button" data-confirm-delete>Move to Recycle Bin</button>
+    </div>
+  </dialog>
+
+  <dialog class="demo-dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <form id="record-form">
+      <div class="demo-dialog-heading">
+        <h2 id="dialog-title">Create record</h2>
+        <button class="demo-icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <p id="form-description" class="demo-form-description"></p>
+      <div id="record-fields" class="demo-form-fields"></div>
+      <div id="bill-total-preview" class="demo-bill-preview" hidden>
+        <span>Calculated Total_Amounts</span><output id="bill-total-value">₹0</output>
+      </div>
+      <div class="demo-dialog-actions">
+        <button class="demo-button demo-button-secondary" type="button" data-close-dialog>Cancel</button>
+        <button id="save-record-button" class="demo-button demo-button-primary" type="submit">Save demo record</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
