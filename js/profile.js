@@ -10,6 +10,7 @@ const profile = {
     LinkedIn: "https://www.linkedin.com/in/imran-ahmad-b0053b3a2",
     Instagram: "https://www.instagram.com/imranidrisi__?gwpx=Z3gwOWV4Y2xwMXQ2.",
     Facebook: "https://www.facebook.com/share/1DuvKqxREQ/",
-    Trailhead: "https://www.salesforce.com/trailblazer/imranahmad9161"
+    Trailhead: "https://www.salesforce.com/trailblazer/imranahmad9161",
+    YouTube: "https://www.youtube.com/channel/UCl7DFcoaIFd1N20d_7Hlsyw"
   }
 };
