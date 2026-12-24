@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Templates for you — Resume Studio</title>
+    <style>
+      :root {
+        --ink: #182235;
+        --muted: #68758b;
+        --brand: #635bff;
+        --line: #e5e9f2;
+        --bg: #f5f7fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px max(4vw, 18px);
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font-size: 19px;
+        font-weight: 850;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--brand);
+      }
+      .back,
+      .use {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-weight: 700;
+      }
+      .back {
+        background: #f0efff;
+        color: #4f46e5;
+      }
+      .hero {
+        padding: 35px max(4vw, 18px) 25px;
+        background: linear-gradient(115deg, #171d3a, #343080 65%, #6b62ff);
+        color: #fff;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.15;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 760px;
+        color: #e0e1ff;
+      }
+      .content {
+        max-width: 1480px;
+        margin: auto;
+        padding: 22px max(4vw, 18px) 56px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        padding: 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .toolbar input,
+      .toolbar select {
+        min-height: 40px;
+        padding: 8px 11px;
+        border: 1px solid #dce2ed;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .toolbar input {
+        flex: 1;
+        min-width: 210px;
+      }
+      .summary {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card {
+        min-width: 0;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 5px 20px #1b275008;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px #1b27501a;
+      }
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 8px;
+        margin: 0 0 9px;
+      }
+      .card-meta strong {
+        display: block;
+        font-size: 13px;
+      }
+      .card-meta small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .badge {
+        flex: 0 0 auto;
+        padding: 3px 7px;
+        color: #5149df;
+        background: #f0efff;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 750;
+      }
+      .mock-sheet {
+        --accent: #344b70;
+        --soft: #eaf0f7;
+        position: relative;
+        overflow: hidden;
+        height: 190px;
+        margin-bottom: 10px;
+        padding: 16px 15px;
+        background: #fff;
+        border: 1px solid #e4e8f0;
+        box-shadow: 0 3px 10px #1b27500d;
+        color: #263044;
+      }
+      .mock-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 35px;
+      }
+      .mock-photo {
+        display: block;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .mock-header b {
+        display: block;
+        color: var(--accent);
+        font-size: 11px;
+        line-height: 1.2;
+      }
+      .mock-header small {
+        display: block;
+        margin-top: 3px;
+        color: #6b7280;
+        font-size: 8px;
+      }
+      .mock-contact {
+        width: 75%;
+        height: 3px;
+        margin: 8px 0 10px;
+        background: #dce2ed;
+        border-radius: 4px;
+      }
+      .mock-section {
+        margin: 7px 0;
+      }
+      .mock-section b {
+        display: block;
+        width: 40%;
+        margin-bottom: 4px;
+        color: var(--accent);
+        font-size: 7px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+      .mock-section i {
+        display: block;
+        height: 3px;
+        margin: 3px 0;
+        background: #dfe4ec;
+        border-radius: 4px;
+      }
+      .mock-section i:nth-child(2) {
+        width: 93%;
+      }
+      .mock-section i:nth-child(3) {
+        width: 76%;
+      }
+      .mock-section i:nth-child(4) {
+        width: 86%;
+      }
+      .mock-photo-free .mock-header {
+        min-height: 35px;
+      }
+      .mock-photo-free .mock-photo {
+        display: none;
+      }
+      .mock-sheet[data-layout="1"] {
+        border-top: 5px solid var(--accent);
+      }
+      .mock-sheet[data-layout="2"] {
+        border-left: 7px solid var(--accent);
+      }
+      .mock-sheet[data-layout="3"] .mock-header {
+        padding: 7px;
+        background: var(--soft);
+      }
+      .mock-sheet[data-layout="4"] {
+        text-align: center;
+      }
+      .mock-sheet[data-layout="4"] .mock-header {
+        justify-content: center;
+      }
+      .mock-sheet[data-layout="5"] {
+        background: linear-gradient(90deg, var(--soft) 0 26%, #fff 26%);
+      }
+      .mock-sheet[data-layout="6"] {
+        border: 2px solid var(--accent);
+        outline: 4px solid var(--soft);
+        outline-offset: -9px;
+      }
+      .mock-sheet[data-layout="7"] .mock-section {
+        border-left: 2px solid var(--accent);
+        padding-left: 6px;
+      }
+      .mock-sheet[data-layout="8"] .mock-header {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 6px;
+      }
+      .mock-sheet[data-layout="9"] {
+        font-family: Georgia, serif;
+      }
+      .mock-sheet[data-layout="10"] {
+        border-radius: 0 20px 0 20px;
+      }
+      .mock-sheet[data-layout="11"] {
+        background: linear-gradient(180deg, var(--accent) 0 27%, #fff 27%);
+      }
+      .mock-sheet[data-layout="11"] .mock-header b,
+      .mock-sheet[data-layout="11"] .mock-header small {
+        color: #fff;
+      }
+      .mock-sheet[data-layout="12"] {
+        border-bottom: 5px solid var(--accent);
+      }
+      .mock-sheet[data-layout="13"] .mock-section b {
+        background: var(--soft);
+        padding: 3px;
+      }
+      .mock-sheet[data-layout="14"] .mock-contact {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .mock-sheet[data-layout="15"] {
+        border-top: 2px double var(--accent);
+        border-bottom: 2px double var(--accent);
+      }
+      .mock-sheet[data-layout="16"] .mock-header {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+      }
+      .mock-sheet[data-layout="17"] {
+        background: linear-gradient(90deg, var(--accent) 0 8px, #fff 8px);
+      }
+      .mock-sheet[data-layout="18"] .mock-section {
+        border-top: 1px dotted var(--accent);
+        padding-top: 4px;
+      }
+      .mock-sheet[data-layout="19"] {
+        border-radius: 20px;
+      }
+      .mock-sheet[data-layout="20"] .mock-header {
+        border-bottom: 1px dashed var(--accent);
+        padding-bottom: 6px;
+      }
+      .mock-sheet[data-variant="2"] {
+        padding-top: 0;
+      }
+      .mock-sheet[data-variant="2"] .mock-header {
+        margin: 0 -15px 8px;
+        padding: 8px;
+        background: var(--accent);
+      }
+      .mock-sheet[data-variant="2"] .mock-header b,
+      .mock-sheet[data-variant="2"] .mock-header small {
+        color: #fff;
+      }
+      .mock-sheet[data-variant="3"] {
+        border-left: 7px solid var(--accent);
+        padding-left: 24px;
+      }
+      .mock-sheet[data-variant="3"] .mock-section {
+        border-left: 2px solid var(--accent);
+        padding-left: 5px;
+      }
+      .mock-sheet[data-variant="4"] .mock-header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .mock-sheet[data-variant="4"] .mock-photo {
+        width: 42px;
+        height: 42px;
+      }
+      .mock-sheet[data-variant="5"] {
+        border-top: 3px double var(--accent);
+        border-bottom: 3px double var(--accent);
+        outline: 3px double var(--accent);
+        outline-offset: -8px;
+        padding: 22px;
+      }
+      .mock-sheet[data-variant="5"] .mock-section b {
+        border-bottom: 1px solid var(--accent);
+      }
+      .mock-sheet[data-variant="6"] {
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0 7px,
+          var(--soft) 7px 31%,
+          #fff 31%
+        );
+      }
+      .mock-sheet[data-variant="6"] .mock-header {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+      }
+      .mock-sheet[data-variant="6"] .mock-section {
+        padding-left: 8px;
+      }
+      .use {
+        width: 100%;
+        color: #fff;
+        background: var(--brand);
+        font-size: 12px;
+      }
+      .empty {
+        display: none;
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+      }
+      @media (max-width: 1050px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .card {
+          padding: 8px;
+        }
+        .mock-sheet {
+          height: 170px;
+          padding: 12px;
+        }
+        .summary {
+          width: 100%;
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Resume<span>Studio</span></div>
+      <button
+        class="back"
+        type="button"
+        onclick="window.location.href = 'index.html'"
+      >
+        ← Back to editor
+      </button>
+    </header>
+    <section class="hero">
+      <h1>Templates for you</h1>
+      <p>
+        Browse 120 individually styled resume demos with distinct layouts,
+        visual treatments, and colors. Choose one to load its sample details
+        into the editor, replace them with yours, and save your finished resume
+        as a PDF.
+      </p>
+    </section>
+    <main class="content">
+      <div class="toolbar">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search role, layout, or demo number..."
+          oninput="filterDemos()"
+        />
+        <select id="photoFilter" onchange="filterDemos()">
+          <option value="all">Photo and no-photo</option>
+          <option value="photo">Photo-ready</option>
+          <option value="no">No-photo</option>
+        </select>
+        <select id="layoutFilter" onchange="filterDemos()">
+          <option value="all">All layouts</option>
+        </select>
+        <select id="variantFilter" onchange="filterDemos()">
+          <option value="all">All visual treatments</option>
+        </select>
+        <span class="summary" id="summary">Loading demos...</span>
+      </div>
+      <div class="grid" id="demoGrid"></div>
+      <p class="empty" id="emptyState">
+        No demos match your search. Try another word or filter.
+      </p>
+    </main>
+    <script>
+      const palettes = [
+        ["#344b70", "#eaf0f7"],
+        ["#166b67", "#e5f3f0"],
+        ["#8b4d38", "#f7eee9"],
+        ["#554078", "#f0eafa"],
+        ["#9a365b", "#f9eaf0"],
+        ["#315d43", "#eaf3ed"],
+      ];
+      const layoutNames = [
+        "Executive",
+        "Modern",
+        "Sidebar",
+        "Minimal",
+        "Editorial",
+        "Framed",
+        "Timeline",
+        "Classic",
+        "Creative",
+        "Clean",
+        "Bold Header",
+        "Professional",
+        "Studio",
+        "Balanced",
+        "Corporate",
+        "Elegant",
+        "Accent Rail",
+        "Dotted",
+        "Soft Corner",
+        "Signature",
+      ];
+      const variantNames = [
+        "Clean Header",
+        "Color Banner",
+        "Side Rail",
+        "Centered Profile",
+        "Double Frame",
+        "Split Panel",
+      ];
+      const profiles = [
+        {
+          name: "Aarav Mehta",
+          role: "Frontend Developer",
+          email: "aarav.mehta@example.com",
+          phone: "+91 98765 43210",
+          location: "Bengaluru, India",
+          link: "portfolio.example/aarav",
+          summary:
+            "Frontend developer focused on accessible, fast web experiences and design systems.",
+          skills: "JavaScript, React, TypeScript, CSS, Accessibility",
+          certs: "Web Accessibility Foundations — 2024",
+          languages: "English, Hindi",
+          experience: [
+            {
+              title: "Frontend Developer",
+              place: "Northstar Digital",
+              date: "2022 – Present",
+              detail:
+                "Built responsive product experiences and improved page performance.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Tech, Information Technology",
+              place: "Western Institute of Technology",
+              date: "2018 – 2022",
+              detail: "Graduated with distinction.",
+            },
+          ],
+          projects: [
+            {
+              title: "Customer Portal",
+              place: "Independent project",
+              date: "2023",
+              detail:
+                "Created a reusable dashboard for customer support teams.",
+            },
+          ],
+        },
+        {
+          name: "Maya Kapoor",
+          role: "UX/UI Designer",
+          email: "maya.kapoor@example.com",
+          phone: "+91 98123 45670",
+          location: "Mumbai, India",
+          link: "design.example/maya",
+          summary:
+            "Product designer who turns research and complex workflows into clear, inclusive interfaces.",
+          skills: "Figma, Prototyping, User Research, Design Systems",
+          certs: "UX Research Certificate — 2023",
+          languages: "English, Hindi",
+          experience: [
+            {
+              title: "Product Designer",
+              place: "Cedar Labs",
+              date: "2021 – Present",
+              detail:
+                "Led product discovery and shipped a shared design system.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Des, Communication Design",
+              place: "City School of Design",
+              date: "2017 – 2021",
+              detail: "Focused on digital product design.",
+            },
+          ],
+          projects: [
+            {
+              title: "Transit Companion",
+              place: "Portfolio project",
+              date: "2022",
+              detail: "Designed a mobile journey-planning concept.",
+            },
+          ],
+        },
+        {
+          name: "Zoya Khan",
+          role: "Data Analyst",
+          email: "zoya.khan@example.com",
+          phone: "+91 99887 65432",
+          location: "Hyderabad, India",
+          link: "data.example/zoya",
+          summary:
+            "Analyst translating business questions into reliable metrics, dashboards, and recommendations.",
+          skills: "SQL, Python, Tableau, Excel, Statistics",
+          certs: "Tableau Desktop Specialist — 2024",
+          languages: "English, Hindi, Urdu",
+          experience: [
+            {
+              title: "Data Analyst",
+              place: "Brightpath Finance",
+              date: "2022 – Present",
+              detail:
+                "Automated recurring reports and surfaced customer trends.",
+            },
+          ],
+          education: [
+            {
+              title: "M.Sc, Applied Statistics",
+              place: "Deccan University",
+              date: "2020 – 2022",
+              detail: "Research in applied analytics.",
+            },
+          ],
+          projects: [
+            {
+              title: "Retail Trends",
+              place: "Analytics portfolio",
+              date: "2023",
+              detail: "Built a dashboard for seasonal sales patterns.",
+            },
+          ],
+        },
+        {
+          name: "Ishaan Rao",
+          role: "Project Manager",
+          email: "ishaan.rao@example.com",
+          phone: "+91 98701 23456",
+          location: "Pune, India",
+          link: "work.example/ishaan",
+          summary:
+            "Delivery leader aligning cross-functional teams, customer needs, and predictable outcomes.",
+          skills: "Agile, Planning, Jira, Risk Management, Facilitation",
+          certs: "Professional Scrum Master I — 2023",
+          languages: "English, Hindi, Marathi",
+          experience: [
+            {
+              title: "Project Manager",
+              place: "Summit Works",
+              date: "2020 – Present",
+              detail:
+                "Coordinated product releases across engineering and operations.",
+            },
+          ],
+          education: [
+            {
+              title: "MBA, Operations",
+              place: "Pune Business School",
+              date: "2017 – 2019",
+              detail: "Specialized in operations management.",
+            },
+          ],
+          projects: [
+            {
+              title: "Service Launch",
+              place: "Summit Works",
+              date: "2022",
+              detail: "Delivered a new customer onboarding program.",
+            },
+          ],
+        },
+        {
+          name: "Ananya Iyer",
+          role: "Secondary School Teacher",
+          email: "ananya.iyer@example.com",
+          phone: "+91 98220 11223",
+          location: "Chennai, India",
+          link: "teaching.example/ananya",
+          summary:
+            "Educator creating supportive, engaging classrooms with clear learning goals and feedback.",
+          skills: "Curriculum Design, Classroom Leadership, Assessment",
+          certs: "Teaching Excellence Award — 2023",
+          languages: "English, Tamil, Hindi",
+          experience: [
+            {
+              title: "Science Teacher",
+              place: "Riverbend Academy",
+              date: "2019 – Present",
+              detail:
+                "Designed inquiry-based lessons for middle-school learners.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Ed, Education",
+              place: "Southern Teachers College",
+              date: "2017 – 2019",
+              detail: "Specialization in science education.",
+            },
+          ],
+          projects: [
+            {
+              title: "Science Club",
+              place: "Riverbend Academy",
+              date: "2021 – Present",
+              detail: "Started a hands-on after-school science program.",
+            },
+          ],
+        },
+        {
+          name: "Kabir Shah",
+          role: "Registered Nurse",
+          email: "kabir.shah@example.com",
+          phone: "+91 98989 12345",
+          location: "Ahmedabad, India",
+          link: "profile.example/kabir",
+          summary:
+            "Patient-focused nurse experienced in collaborative care, education, and accurate clinical documentation.",
+          skills: "Patient Care, Triage, Clinical Records, Communication",
+          certs: "Basic Life Support — 2024",
+          languages: "English, Hindi, Gujarati",
+          experience: [
+            {
+              title: "Staff Nurse",
+              place: "Greenview Medical Centre",
+              date: "2021 – Present",
+              detail:
+                "Supported safe, coordinated care across inpatient units.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Sc, Nursing",
+              place: "Gujarat Health University",
+              date: "2017 – 2021",
+              detail: "Clinical rotations in adult and community care.",
+            },
+          ],
+          projects: [
+            {
+              title: "Patient Education",
+              place: "Greenview Medical Centre",
+              date: "2023",
+              detail: "Created plain-language discharge resources.",
+            },
+          ],
+        },
+        {
+          name: "Nisha Verma",
+          role: "Financial Analyst",
+          email: "nisha.verma@example.com",
+          phone: "+91 98111 22334",
+          location: "Delhi, India",
+          link: "finance.example/nisha",
+          summary:
+            "Finance professional delivering accurate forecasts, analysis, and decision-ready reporting.",
+          skills: "Financial Modeling, Excel, Forecasting, SAP",
+          certs: "Financial Modeling & Valuation — 2023",
+          languages: "English, Hindi",
+          experience: [
+            {
+              title: "Financial Analyst",
+              place: "Oakline Partners",
+              date: "2020 – Present",
+              detail:
+                "Prepared forecasts and variance analysis for leadership.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Com, Finance",
+              place: "Capital Commerce College",
+              date: "2016 – 2020",
+              detail: "Concentration in corporate finance.",
+            },
+          ],
+          projects: [
+            {
+              title: "Forecast Refresh",
+              place: "Oakline Partners",
+              date: "2022",
+              detail: "Improved monthly planning workflows.",
+            },
+          ],
+        },
+        {
+          name: "Dev Patel",
+          role: "Sales Consultant",
+          email: "dev.patel@example.com",
+          phone: "+91 98980 77665",
+          location: "Jaipur, India",
+          link: "sales.example/dev",
+          summary:
+            "Customer-oriented sales consultant building trusted relationships and consistent revenue growth.",
+          skills: "Consultative Selling, CRM, Negotiation, Presentations",
+          certs: "Sales Enablement Program — 2022",
+          languages: "English, Hindi, Gujarati",
+          experience: [
+            {
+              title: "Account Executive",
+              place: "Cloudline Services",
+              date: "2021 – Present",
+              detail:
+                "Managed a portfolio of business customers from discovery to renewal.",
+            },
+          ],
+          education: [
+            {
+              title: "BBA, Marketing",
+              place: "Rajasthan Business University",
+              date: "2017 – 2020",
+              detail: "Focus on marketing and sales.",
+            },
+          ],
+          projects: [
+            {
+              title: "Customer Playbook",
+              place: "Cloudline Services",
+              date: "2023",
+              detail: "Created onboarding notes for new account teams.",
+            },
+          ],
+        },
+        {
+          name: "Sara D'Souza",
+          role: "Marketing Strategist",
+          email: "sara.dsouza@example.com",
+          phone: "+91 98231 33445",
+          location: "Goa, India",
+          link: "marketing.example/sara",
+          summary:
+            "Strategist combining customer insight, clear messaging, and measurable campaign execution.",
+          skills: "Content Strategy, SEO, Campaigns, Analytics",
+          certs: "Google Analytics Certification — 2024",
+          languages: "English, Konkani, Hindi",
+          experience: [
+            {
+              title: "Marketing Strategist",
+              place: "Bluebay Studio",
+              date: "2020 – Present",
+              detail:
+                "Planned multichannel campaigns and reported on performance.",
+            },
+          ],
+          education: [
+            {
+              title: "M.A, Communications",
+              place: "Coastal Media Institute",
+              date: "2018 – 2020",
+              detail: "Specialization in brand communication.",
+            },
+          ],
+          projects: [
+            {
+              title: "Community Launch",
+              place: "Bluebay Studio",
+              date: "2022",
+              detail: "Developed a launch campaign for a local initiative.",
+            },
+          ],
+        },
+        {
+          name: "Arjun Bose",
+          role: "Business Analyst",
+          email: "arjun.bose@example.com",
+          phone: "+91 98300 45678",
+          location: "Kolkata, India",
+          link: "business.example/arjun",
+          summary:
+            "Business analyst connecting stakeholder goals with practical requirements and process improvements.",
+          skills: "Requirements, Process Mapping, SQL, User Stories",
+          certs: "Business Analysis Foundations — 2023",
+          languages: "English, Bengali, Hindi",
+          experience: [
+            {
+              title: "Business Analyst",
+              place: "Meridian Systems",
+              date: "2021 – Present",
+              detail:
+                "Mapped workflows and clarified requirements for delivery teams.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Sc, Computer Science",
+              place: "Eastern Technical University",
+              date: "2017 – 2021",
+              detail: "Focus on information systems.",
+            },
+          ],
+          projects: [
+            {
+              title: "Claims Workflow",
+              place: "Meridian Systems",
+              date: "2022",
+              detail: "Documented a simplified customer claims process.",
+            },
+          ],
+        },
+        {
+          name: "Rohan Nair",
+          role: "Security Analyst",
+          email: "rohan.nair@example.com",
+          phone: "+91 98470 22334",
+          location: "Kochi, India",
+          link: "security.example/rohan",
+          summary:
+            "Security analyst supporting resilient systems through monitoring, response, and clear risk reporting.",
+          skills: "SIEM, Incident Response, Linux, Risk Assessment",
+          certs: "Security Operations Certificate — 2024",
+          languages: "English, Malayalam, Hindi",
+          experience: [
+            {
+              title: "Security Analyst",
+              place: "Harbor Network Group",
+              date: "2022 – Present",
+              detail: "Reviewed alerts and coordinated incident follow-up.",
+            },
+          ],
+          education: [
+            {
+              title: "B.Tech, Cybersecurity",
+              place: "Kerala Institute of Technology",
+              date: "2018 – 2022",
+              detail: "Focus on networks and information assurance.",
+            },
+          ],
+          projects: [
+            {
+              title: "Security Awareness",
+              place: "Harbor Network Group",
+              date: "2023",
+              detail: "Prepared practical security guidance for staff.",
+            },
+          ],
+        },
+        {
+          name: "Meera Joshi",
+          role: "Human Resources Specialist",
+          email: "meera.joshi@example.com",
+          phone: "+91 98290 44556",
+          location: "Indore, India",
+          link: "people.example/meera",
+          summary:
+            "People operations specialist focused on thoughtful hiring, employee support, and reliable HR processes.",
+          skills: "Recruiting, Onboarding, HRIS, Employee Relations",
+          certs: "People Operations Certificate — 2023",
+          languages: "English, Hindi",
+          experience: [
+            {
+              title: "HR Specialist",
+              place: "Pine & Co.",
+              date: "2020 – Present",
+              detail:
+                "Coordinated recruitment and improved employee onboarding.",
+            },
+          ],
+          education: [
+            {
+              title: "M.B.A, Human Resources",
+              place: "Central Management College",
+              date: "2018 – 2020",
+              detail: "Concentration in people management.",
+            },
+          ],
+          projects: [
+            {
+              title: "Onboarding Guide",
+              place: "Pine & Co.",
+              date: "2022",
+              detail: "Built a clear guide for new team members.",
+            },
+          ],
+        },
+      ];
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      function demoAvatar(name, accent) {
+        const initials =
+          name
+            .match(/[A-Za-z0-9]/g)
+            ?.slice(0, 2)
+            .join("") || "CV";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${accent}"/><circle cx="50" cy="38" r="20" fill="#ffffff" fill-opacity=".92"/><path d="M12 100c3-26 17-39 38-39s35 13 38 39" fill="#ffffff" fill-opacity=".92"/><text x="50" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="${accent}">${initials}</text></svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      }
+      const demos = Array.from({ length: 120 }, (_, index) => {
+        const layout = (index % 20) + 1;
+        const variant = Math.floor(index / 20) + 1;
+        const paletteIndex = Math.floor(index / 20);
+        const profile = profiles[Math.floor(index / 10) % profiles.length];
+        const photoReady = index % 2 === 0;
+        return {
+          id: index + 1,
+          layout,
+          variant,
+          paletteIndex,
+          photoReady,
+          profile,
+          searchText:
+            `demo ${String(index + 1).padStart(3, "0")} ${layoutNames[layout - 1]} ${variantNames[variant - 1]} ${profile.role} palette ${paletteIndex + 1} ${photoReady ? "photo" : "no photo"}`.toLowerCase(),
+        };
+      });
+      function buildLayoutFilter() {
+        const select = document.getElementById("layoutFilter");
+        layoutNames.forEach((name, index) => {
+          const option = document.createElement("option");
+          option.value = String(index + 1);
+          option.textContent = name;
+          select.appendChild(option);
+        });
+      }
+      function buildVariantFilter() {
+        const select = document.getElementById("variantFilter");
+        variantNames.forEach((name, index) => {
+          const option = document.createElement("option");
+          option.value = String(index + 1);
+          option.textContent = name;
+          select.appendChild(option);
+        });
+      }
+      function buildDemos() {
+        const host = document.getElementById("demoGrid");
+        host.innerHTML = "";
+        demos.forEach((demo) => {
+          const colors = palettes[demo.paletteIndex];
+          const card = document.createElement("article");
+          card.className = "card";
+          card.dataset.id = String(demo.id);
+          card.dataset.photo = demo.photoReady ? "photo" : "no";
+          card.dataset.layout = String(demo.layout);
+          card.dataset.variant = String(demo.variant);
+          card.dataset.search = demo.searchText;
+          card.innerHTML = `
+            <div class="card-meta">
+              <div><strong>Demo ${String(demo.id).padStart(3, "0")} · ${layoutNames[demo.layout - 1]}</strong><small>${variantNames[demo.variant - 1]} · ${esc(demo.profile.role)}</small></div>
+              <span class="badge">${demo.photoReady ? "PHOTO-READY" : "NO-PHOTO"}</span>
+            </div>
+            <div class="mock-sheet ${demo.photoReady ? "" : "mock-photo-free"}" data-layout="${demo.layout}" data-variant="${demo.variant}" style="--accent:${colors[0]};--soft:${colors[1]}">
+              <div class="mock-header">${demo.photoReady ? `<img class="mock-photo" src="${demoAvatar(demo.profile.name, colors[0])}" alt="Demo avatar">` : ""}<div><b>${esc(demo.profile.name)}</b><small>${esc(demo.profile.role)}</small></div></div>
+              <div class="mock-contact"></div>
+              <div class="mock-section"><b>Profile</b><i></i><i></i><i></i></div>
+              <div class="mock-section"><b>Experience</b><i></i><i></i><i></i></div>
+              <div class="mock-section"><b>Skills</b><i></i><i></i></div>
+            </div>
+            <button class="use" type="button">Use this demo</button>`;
+          card
+            .querySelector(".use")
+            .addEventListener("click", () => useDemo(demo));
+          host.appendChild(card);
+        });
+        updateSummary();
+      }
+      function useDemo(demo) {
+        const payload = {
+          version: 1,
+          id: demo.id,
+          layout: demo.layout,
+          variant: demo.variant,
+          paletteIndex: demo.paletteIndex,
+          photoReady: demo.photoReady,
+          resume: {
+            ...demo.profile,
+            dob: "",
+            fatherName: "",
+            nationality: "",
+            maritalStatus: "",
+            entries: {
+              experience: demo.profile.experience.map((entry, index) => ({
+                id: `demo-exp-${index}`,
+                ...entry,
+              })),
+              education: demo.profile.education.map((entry, index) => ({
+                id: `demo-edu-${index}`,
+                ...entry,
+              })),
+              projects: demo.profile.projects.map((entry, index) => ({
+                id: `demo-project-${index}`,
+                ...entry,
+              })),
+            },
+          },
+        };
+        window.location.href = `index.html?demo=${encodeURIComponent(JSON.stringify(payload))}`;
+      }
+      function filterDemos() {
+        const query = document
+          .getElementById("search")
+          .value.trim()
+          .toLowerCase();
+        const photo = document.getElementById("photoFilter").value;
+        const layout = document.getElementById("layoutFilter").value;
+        const variant = document.getElementById("variantFilter").value;
+        document.querySelectorAll(".card").forEach((card) => {
+          const matches =
+            card.dataset.search.includes(query) &&
+            (photo === "all" || card.dataset.photo === photo) &&
+            (layout === "all" || card.dataset.layout === layout) &&
+            (variant === "all" || card.dataset.variant === variant);
+          card.hidden = !matches;
+        });
+        updateSummary();
+      }
+      function updateSummary() {
+        const visible = document.querySelectorAll(".card:not([hidden])").length;
+        const totalPhoto = demos.filter((demo) => demo.photoReady).length;
+        const totalNoPhoto = demos.length - totalPhoto;
+        document.getElementById("summary").textContent =
+          `${visible} shown · ${demos.length} demos · ${totalPhoto} photo-ready · ${totalNoPhoto} no-photo`;
+        document.getElementById("emptyState").style.display = visible
+          ? "none"
+          : "block";
+      }
+      buildLayoutFilter();
+      buildVariantFilter();
+      buildDemos();
+    </script>
+  </body>
+</html>

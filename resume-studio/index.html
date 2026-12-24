@@ -1,0 +1,1980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Studio — Build a Resume That Gets Noticed</title>
+    <style>
+      :root {
+        --ink: #182235;
+        --muted: #68758b;
+        --brand: #635bff;
+        --line: #e5e9f2;
+        --surface: #fff;
+        --bg: #f5f7fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Arial;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-weight: 650;
+      }
+      .top {
+        height: 68px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4vw;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 850;
+        letter-spacing: -0.7px;
+      }
+      .logo span {
+        color: var(--brand);
+      }
+      .top-actions {
+        display: flex;
+        gap: 9px;
+      }
+      .primary {
+        background: var(--brand);
+        color: white;
+      }
+      .soft {
+        background: #eeedff;
+        color: #4f46e5;
+      }
+      .ghost {
+        background: white;
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .hero {
+        padding: 34px 4vw 24px;
+        background: linear-gradient(115deg, #171d3a, #343080 65%, #6b62ff);
+        color: white;
+      }
+      .hero h1 {
+        font-size: clamp(26px, 4vw, 40px);
+        line-height: 1.1;
+        margin: 0 0 9px;
+        letter-spacing: -1.1px;
+      }
+      .hero p {
+        margin: 0;
+        color: #d8d9ff;
+        max-width: 700px;
+      }
+      .wrap {
+        max-width: 1500px;
+        margin: auto;
+        padding: 24px 4vw 60px;
+      }
+      .steps {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .step {
+        background: #fff;
+        border: 1px solid var(--line);
+        padding: 9px 13px;
+        border-radius: 30px;
+        color: var(--muted);
+        font-weight: 650;
+      }
+      .step.active {
+        background: #eeedff;
+        color: #4f46e5;
+        border-color: #d8d5ff;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 20px;
+        box-shadow: 0 5px 22px #1b27500a;
+      }
+      .panel h2 {
+        font-size: 19px;
+        margin: 0 0 5px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 18px;
+      }
+      .section {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+      .section h3 {
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+      .field {
+        margin-bottom: 11px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 750;
+        color: #4c5870;
+        margin-bottom: 5px;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        border: 1px solid #dce2ed;
+        border-radius: 9px;
+        padding: 10px 11px;
+        background: #fff;
+        outline: none;
+        color: var(--ink);
+      }
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px #635bff18;
+      }
+      .field textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+      .hint {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .upload {
+        border: 1.5px dashed #c8cce0;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+        background: #f0f1ff;
+        object-fit: cover;
+        display: grid;
+        place-items: center;
+        color: #5a54d8;
+        font-size: 22px;
+      }
+      .upload input {
+        max-width: 190px;
+        font-size: 12px;
+      }
+      .rowhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .add {
+        background: #f1f0ff;
+        color: #5149df;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      .repeat {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        margin: 10px 0;
+        position: relative;
+      }
+      .remove {
+        background: #fff0f0;
+        color: #c33;
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .preview-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+      .preview-head h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .preview-actions {
+        display: flex;
+        gap: 7px;
+      }
+      .preview-actions button {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .paper-wrap {
+        background: #e9edf5;
+        border-radius: 14px;
+        padding: 18px;
+        overflow: auto;
+        min-height: 720px;
+      }
+      .resume {
+        --accent: #344b70;
+        --accent2: #eaf0f7;
+        background: white;
+        color: #222;
+        min-height: 1050px;
+        width: 100%;
+        max-width: 794px;
+        margin: auto;
+        box-shadow: 0 6px 28px #1b27501c;
+        padding: 42px 48px;
+        font-family: Arial, sans-serif;
+        position: relative;
+        overflow: visible;
+      }
+      .resume h1 {
+        font-size: calc(29px * var(--text-scale, 1));
+        line-height: 1.12;
+        margin: 0 0 5px;
+        color: var(--accent);
+        letter-spacing: -0.6px;
+      }
+      .resume .role {
+        font-size: calc(14px * var(--text-scale, 1));
+        color: #687386;
+        margin-bottom: 12px;
+      }
+      .resume .contact {
+        font-size: calc(10px * var(--text-scale, 1));
+        color: #5d6675;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .resume .r-photo-frame {
+        display: block;
+        width: 86px;
+        height: 86px;
+        float: right;
+        margin-left: 16px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        border: 3px solid var(--accent2);
+        border-radius: 50%;
+      }
+      .resume .r-photo-frame[data-shape="square"] {
+        border-radius: 8px;
+      }
+      .resume .r-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(var(--photo-zoom, 1));
+        object-position: var(--photo-x, 50%) var(--photo-y, 50%);
+      }
+      .resume .r-section {
+        margin: 17px 0;
+      }
+      .resume .r-section h2 {
+        font-size: calc(12px * var(--text-scale, 1));
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        border-bottom: 1px solid var(--accent);
+        padding-bottom: 5px;
+        margin: 0 0 9px;
+      }
+      .resume p {
+        font-size: calc(11px * var(--text-scale, 1));
+        line-height: 1.55;
+        margin: 3px 0;
+        color: #343b46;
+      }
+      .resume .entry {
+        margin: 0 0 10px;
+      }
+      .resume .entry-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: calc(11px * var(--text-scale, 1));
+        font-weight: 700;
+      }
+      .resume .entry-meta {
+        font-size: calc(10px * var(--text-scale, 1));
+        color: #687386;
+        margin: 2px 0;
+      }
+      .resume ul {
+        margin: 4px 0 0;
+        padding-left: 17px;
+      }
+      .resume li {
+        font-size: calc(10.5px * var(--text-scale, 1));
+        line-height: 1.5;
+        margin: 2px 0;
+      }
+      .resume .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .resume .skills span {
+        font-size: calc(10px * var(--text-scale, 1));
+        background: var(--accent2);
+        color: var(--accent);
+        padding: 4px 8px;
+        border-radius: 20px;
+      }
+      .resume[data-style="2"] {
+        border-top: 12px solid var(--accent);
+        padding-top: 32px;
+      }
+      .resume[data-style="3"] {
+        border-left: 14px solid var(--accent);
+        padding-left: 36px;
+      }
+      .resume[data-style="4"] {
+        background: linear-gradient(90deg, var(--accent2) 0 29%, #fff 29%);
+        padding-left: 34px;
+      }
+      .resume[data-style="4"] .r-section h2 {
+        border: 0;
+      }
+      .resume[data-style="5"] {
+        font-family: Georgia, serif;
+      }
+      .resume[data-style="5"] h1 {
+        font-family: Georgia, serif;
+      }
+      .resume[data-style="6"] {
+        text-align: center;
+      }
+      .resume[data-style="6"] .contact {
+        justify-content: center;
+      }
+      .resume[data-style="6"] .entry-top {
+        text-align: left;
+      }
+      .resume[data-style="7"] {
+        border: 1px solid var(--accent);
+        outline: 5px solid var(--accent2);
+        outline-offset: -12px;
+      }
+      .resume[data-style="8"] {
+        padding: 0;
+      }
+      .resume[data-style="8"] .inner {
+        padding: 42px 48px;
+      }
+      .resume[data-style="8"] .banner {
+        background: var(--accent);
+        color: #fff;
+        padding: 28px 48px;
+      }
+      .resume[data-style="8"] h1 {
+        color: white;
+      }
+      .resume[data-style="8"] .role,
+      .resume[data-style="8"] .contact {
+        color: #e6e8f2;
+      }
+      .resume[data-style="9"] {
+        border-top: 5px solid var(--accent);
+        padding-top: 34px;
+      }
+      .resume[data-style="9"] .r-section h2 {
+        border-bottom: 0;
+        border-left: 3px solid var(--accent);
+        padding-left: 8px;
+      }
+      .resume[data-style="10"] {
+        border-top: 2px solid var(--accent);
+        border-bottom: 2px solid var(--accent);
+      }
+      .resume[data-style="10"] h1,
+      .resume[data-style="10"] .role,
+      .resume[data-style="10"] .contact {
+        text-align: center;
+        justify-content: center;
+      }
+      .resume[data-style="11"] #resumeContent > div:first-child,
+      .resume[data-style="19"] #resumeContent > div:first-child {
+        margin: -42px -48px 20px;
+        padding: 28px 48px;
+        background: var(--accent);
+        color: #fff;
+      }
+      .resume[data-style="11"] h1,
+      .resume[data-style="19"] h1 {
+        color: #fff;
+      }
+      .resume[data-style="11"] .role,
+      .resume[data-style="11"] .contact,
+      .resume[data-style="19"] .role,
+      .resume[data-style="19"] .contact {
+        color: #eef0ff;
+      }
+      .resume[data-style="12"] .r-section {
+        border-left: 3px solid var(--accent);
+        padding-left: 12px;
+      }
+      .resume[data-style="13"] .r-section h2 {
+        border: 0;
+        background: var(--accent2);
+        padding: 5px 8px;
+      }
+      .resume[data-style="14"] .r-section h2 {
+        border-bottom: 3px double var(--accent);
+      }
+      .resume[data-style="15"] {
+        text-align: center;
+      }
+      .resume[data-style="15"] .entry-top {
+        text-align: left;
+      }
+      .resume[data-style="16"] {
+        border: 2px solid var(--accent);
+        border-radius: 20px;
+      }
+      .resume[data-style="17"] {
+        font-family: Georgia, serif;
+      }
+      .resume[data-style="17"] .r-section h2 {
+        letter-spacing: 2px;
+      }
+      .resume[data-style="18"] {
+        background: linear-gradient(90deg, var(--accent2) 0 25%, #fff 25%);
+        padding-left: 34px;
+      }
+      .resume[data-style="20"] .r-section {
+        border-top: 1px dotted var(--accent);
+        padding-top: 10px;
+      }
+      .resume[data-variant="2"] #resumeContent > div:first-child {
+        margin: -42px -48px 20px;
+        padding: 28px 48px;
+        background: var(--accent);
+        color: #fff;
+      }
+      .resume[data-variant="2"] h1 {
+        color: #fff;
+      }
+      .resume[data-variant="2"] .role,
+      .resume[data-variant="2"] .contact {
+        color: #eef0ff;
+      }
+      .resume[data-variant="3"] {
+        border-left: 18px solid var(--accent);
+        padding-left: 32px;
+      }
+      .resume[data-variant="4"] #resumeContent > div:first-child {
+        text-align: center;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 14px;
+      }
+      .resume[data-variant="4"] .contact {
+        justify-content: center;
+      }
+      .resume[data-variant="5"] {
+        border-top: 3px double var(--accent);
+        border-bottom: 3px double var(--accent);
+        outline: 5px double var(--accent);
+        outline-offset: -12px;
+      }
+      .resume[data-variant="5"] .r-section h2 {
+        border-bottom: 0;
+        border-left: 4px solid var(--accent);
+        padding-left: 9px;
+      }
+      .resume[data-variant="6"] {
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0 8mm,
+          var(--accent2) 8mm 54mm,
+          #fff 54mm
+        );
+        padding-left: 58px;
+      }
+      .resume [data-editable="true"] {
+        cursor: text;
+      }
+      .resume.is-editing [data-editable="true"] {
+        outline: 1px dashed #8079ff;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .resume.is-editing [data-editable="true"]:focus {
+        outline: 2px solid var(--brand);
+        background: #f8f7ff;
+      }
+      .resume.is-editing [data-editable="true"].selected-line {
+        outline: 2px solid #635bff;
+        outline-offset: 3px;
+      }
+      .resume [hidden] {
+        display: none !important;
+      }
+      .editor-tools {
+        display: flex;
+        gap: 8px;
+        align-items: end;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .editor-tools label {
+        display: grid;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .editor-tools select,
+      .editor-tools input[type="number"] {
+        min-height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 8px;
+        background: white;
+        color: var(--ink);
+      }
+      .editor-tools input[type="range"] {
+        width: 100px;
+      }
+      .editor-tools input[type="number"] {
+        width: 76px;
+      }
+      .editor-tools button[aria-pressed="true"] {
+        background: #eeedff;
+        color: #4f46e5;
+      }
+      .photo-tools {
+        width: 100%;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .line-tools {
+        width: 100%;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .photo-tools label {
+        min-width: 115px;
+      }
+      .photo-tools label span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .editor-tools [hidden] {
+        display: none !important;
+      }
+      .edit-help {
+        margin: -4px 0 10px;
+      }
+      .paper-wrap[data-zoom="75"] .resume {
+        zoom: 0.75;
+      }
+      .paper-wrap[data-zoom="85"] .resume {
+        zoom: 0.85;
+      }
+      .paper-wrap[data-zoom="95"] .resume {
+        zoom: 0.95;
+      }
+      .paper-wrap[data-zoom="100"] .resume {
+        zoom: 1;
+      }
+      .paper-wrap[data-zoom="110"] .resume {
+        zoom: 1.1;
+      }
+      .paper-wrap[data-zoom="120"] .resume {
+        zoom: 1.2;
+      }
+      .template-tools {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 10px 0 14px;
+      }
+      .template-tools input {
+        flex: 1;
+        min-width: 150px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px;
+      }
+      .templates {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+        max-height: 250px;
+        overflow: auto;
+        padding: 2px;
+      }
+      .tpl {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px;
+        text-align: left;
+        color: var(--ink);
+      }
+      .tpl.active {
+        border: 2px solid var(--brand);
+        padding: 7px;
+        background: #f8f7ff;
+      }
+      .mini {
+        height: 58px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, var(--c) 0 22%, #f1f3f8 22%);
+        margin-bottom: 6px;
+        padding: 8px;
+        display: flex;
+        gap: 4px;
+      }
+      .mini i {
+        display: block;
+        background: #fff;
+        height: 4px;
+        border-radius: 3px;
+        flex: 1;
+      }
+      .mini[data-layout="2"] {
+        border-top: 5px solid var(--c);
+      }
+      .mini[data-layout="3"] {
+        border-left: 5px solid var(--c);
+      }
+      .mini[data-layout="4"] {
+        background: linear-gradient(90deg, var(--c) 0 30%, #f1f3f8 30%);
+      }
+      .mini[data-layout="5"] {
+        font-family: Georgia, serif;
+      }
+      .mini[data-layout="6"] {
+        justify-content: center;
+      }
+      .mini[data-layout="7"] {
+        outline: 1px solid var(--c);
+        outline-offset: -3px;
+      }
+      .mini[data-layout="8"] {
+        padding-top: 0;
+      }
+      .mini[data-layout="9"] {
+        border-top: 3px double var(--c);
+      }
+      .mini[data-layout="10"] {
+        border-block: 2px solid var(--c);
+      }
+      .tpl b {
+        font-size: 11px;
+      }
+      .tpl small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .footer-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      @media (max-width: 950px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .layout > * {
+          min-width: 0;
+        }
+        .paper-wrap {
+          min-height: 500px;
+        }
+        .resume {
+          min-height: 900px;
+        }
+      }
+      @media (max-width: 560px) {
+        .top {
+          padding: 0 15px;
+        }
+        .top-actions .ghost {
+          display: none;
+        }
+        .hero {
+          padding: 26px 18px;
+        }
+        .wrap {
+          padding: 18px 13px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .resume {
+          padding: 25px 22px;
+          min-width: 560px;
+        }
+        .resume[data-style="8"] .banner {
+          padding: 22px;
+        }
+        .resume[data-style="8"] .inner {
+          padding: 25px 22px;
+        }
+        .templates {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .top,
+        .hero,
+        .wrap > .steps,
+        .layout > .panel,
+        .preview-head,
+        .editor-tools,
+        .edit-help,
+        .template-tools,
+        .templates,
+        .footer-note {
+          display: none !important;
+        }
+        .wrap {
+          padding: 0;
+        }
+        .layout {
+          display: block;
+        }
+        .paper-wrap {
+          padding: 0;
+          background: #fff;
+          overflow: visible;
+        }
+        .resume {
+          box-shadow: none;
+          max-width: none !important;
+          width: var(--paper-width, 210mm) !important;
+          min-height: var(--paper-height, 297mm) !important;
+          height: auto !important;
+          margin: 0;
+          padding: 14mm 16mm;
+          overflow: visible !important;
+          break-inside: auto;
+          page-break-inside: auto;
+          zoom: 1 !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .resume .r-section h2 {
+          break-after: avoid-page;
+          page-break-after: avoid;
+        }
+        .resume .entry {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        .resume p,
+        .resume li {
+          orphans: 3;
+          widows: 3;
+        }
+        .resume[data-style="8"] {
+          padding: 0;
+        }
+        .resume[data-style="8"] .banner {
+          padding: 14mm 16mm;
+        }
+        .resume[data-style="8"] .inner {
+          padding: 12mm 16mm;
+        }
+        .resume.is-editing [data-editable="true"],
+        .resume.is-editing [data-editable="true"].selected-line {
+          outline: none !important;
+          background: transparent !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="logo">Resume<span>Studio</span></div>
+      <div class="top-actions">
+        <button class="ghost" onclick="resetForm()">Reset</button
+        ><button class="primary" onclick="window.print()">
+          Download PDF ↗
+        </button>
+      </div>
+    </header>
+    <section class="hero">
+      <h1>Your next opportunity starts with a great resume.</h1>
+      <p>
+        Create a polished, professional resume in minutes. Add your details,
+        choose a design, edit anything, and save it as a PDF.
+      </p>
+    </section>
+    <main class="wrap">
+      <div class="steps">
+        <span class="step active">1 · Your details</span
+        ><span class="step active">2 · Choose a design</span
+        ><span class="step active">3 · Edit & download</span>
+      </div>
+      <div class="layout">
+        <section class="panel">
+          <h2>Build your resume</h2>
+          <p class="sub">
+            Fill in what you know. You can leave optional sections blank.
+          </p>
+          <div class="section" style="border: 0; padding: 0; margin: 0">
+            <h3>Personal information</h3>
+            <div class="upload">
+              <img
+                id="photoPreview"
+                class="avatar"
+                alt="Profile photo"
+                src=""
+                style="display: none"
+              />
+              <div id="photoPlaceholder" class="avatar">＋</div>
+              <div>
+                <b style="font-size: 13px">Profile photo (optional)</b>
+                <div class="hint" id="photoSourceNote">
+                  JPG or PNG · Stored in this browser only
+                </div>
+                <input
+                  type="file"
+                  id="photo"
+                  accept="image/*"
+                  onchange="loadPhoto(event)"
+                />
+              </div>
+            </div>
+            <div class="grid2" style="margin-top: 13px">
+              <div class="field">
+                <label>FULL NAME</label
+                ><input
+                  id="name"
+                  placeholder="e.g. Imran Ahmad"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>JOB TITLE</label
+                ><input
+                  id="role"
+                  placeholder="e.g. Salesforce Developer"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>EMAIL</label
+                ><input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>PHONE</label
+                ><input
+                  id="phone"
+                  placeholder="+91 98765 43210"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>LOCATION</label
+                ><input
+                  id="location"
+                  placeholder="City, Country"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>LINKEDIN / PORTFOLIO</label
+                ><input
+                  id="link"
+                  placeholder="linkedin.com/in/you"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>DATE OF BIRTH (OPTIONAL)</label
+                ><input id="dob" type="date" oninput="render()" />
+              </div>
+              <div class="field">
+                <label>FATHER'S NAME (OPTIONAL)</label
+                ><input
+                  id="fatherName"
+                  placeholder="Father's name"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>NATIONALITY (OPTIONAL)</label
+                ><input
+                  id="nationality"
+                  placeholder="Nationality"
+                  oninput="render()"
+                />
+              </div>
+              <div class="field">
+                <label>MARITAL STATUS (OPTIONAL)</label
+                ><input
+                  id="maritalStatus"
+                  placeholder="e.g. Prefer not to say"
+                  oninput="render()"
+                />
+              </div>
+            </div>
+            <p class="hint">
+              These personal details are optional. Include them only when
+              relevant to the role or local resume norms.
+            </p>
+            <div class="field">
+              <label>PROFESSIONAL SUMMARY</label
+              ><textarea
+                id="summary"
+                placeholder="Write 2–4 lines about your experience, strengths and career goals..."
+                oninput="render()"
+              ></textarea>
+            </div>
+          </div>
+          <div class="section">
+            <h3>Skills</h3>
+            <div class="field">
+              <label>SKILLS (separate with commas)</label
+              ><textarea
+                id="skills"
+                placeholder="Apex, SOQL, JavaScript, Communication..."
+                oninput="render()"
+              ></textarea>
+            </div>
+          </div>
+          <div class="section">
+            <div class="rowhead">
+              <h3>Work experience</h3>
+              <button class="add" onclick="addEntry('experience')">
+                ＋ Add experience
+              </button>
+            </div>
+            <div id="experienceFields"></div>
+          </div>
+          <div class="section">
+            <div class="rowhead">
+              <h3>Education</h3>
+              <button class="add" onclick="addEntry('education')">
+                ＋ Add education
+              </button>
+            </div>
+            <div id="educationFields"></div>
+          </div>
+          <div class="section">
+            <div class="rowhead">
+              <h3>Projects</h3>
+              <button class="add" onclick="addEntry('projects')">
+                ＋ Add project
+              </button>
+            </div>
+            <div id="projectsFields"></div>
+          </div>
+          <div class="section">
+            <h3>Additional information</h3>
+            <div class="field">
+              <label>CERTIFICATIONS / AWARDS</label
+              ><textarea
+                id="certs"
+                placeholder="Certification name — Issuer, Year"
+                oninput="render()"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label>LANGUAGES</label
+              ><input
+                id="languages"
+                placeholder="English, Hindi..."
+                oninput="render()"
+              />
+            </div>
+          </div>
+          <p class="footer-note">
+            Privacy: this demo creates your resume in this browser. Your details
+            and photo are not uploaded to a server.
+          </p>
+        </section>
+        <section>
+          <div class="preview-head">
+            <h2>Live resume preview</h2>
+            <div class="preview-actions">
+              <button
+                class="ghost"
+                id="editToggle"
+                type="button"
+                onclick="togglePreviewEdit()"
+              >
+                Edit preview
+              </button>
+              <button class="soft" onclick="window.print()">↓ Save PDF</button>
+            </div>
+          </div>
+          <div class="panel editor-tools">
+            <label
+              >Paper size
+              <select id="paperSize" onchange="updatePreviewSettings()">
+                <option value="a4">A4</option>
+                <option value="letter">US Letter</option>
+                <option value="legal">US Legal</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label class="custom-paper" hidden
+              >Width (mm)
+              <input
+                id="paperWidth"
+                type="number"
+                min="100"
+                max="500"
+                value="210"
+                onchange="updatePreviewSettings()"
+              />
+            </label>
+            <label class="custom-paper" hidden
+              >Height (mm)
+              <input
+                id="paperHeight"
+                type="number"
+                min="100"
+                max="700"
+                value="297"
+                onchange="updatePreviewSettings()"
+              />
+            </label>
+            <label
+              >Preview zoom
+              <select id="previewZoom" onchange="updatePreviewSettings()">
+                <option value="75">75%</option>
+                <option value="85">85%</option>
+                <option value="95">95%</option>
+                <option value="100" selected>100%</option>
+                <option value="110">110%</option>
+                <option value="120">120%</option>
+              </select>
+            </label>
+            <label
+              >Font
+              <select id="resumeFont" onchange="updatePreviewSettings()">
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+              </select>
+            </label>
+            <label
+              >Text size
+              <select id="resumeTextSize" onchange="updatePreviewSettings()">
+                <option value="0.9">Compact</option>
+                <option value="1" selected>Standard</option>
+                <option value="1.1">Large</option>
+              </select>
+            </label>
+            <button class="ghost" type="button" onclick="clearPreviewEdits()">
+              Reset preview edits
+            </button>
+            <div
+              class="editor-tools line-tools"
+              aria-label="Selected line editing"
+            >
+              <span class="hint" id="selectedLineLabel"
+                >Select a resume line to edit it</span
+              >
+              <label
+                >Selected line font
+                <select
+                  id="lineFont"
+                  onchange="applySelectedTextStyle('fontFamily', this.value)"
+                >
+                  <option value="">Use design font</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="Verdana, sans-serif">Verdana</option>
+                  <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                </select>
+              </label>
+              <label
+                >Line size (px)
+                <input
+                  id="lineFontSize"
+                  type="number"
+                  min="6"
+                  max="72"
+                  value="11"
+                  onchange="applySelectedTextStyle('fontSize', this.value)"
+                />
+              </label>
+              <button
+                class="ghost"
+                id="lineBold"
+                type="button"
+                aria-pressed="false"
+                onclick="toggleSelectedTextStyle('bold')"
+              >
+                Bold
+              </button>
+              <button
+                class="ghost"
+                id="lineItalic"
+                type="button"
+                aria-pressed="false"
+                onclick="toggleSelectedTextStyle('italic')"
+              >
+                Italic
+              </button>
+              <button
+                class="ghost"
+                id="removeSelectedLine"
+                type="button"
+                disabled
+                onclick="removeSelectedPreviewContent()"
+              >
+                Remove line
+              </button>
+            </div>
+            <div
+              class="editor-tools photo-tools"
+              aria-label="Photo crop and size controls"
+            >
+              <label
+                >Photo size
+                <span
+                  ><input
+                    id="photoSize"
+                    type="range"
+                    min="50"
+                    max="160"
+                    value="86"
+                    oninput="updatePhotoSettings()"
+                  /><output id="photoSizeValue">86 px</output></span
+                >
+              </label>
+              <label
+                >Crop zoom
+                <span
+                  ><input
+                    id="photoZoom"
+                    type="range"
+                    min="100"
+                    max="200"
+                    step="5"
+                    value="100"
+                    oninput="updatePhotoSettings()"
+                  /><output id="photoZoomValue">100%</output></span
+                >
+              </label>
+              <label
+                >Crop left/right
+                <span
+                  ><input
+                    id="photoX"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    oninput="updatePhotoSettings()"
+                  /><output id="photoXValue">50%</output></span
+                >
+              </label>
+              <label
+                >Crop up/down
+                <span
+                  ><input
+                    id="photoY"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    oninput="updatePhotoSettings()"
+                  /><output id="photoYValue">50%</output></span
+                >
+              </label>
+              <label
+                >Photo shape
+                <select id="photoShape" onchange="updatePhotoSettings()">
+                  <option value="circle">Circle</option>
+                  <option value="square">Rounded square</option>
+                </select>
+              </label>
+              <button
+                class="ghost"
+                id="removePhoto"
+                type="button"
+                onclick="removeResumePhoto()"
+              >
+                Remove photo
+              </button>
+            </div>
+          </div>
+          <p class="hint edit-help">
+            Choose “Edit preview”, then click a line to change its font or size,
+            or remove it. Select a line and use “Remove line / entry”; photo
+            crop and size controls also apply to the PDF. “Reset preview edits”
+            restores generated content and photo settings.
+          </p>
+          <style id="printPageRule">
+            @page {
+              size: A4;
+              margin: 0;
+            }
+          </style>
+          <div class="panel" style="margin-bottom: 12px">
+            <div class="rowhead">
+              <div>
+                <b style="font-size: 13px">Choose your design</b>
+                <div class="hint">
+                  10 unique layouts · 5 photo and 5 no-photo
+                </div>
+              </div>
+              <div class="rowhead">
+                <span class="hint" id="countLabel">Design 01 / 10</span>
+                <button
+                  class="soft"
+                  id="openGallery"
+                  type="button"
+                  onclick="window.location.href = 'templates.html'"
+                >
+                  Templates for you <b>120+</b>
+                </button>
+              </div>
+            </div>
+            <div class="template-tools">
+              <input
+                id="templateSearch"
+                placeholder="Search styles..."
+                oninput="filterTemplates()"
+              /><select id="photoFilter" onchange="filterTemplates()">
+                <option value="all">All designs</option>
+                <option value="photo">Photo styles</option>
+                <option value="no">No-photo styles</option>
+              </select>
+            </div>
+            <div class="templates" id="templates"></div>
+          </div>
+          <div class="paper-wrap" id="paper-wrap" data-zoom="100">
+            <article class="resume" id="resume" data-style="1">
+              <div id="resumeContent"></div>
+            </article>
+          </div>
+          <p class="footer-note">
+            A4 is the default paper size. Longer resumes continue onto extra PDF
+            pages instead of being clipped. Choose “Save as PDF” in the print
+            dialog and enable “Background graphics” for best results.
+          </p>
+        </section>
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let photoData = "",
+        selected = 1,
+        entries = { experience: [], education: [], projects: [] },
+        previewEditing = false,
+        previewTextEdits = {},
+        previewTextStyles = {},
+        deletedPreviewKeys = new Set(),
+        deletedPreviewSections = new Set(),
+        selectedPreviewKey = null,
+        galleryTemplate = null;
+      const defaultPhotoSettings = {
+        size: 86,
+        zoom: 100,
+        x: 50,
+        y: 50,
+        shape: "circle",
+      };
+      let photoSettings = { ...defaultPhotoSettings };
+      const palettes = [
+        ["#344b70", "#eaf0f7"],
+        ["#283e68", "#e9eef8"],
+        ["#166b67", "#e5f3f0"],
+        ["#8b4d38", "#f7eee9"],
+        ["#554078", "#f0eafa"],
+        ["#202a35", "#edf0f2"],
+        ["#9a6a18", "#fbf4e4"],
+        ["#9a365b", "#f9eaf0"],
+        ["#315d43", "#eaf3ed"],
+        ["#3c5260", "#e9f0f3"],
+      ];
+      function loadPhoto(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        if (!f.type.startsWith("image/"))
+          return alert("Please choose an image file.");
+        const r = new FileReader();
+        r.onload = () => {
+          photoData = r.result;
+          $("photoPreview").src = photoData;
+          $("photoPreview").style.display = "block";
+          $("photoPlaceholder").style.display = "none";
+          $("photoSourceNote").textContent =
+            "Your photo stays in this browser only · choose another file to replace";
+          syncPhotoControls();
+          render();
+        };
+        r.readAsDataURL(f);
+      }
+      function addEntry(type) {
+        const id = Date.now() + Math.random();
+        entries[type].push({ id, title: "", place: "", date: "", detail: "" });
+        drawEntryFields(type);
+        render();
+      }
+      function removeEntry(type, id) {
+        entries[type] = entries[type].filter((x) => x.id !== id);
+        drawEntryFields(type);
+        render();
+      }
+      function updateEntry(type, id, key, val) {
+        const x = entries[type].find((x) => x.id === id);
+        if (x) x[key] = val;
+        render();
+      }
+      function drawEntryFields(type) {
+        const host = $(type + "Fields");
+        host.innerHTML = "";
+        entries[type].forEach((x, i) => {
+          const d = document.createElement("div");
+          d.className = "repeat";
+          d.innerHTML = `<div class="rowhead"><b style="font-size:12px">${type === "experience" ? "Experience" : type === "education" ? "Education" : "Project"} ${i + 1}</b><button class="remove" type="button">Remove</button></div><div class="grid2"><div class="field"><label>${type === "education" ? "DEGREE / COURSE" : "TITLE / ROLE"}</label><input data-k="title" placeholder="${type === "experience" ? "Software Developer" : type === "education" ? "BCA" : "Hospital Management System"}"></div><div class="field"><label>${type === "education" ? "INSTITUTE" : "COMPANY / ORGANIZATION"}</label><input data-k="place" placeholder="Organization name"></div><div class="field"><label>DATES</label><input data-k="date" placeholder="2024 – 2026"></div><div class="field"><label>DESCRIPTION / DETAILS</label><textarea data-k="detail" placeholder="Describe your responsibilities, achievements or relevant details..."></textarea></div></div>`;
+          d.querySelector(".remove").onclick = () => removeEntry(type, x.id);
+          d.querySelectorAll("[data-k]").forEach((el) => {
+            el.value = x[el.dataset.k];
+            el.oninput = () => updateEntry(type, x.id, el.dataset.k, el.value);
+          });
+          host.appendChild(d);
+        });
+      }
+      function val(id) {
+        return $(id).value.trim();
+      }
+      function esc(s) {
+        return String(s || "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function createDemoAvatarDataUri(name, accent) {
+        const initials =
+          String(name)
+            .match(/[A-Za-z0-9]/g)
+            ?.slice(0, 2)
+            .join("") || "CV";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${accent}"/><circle cx="50" cy="38" r="20" fill="#ffffff" fill-opacity=".92"/><path d="M12 100c3-26 17-39 38-39s35 13 38 39" fill="#ffffff" fill-opacity=".92"/><text x="50" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="${accent}">${initials}</text></svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      }
+      function section(title, body) {
+        return body
+          ? `<section class="r-section"><h2>${title}</h2>${body}</section>`
+          : "";
+      }
+      function render() {
+        const activeStyle = galleryTemplate ? galleryTemplate.layout : selected;
+        const name = val("name") || "Your Name",
+          role = val("role") || "Your Professional Title";
+        let contacts = [
+          val("email"),
+          val("phone"),
+          val("location"),
+          val("link"),
+        ]
+          .filter(Boolean)
+          .map(esc)
+          .join(" · ");
+        const exp = entries.experience
+          .map((x) =>
+            x.title || x.place || x.detail
+              ? `<div class="entry"><div class="entry-top"><span>${esc(x.title)}</span><span>${esc(x.date)}</span></div><div class="entry-meta">${esc(x.place)}</div><p>${esc(x.detail)}</p></div>`
+              : "",
+          )
+          .join("");
+        const edu = entries.education
+          .map((x) =>
+            x.title || x.place || x.detail
+              ? `<div class="entry"><div class="entry-top"><span>${esc(x.title)}</span><span>${esc(x.date)}</span></div><div class="entry-meta">${esc(x.place)}</div><p>${esc(x.detail)}</p></div>`
+              : "",
+          )
+          .join("");
+        const pro = entries.projects
+          .map((x) =>
+            x.title || x.place || x.detail
+              ? `<div class="entry"><div class="entry-top"><span>${esc(x.title)}</span><span>${esc(x.date)}</span></div><div class="entry-meta">${esc(x.place)}</div><p>${esc(x.detail)}</p></div>`
+              : "",
+          )
+          .join("");
+        const skills = val("skills")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((s) => `<span>${esc(s)}</span>`)
+          .join("");
+        const certs = val("certs")
+          .split("\n")
+          .filter(Boolean)
+          .map((s) => `<li>${esc(s)}</li>`)
+          .join("");
+        const photo =
+          photoData && selected % 2 === 0
+            ? `<span class="r-photo-frame" data-shape="${photoSettings.shape}" style="width:${photoSettings.size}px;height:${photoSettings.size}px;--photo-zoom:${photoSettings.zoom / 100};--photo-x:${photoSettings.x}%;--photo-y:${photoSettings.y}%"><img class="r-photo" src="${photoData}" alt="Profile photo"></span>`
+            : "";
+        const personalDetails = [
+          [
+            "Date of birth",
+            val("dob")
+              ? new Date(`${val("dob")}T00:00:00`).toLocaleDateString()
+              : "",
+          ],
+          ["Father's name", val("fatherName")],
+          ["Nationality", val("nationality")],
+          ["Marital status", val("maritalStatus")],
+        ]
+          .filter(([, value]) => value)
+          .map(([label, value]) => `${label}: ${esc(value)}`)
+          .join(" · ");
+        const content = `<div class="${activeStyle === 8 ? "banner" : ""}">${photo}<h1>${esc(name)}</h1><div class="role">${esc(role)}</div><div class="contact">${contacts || "Email · Phone · Location · LinkedIn"}</div></div>${activeStyle === 8 ? '<div class="inner">' : ""}
+${section("Profile", `<p>${esc(val("summary") || "Add a concise professional summary to introduce your experience, strengths and career goals.")}</p>`)}
+${section("Experience", exp)}${section("Education", edu)}${section("Selected Projects", pro)}${section("Core Skills", skills ? `<div class="skills">${skills}</div>` : "")}
+${section("Certifications", certs ? `<ul>${certs}</ul>` : "")}${section("Languages", val("languages") ? `<p>${esc(val("languages"))}</p>` : "")}${section("Personal details", personalDetails ? `<p>${personalDetails}</p>` : "")}
+${activeStyle === 8 ? "</div>" : ""}`;
+        $("resumeContent").innerHTML = content;
+        const resumeSections =
+          $("resumeContent").querySelectorAll(".r-section");
+        resumeSections.forEach((section) => {
+          const heading = section.querySelector("h2")?.textContent.trim() || "";
+          section.dataset.editSectionKey = `section:${heading}`;
+          section.hidden = deletedPreviewSections.has(
+            section.dataset.editSectionKey,
+          );
+          section.querySelectorAll(".entry").forEach((entry, index) => {
+            entry.dataset.editEntryKey = `${section.dataset.editSectionKey}:entry:${index}`;
+            entry.hidden = deletedPreviewKeys.has(entry.dataset.editEntryKey);
+          });
+        });
+        const editableNodes = $("resumeContent").querySelectorAll(
+          "h1, .role, .contact, .r-section h2, .r-section p, .entry-top span, .entry-meta, .entry p, .skills span, .r-section li",
+        );
+        editableNodes.forEach((node, index) => {
+          node.dataset.editable = "true";
+          node.dataset.editKey = String(index);
+          const key = node.dataset.editKey;
+          if (Object.prototype.hasOwnProperty.call(previewTextEdits, key)) {
+            node.textContent = previewTextEdits[key];
+          }
+          node.hidden = deletedPreviewKeys.has(key);
+          const textStyle = previewTextStyles[key] || {};
+          node.style.fontFamily = textStyle.fontFamily || "";
+          node.style.fontSize = textStyle.fontSize || "";
+          node.style.fontWeight = textStyle.fontWeight || "";
+          node.style.fontStyle = textStyle.fontStyle || "";
+          node.contentEditable = String(previewEditing);
+          node.spellcheck = previewEditing;
+          node.oninput = () => {
+            previewTextEdits[key] = node.textContent;
+          };
+          node.onclick = () => {
+            if (previewEditing) selectPreviewLine(node);
+          };
+          node.onfocus = () => selectPreviewLine(node);
+          node.classList.toggle(
+            "selected-line",
+            key === selectedPreviewKey && previewEditing,
+          );
+        });
+        const r = $("resume");
+        r.dataset.style = String(activeStyle);
+        r.dataset.variant = String(galleryTemplate?.variant || 1);
+        const pal = galleryTemplate
+          ? palettes[galleryTemplate.paletteIndex % palettes.length]
+          : palettes[selected - 1];
+        r.style.setProperty("--accent", pal[0]);
+        r.style.setProperty("--accent2", pal[1]);
+        r.classList.toggle("is-editing", previewEditing);
+        syncSelectedTextControls();
+        $("countLabel").textContent = galleryTemplate
+          ? `Demo ${String(galleryTemplate.id).padStart(3, "0")} / 120`
+          : `Design ${String(selected).padStart(2, "0")} / 10`;
+        document
+          .querySelectorAll(".tpl")
+          .forEach((b) =>
+            b.classList.toggle("active", Number(b.dataset.n) === selected),
+          );
+      }
+      function choose(n) {
+        selected = n;
+        galleryTemplate = null;
+        render();
+      }
+      function togglePreviewEdit() {
+        previewEditing = !previewEditing;
+        $("editToggle").textContent = previewEditing
+          ? "Done editing"
+          : "Edit preview";
+        $("editToggle").setAttribute("aria-pressed", String(previewEditing));
+        $("resume").classList.toggle("is-editing", previewEditing);
+        $("resumeContent")
+          .querySelectorAll('[data-editable="true"]')
+          .forEach((node) => {
+            node.contentEditable = String(previewEditing);
+            node.classList.toggle(
+              "selected-line",
+              node.dataset.editKey === selectedPreviewKey && previewEditing,
+            );
+          });
+        syncSelectedTextControls();
+      }
+      function getSelectedPreviewLine() {
+        if (!previewEditing) return null;
+        return Array.from(
+          $("resumeContent").querySelectorAll('[data-editable="true"]'),
+        ).find(
+          (node) => node.dataset.editKey === selectedPreviewKey && !node.hidden,
+        );
+      }
+      function selectPreviewLine(node) {
+        $("resumeContent")
+          .querySelectorAll(".selected-line")
+          .forEach((item) => item.classList.remove("selected-line"));
+        selectedPreviewKey = node.dataset.editKey;
+        node.classList.add("selected-line");
+        syncSelectedTextControls();
+      }
+      function syncSelectedTextControls() {
+        const node = getSelectedPreviewLine();
+        $("selectedLineLabel").textContent = node
+          ? `Selected: ${node.textContent.trim().slice(0, 36) || "empty line"}`
+          : "Select a resume line to edit it";
+        $("lineFont").disabled = !node;
+        $("lineFontSize").disabled = !node;
+        $("lineBold").disabled = !node;
+        $("lineItalic").disabled = !node;
+        $("removeSelectedLine").disabled = !node;
+        $("removeSelectedLine").textContent = node
+          ? node.matches(".r-section h2")
+            ? "Remove section"
+            : node.closest(".entry")
+              ? "Remove entry"
+              : "Remove line"
+          : "Remove line";
+        if (!node) {
+          $("lineBold").setAttribute("aria-pressed", "false");
+          $("lineItalic").setAttribute("aria-pressed", "false");
+          return;
+        }
+        $("lineFont").value = node.style.fontFamily || "";
+        $("lineFontSize").value = String(
+          Math.round(Number.parseFloat(getComputedStyle(node).fontSize)),
+        );
+        $("lineBold").setAttribute(
+          "aria-pressed",
+          String(Number.parseInt(getComputedStyle(node).fontWeight, 10) >= 600),
+        );
+        $("lineItalic").setAttribute(
+          "aria-pressed",
+          String(getComputedStyle(node).fontStyle === "italic"),
+        );
+      }
+      function saveSelectedTextStyle(node) {
+        previewTextStyles[node.dataset.editKey] = {
+          fontFamily: node.style.fontFamily,
+          fontSize: node.style.fontSize,
+          fontWeight: node.style.fontWeight,
+          fontStyle: node.style.fontStyle,
+        };
+      }
+      function applySelectedTextStyle(property, value) {
+        const node = getSelectedPreviewLine();
+        if (!node) return;
+        if (property === "fontSize") {
+          const size = Number(value);
+          if (!Number.isFinite(size) || size < 6 || size > 72) {
+            alert("Choose a line font size from 6 to 72 px.");
+            syncSelectedTextControls();
+            return;
+          }
+          node.style.fontSize = `${size}px`;
+        } else if (property === "fontFamily") {
+          node.style.fontFamily = value;
+        }
+        saveSelectedTextStyle(node);
+        syncSelectedTextControls();
+      }
+      function toggleSelectedTextStyle(property) {
+        const node = getSelectedPreviewLine();
+        if (!node) return;
+        if (property === "bold") {
+          const isBold =
+            Number.parseInt(getComputedStyle(node).fontWeight, 10) >= 600;
+          node.style.fontWeight = isBold ? "400" : "700";
+        } else if (property === "italic") {
+          node.style.fontStyle =
+            getComputedStyle(node).fontStyle === "italic" ? "normal" : "italic";
+        }
+        saveSelectedTextStyle(node);
+        syncSelectedTextControls();
+      }
+      function removeSelectedPreviewContent() {
+        const node = getSelectedPreviewLine();
+        if (!node) return;
+        const section = node.closest(".r-section");
+        if (node.matches(".r-section h2") && section) {
+          deletedPreviewSections.add(section.dataset.editSectionKey);
+          section.hidden = true;
+        } else {
+          const entry = node.closest(".entry");
+          if (entry) {
+            deletedPreviewKeys.add(entry.dataset.editEntryKey);
+            entry.hidden = true;
+          } else {
+            deletedPreviewKeys.add(node.dataset.editKey);
+            node.hidden = true;
+          }
+          if (section) hideEmptyPreviewSection(section);
+        }
+        selectedPreviewKey = null;
+        syncSelectedTextControls();
+      }
+      function hideEmptyPreviewSection(section) {
+        const hasContent = Array.from(
+          section.querySelectorAll(".entry, p, ul, .skills"),
+        ).some((item) => {
+          if (item.hidden) return false;
+          if (item.matches(".skills")) {
+            return Array.from(item.querySelectorAll("span")).some(
+              (chip) => !chip.hidden,
+            );
+          }
+          if (item.matches("ul")) {
+            return Array.from(item.querySelectorAll("li")).some(
+              (line) => !line.hidden,
+            );
+          }
+          return true;
+        });
+        if (!hasContent) {
+          deletedPreviewSections.add(section.dataset.editSectionKey);
+          section.hidden = true;
+        }
+      }
+      function clearPreviewEdits() {
+        previewTextEdits = {};
+        previewTextStyles = {};
+        deletedPreviewKeys.clear();
+        deletedPreviewSections.clear();
+        selectedPreviewKey = null;
+        photoSettings = { ...defaultPhotoSettings };
+        syncPhotoControls();
+        render();
+      }
+      function syncPhotoControls() {
+        $("photoSize").value = String(photoSettings.size);
+        $("photoZoom").value = String(photoSettings.zoom);
+        $("photoX").value = String(photoSettings.x);
+        $("photoY").value = String(photoSettings.y);
+        $("photoShape").value = photoSettings.shape;
+        $("photoSizeValue").value = `${photoSettings.size} px`;
+        $("photoZoomValue").value = `${photoSettings.zoom}%`;
+        $("photoXValue").value = `${photoSettings.x}%`;
+        $("photoYValue").value = `${photoSettings.y}%`;
+        document
+          .querySelectorAll(
+            ".photo-tools input, .photo-tools select, #removePhoto",
+          )
+          .forEach((control) => (control.disabled = !photoData));
+      }
+      function updatePhotoSettings() {
+        photoSettings = {
+          size: Number($("photoSize").value),
+          zoom: Number($("photoZoom").value),
+          x: Number($("photoX").value),
+          y: Number($("photoY").value),
+          shape: $("photoShape").value,
+        };
+        syncPhotoControls();
+        render();
+      }
+      function removeResumePhoto() {
+        photoData = "";
+        $("photo").value = "";
+        $("photoPreview").style.display = "none";
+        $("photoPlaceholder").style.display = "grid";
+        $("photoSourceNote").textContent =
+          "JPG or PNG · Stored in this browser only";
+        photoSettings = { ...defaultPhotoSettings };
+        syncPhotoControls();
+        render();
+      }
+      function updatePreviewSettings() {
+        const presets = {
+          a4: [210, 297],
+          letter: [215.9, 279.4],
+          legal: [215.9, 355.6],
+        };
+        const isCustom = $("paperSize").value === "custom";
+        document
+          .querySelectorAll(".custom-paper")
+          .forEach((label) => (label.hidden = !isCustom));
+        const [width, height] = isCustom
+          ? [Number($("paperWidth").value), Number($("paperHeight").value)]
+          : presets[$("paperSize").value];
+        if (
+          !Number.isFinite(width) ||
+          !Number.isFinite(height) ||
+          width < 100 ||
+          width > 500 ||
+          height < 100 ||
+          height > 700
+        ) {
+          alert(
+            "Enter a page width from 100–500 mm and height from 100–700 mm.",
+          );
+          return;
+        }
+        const resume = $("resume");
+        resume.style.setProperty("--paper-width", `${width}mm`);
+        resume.style.setProperty("--paper-height", `${height}mm`);
+        resume.style.width = `${Math.min(width * 3.7795, 794)}px`;
+        resume.style.minHeight = `${height * 3.7795}px`;
+        resume.style.maxWidth = "100%";
+        resume.style.fontFamily = $("resumeFont").value;
+        resume.style.setProperty("--text-scale", $("resumeTextSize").value);
+        $("paper-wrap").dataset.zoom = $("previewZoom").value;
+        $("printPageRule").textContent =
+          `@page { size: ${width}mm ${height}mm; margin: 0; }`;
+      }
+      function buildTemplates() {
+        const host = $("templates");
+        host.innerHTML = "";
+        const layouts = [
+          "Executive",
+          "Modern",
+          "Left rail",
+          "Sidebar",
+          "Editorial",
+          "Centered",
+          "Framed",
+          "Banner",
+          "Accent",
+          "Signature",
+        ];
+        for (let i = 1; i <= 10; i++) {
+          const b = document.createElement("button");
+          b.className = "tpl";
+          b.dataset.n = i;
+          b.dataset.photo = i % 2 === 0 ? "photo" : "no";
+          const layout = i;
+          b.dataset.layout = layouts[layout - 1].toLowerCase();
+          const p = palettes[i - 1];
+          b.innerHTML = `<div class="mini" data-layout="${layout}" style="--c:${p[0]}"><div style="width:25%;background:${p[0]};border-radius:2px"></div><div style="flex:1;padding:3px"><i></i><i style="width:65%;margin-top:5px"></i><i style="width:85%;margin-top:8px"></i><i style="width:75%;margin-top:4px"></i></div></div><b>Design ${String(i).padStart(2, "0")} · ${layouts[layout - 1]}</b><small>Palette ${String(i).padStart(2, "0")} · ${i % 2 === 0 ? "Photo ready" : "No photo"}</small>`;
+          b.onclick = () => choose(i);
+          host.appendChild(b);
+        }
+      }
+      function filterTemplates() {
+        const q = $("templateSearch").value.toLowerCase(),
+          f = $("photoFilter").value;
+        document.querySelectorAll(".tpl").forEach((b) => {
+          const n = Number(b.dataset.n),
+            name =
+              b.textContent.toLowerCase() +
+              ` design ${String(n).padStart(2, "0")}`;
+          b.style.display =
+            name.includes(q) && (f === "all" || f === b.dataset.photo)
+              ? "block"
+              : "none";
+        });
+      }
+      function resetForm() {
+        if (!confirm("Clear all entered details and start again?")) return;
+        document
+          .querySelectorAll(
+            ".layout > .panel input:not([type=file]), .layout > .panel textarea",
+          )
+          .forEach((x) => (x.value = ""));
+        $("photo").value = "";
+        photoData = "";
+        $("photoPreview").style.display = "none";
+        $("photoPlaceholder").style.display = "grid";
+        $("photoSourceNote").textContent =
+          "JPG or PNG · Stored in this browser only";
+        photoSettings = { ...defaultPhotoSettings };
+        entries = { experience: [], education: [], projects: [] };
+        ["experience", "education", "projects"].forEach(drawEntryFields);
+        previewTextEdits = {};
+        previewTextStyles = {};
+        deletedPreviewKeys.clear();
+        deletedPreviewSections.clear();
+        selectedPreviewKey = null;
+        previewEditing = false;
+        galleryTemplate = null;
+        $("editToggle").textContent = "Edit preview";
+        syncPhotoControls();
+        render();
+      }
+      function loadGalleryDemoFromUrl() {
+        const rawDemo = new URLSearchParams(window.location.search).get("demo");
+        if (!rawDemo) return;
+        try {
+          const demo = JSON.parse(rawDemo);
+          const resumeData = demo?.resume;
+          if (
+            demo?.version !== 1 ||
+            !Number.isInteger(demo.id) ||
+            demo.id < 1 ||
+            demo.id > 120 ||
+            !Number.isInteger(demo.layout) ||
+            demo.layout < 1 ||
+            demo.layout > 20 ||
+            !Number.isInteger(demo.variant) ||
+            demo.variant < 1 ||
+            demo.variant > 6 ||
+            !Number.isInteger(demo.paletteIndex) ||
+            demo.paletteIndex < 0 ||
+            demo.paletteIndex > 5 ||
+            typeof demo.photoReady !== "boolean" ||
+            !resumeData ||
+            !resumeData.entries ||
+            !["experience", "education", "projects"].every((type) =>
+              Array.isArray(resumeData.entries[type]),
+            )
+          ) {
+            throw new Error("The selected resume demo has invalid data.");
+          }
+          [
+            "name",
+            "role",
+            "email",
+            "phone",
+            "location",
+            "link",
+            "summary",
+            "skills",
+            "certs",
+            "languages",
+            "dob",
+            "fatherName",
+            "nationality",
+            "maritalStatus",
+          ].forEach((id) => {
+            if (typeof resumeData[id] !== "string") {
+              throw new Error(`The selected resume demo is missing ${id}.`);
+            }
+            $(id).value = resumeData[id];
+          });
+          entries = {
+            experience: resumeData.entries.experience,
+            education: resumeData.entries.education,
+            projects: resumeData.entries.projects,
+          };
+          ["experience", "education", "projects"].forEach(drawEntryFields);
+          selected = demo.photoReady ? 2 : 1;
+          galleryTemplate = {
+            id: demo.id,
+            layout: demo.layout,
+            variant: demo.variant,
+            paletteIndex: demo.paletteIndex,
+          };
+          photoData = demo.photoReady
+            ? createDemoAvatarDataUri(
+                resumeData.name,
+                palettes[demo.paletteIndex][0],
+              )
+            : "";
+          $("photo").value = "";
+          $("photoPreview").src = photoData;
+          $("photoPreview").style.display = photoData ? "block" : "none";
+          $("photoPlaceholder").style.display = photoData ? "none" : "grid";
+          $("photoSourceNote").textContent = photoData
+            ? "Demo avatar · upload your photo to replace it"
+            : "JPG or PNG · Stored in this browser only";
+          photoSettings = { ...defaultPhotoSettings };
+          previewTextEdits = {};
+          previewTextStyles = {};
+          deletedPreviewKeys.clear();
+          deletedPreviewSections.clear();
+          selectedPreviewKey = null;
+          previewEditing = false;
+          $("editToggle").textContent = "Edit preview";
+          syncPhotoControls();
+          window.history.replaceState(null, "", window.location.pathname);
+        } catch (error) {
+          console.error("Could not load the selected resume demo.", error);
+          alert(
+            "That resume demo could not be loaded. Please choose it again.",
+          );
+        }
+      }
+      buildTemplates();
+      loadGalleryDemoFromUrl();
+      render();
+      syncPhotoControls();
+      updatePreviewSettings();
+    </script>
+  </body>
+</html>
