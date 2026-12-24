@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 :root {
   --bg: #f3f4f6;
   --panel: #ffffff;
@@ -45,9 +47,9 @@ body {
       rgba(239, 246, 255, 0.82) 48%,
       rgba(255, 241, 248, 0.84)
     ),
-    url("../assets/skills-background-optimized.jpg") center / cover;
+    url("../assets/skills-background-optimized.jpg") center / cover fixed;
   color: var(--text);
-  font-family: system-ui, "Segoe UI", sans-serif;
+  font-family: "DM Sans", sans-serif;
   line-height: 1.65;
 }
 
@@ -83,7 +85,7 @@ a {
 
 .brand {
   font:
-    700 1.1rem system-ui,
+    700 1.1rem "Space Grotesk",
     sans-serif;
   letter-spacing: 0.04em;
 }
@@ -219,10 +221,10 @@ a {
 
 .hero h1 {
   font:
-    700 5.2rem / 1.05 system-ui,
+    700 5.2rem / 1.05 "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(2.8rem, 7vw, 5.2rem) / 1.05 system-ui,
+    700 clamp(2.8rem, 7vw, 5.2rem) / 1.05 "Space Grotesk",
     sans-serif;
   margin: 16px 0;
 }
@@ -417,10 +419,10 @@ a {
 
 .section-head h2 {
   font:
-    700 3rem system-ui,
+    700 3rem "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(2rem, 4vw, 3rem) system-ui,
+    700 clamp(2rem, 4vw, 3rem) "Space Grotesk",
     sans-serif;
   margin: 7px 0;
 }
@@ -460,7 +462,7 @@ a {
 
 .card h3 {
   font:
-    600 1.2rem system-ui,
+    600 1.2rem "Space Grotesk",
     sans-serif;
   margin: 8px 0;
 }
@@ -525,7 +527,7 @@ a {
 }
 
 .social-link strong {
-  font-family: system-ui, sans-serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 .social-link span {
@@ -608,10 +610,10 @@ a {
 
 .page-hero h1 {
   font:
-    700 4rem system-ui,
+    700 4rem "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(2.4rem, 6vw, 4rem) system-ui,
+    700 clamp(2.4rem, 6vw, 4rem) "Space Grotesk",
     sans-serif;
   margin: 8px 0;
 }
@@ -691,7 +693,7 @@ a {
   margin: 0 0 12px;
   color: var(--text);
   font:
-    700 clamp(1.35rem, 4vw, 1.75rem) system-ui,
+    700 clamp(1.35rem, 4vw, 1.75rem) "Space Grotesk",
     sans-serif;
 }
 
@@ -836,10 +838,10 @@ html.intro-pending body {
 .intro-name {
   color: #f8fafc;
   font:
-    700 3.8rem / 1.1 system-ui,
+    700 3.8rem / 1.1 "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(1.25rem, 5vw, 3.8rem) / 1.1 system-ui,
+    700 clamp(1.25rem, 5vw, 3.8rem) / 1.1 "Space Grotesk",
     sans-serif;
   letter-spacing: 0.08em;
   text-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
@@ -915,7 +917,7 @@ html.intro-pending body {
 .welcome-hero {
   min-height: 390px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 48px;
   margin: 48px 0 24px;
@@ -928,16 +930,12 @@ html.intro-pending body {
   animation: fade-up 0.65s ease both;
 }
 
-.welcome-copy {
-  min-width: 0;
-}
-
 .welcome-copy h1 {
   font:
-    700 4.2rem / 1.08 system-ui,
+    700 4.2rem / 1.08 "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(2.4rem, 6vw, 4.2rem) / 1.08 system-ui,
+    700 clamp(2.4rem, 6vw, 4.2rem) / 1.08 "Space Grotesk",
     sans-serif;
   margin: 14px 0;
 }
@@ -1038,7 +1036,7 @@ html.intro-pending body {
 .game-detail-heading h2 {
   margin: 2px 0 0;
   font:
-    700 clamp(1.25rem, 3vw, 1.65rem) system-ui,
+    700 clamp(1.25rem, 3vw, 1.65rem) "Space Grotesk",
     sans-serif;
 }
 
@@ -1105,7 +1103,7 @@ html.intro-pending body {
 .game-card-intro h2 {
   margin: 8px 0;
   font:
-    700 1.4rem system-ui,
+    700 1.4rem "Space Grotesk",
     sans-serif;
 }
 
@@ -1131,7 +1129,7 @@ html.intro-pending body {
 .game-panel h3 {
   margin: 0 0 12px;
   font:
-    700 1.3rem system-ui,
+    700 1.3rem "Space Grotesk",
     sans-serif;
 }
 
@@ -1322,6 +1320,15 @@ body:not(.welcome-page) {
   right: calc(20px + env(safe-area-inset-right, 0px));
 }
 
+.welcome-page .game-toggle {
+  position: fixed;
+  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.2);
+}
+
 .calculator-game-heading {
   display: flex;
   align-items: flex-start;
@@ -1331,10 +1338,10 @@ body:not(.welcome-page) {
 
 .calculator-game-heading h2 {
   font:
-    700 2rem system-ui,
+    700 2rem "Space Grotesk",
     sans-serif;
   font:
-    700 clamp(1.6rem, 3vw, 2rem) system-ui,
+    700 clamp(1.6rem, 3vw, 2rem) "Space Grotesk",
     sans-serif;
   margin: 6px 0;
 }
@@ -1361,7 +1368,7 @@ body:not(.welcome-page) {
   border-radius: 14px;
   background: rgba(243, 244, 246, 0.85);
   font:
-    700 1.8rem system-ui,
+    700 1.8rem "Space Grotesk",
     sans-serif;
 }
 
@@ -1549,28 +1556,8 @@ body:not(.welcome-page) {
 
   .welcome-hero {
     min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 24px;
+    gap: 28px;
     padding: 32px;
-    text-align: center;
-  }
-
-  .welcome-copy {
-    width: 100%;
-  }
-
-  .welcome-copy h1 {
-    font-size: clamp(2rem, 7vw, 3rem);
-  }
-
-  .welcome-copy .lead {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .welcome-photo {
-    grid-row: 1;
   }
 
   .welcome-copy h1 {
@@ -2751,9 +2738,27 @@ body:not(.welcome-page) {
 .project-banner {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   border-radius: 12px;
   object-fit: contain;
+}
+
+.projects-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(92%, 1100px);
+  margin: 18px auto 28px;
+}
+
+.projects-page .page-utility-tab {
+  position: static;
+  bottom: auto;
+  left: auto;
+  right: auto;
 }
 
 .project-card-content {
