@@ -6,12 +6,12 @@
     <title>Resume Studio — Build a Resume That Gets Noticed</title>
     <style>
       :root {
-        --ink: #182235;
-        --muted: #68758b;
-        --brand: #635bff;
-        --line: #e5e9f2;
+        --ink: #172033;
+        --muted: #67748a;
+        --brand: #5146e5;
+        --line: #e3e8f1;
         --surface: #fff;
-        --bg: #f5f7fc;
+        --bg: #f3f5fa;
       }
       * {
         box-sizing: border-box;
@@ -43,7 +43,7 @@
       }
       .top {
         height: 68px;
-        background: #fff;
+        background: rgb(255 255 255 / 94%);
         border-bottom: 1px solid var(--line);
         display: flex;
         align-items: center;
@@ -52,6 +52,7 @@
         position: sticky;
         top: 0;
         z-index: 5;
+        backdrop-filter: blur(14px);
       }
       .logo {
         font-size: 20px;
@@ -68,6 +69,10 @@
       .primary {
         background: var(--brand);
         color: white;
+        box-shadow: 0 4px 12px #5146e533;
+      }
+      .primary:hover {
+        background: #4338ca;
       }
       .soft {
         background: #eeedff;
@@ -78,9 +83,535 @@
         border: 1px solid var(--line);
         color: var(--ink);
       }
+      #homeScreen[hidden],
+      #editorScreen[hidden] {
+        display: none !important;
+      }
+      .home-screen {
+        min-height: 100vh;
+        background: #f7f8fc;
+        color: #172033;
+      }
+      .home-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 20px;
+        min-height: 70px;
+        padding: 0 clamp(18px, 4vw, 56px);
+        background: rgb(255 255 255 / 94%);
+        border-bottom: 1px solid #e6e9f1;
+        backdrop-filter: blur(14px);
+      }
+      .home-brand {
+        justify-self: start;
+        padding: 0;
+        background: transparent;
+        color: #182235;
+        font-size: 20px;
+        font-weight: 850;
+        letter-spacing: -0.7px;
+      }
+      .home-brand span {
+        color: #5146e5;
+      }
+      .home-nav,
+      .home-header-actions,
+      .home-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .home-nav button {
+        padding: 9px 13px;
+        background: transparent;
+        color: #59657b;
+        font-size: 13px;
+      }
+      .home-nav button:hover,
+      .home-nav button[aria-current="page"] {
+        background: #f0efff;
+        color: #4f46e5;
+      }
+      .home-header-actions {
+        justify-self: end;
+      }
+      .home-private-note {
+        color: #657187;
+        font-size: 12px;
+      }
+      .home-main {
+        width: min(1320px, 100%);
+        margin: 0 auto;
+        padding: 30px clamp(18px, 4vw, 56px) 72px;
+      }
+      .home-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+        gap: 36px;
+        align-items: center;
+        min-height: 286px;
+        padding: clamp(24px, 4vw, 48px);
+        overflow: hidden;
+        border-radius: 26px;
+        background:
+          radial-gradient(ellipse at 87% 14%, #a5a0ff70 0, transparent 34%),
+          linear-gradient(115deg, #171d3a, #343080 64%, #6157e8);
+        color: white;
+        box-shadow: 0 18px 48px #312c7726;
+      }
+      .home-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 13px;
+        color: #dad9ff;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+      }
+      .home-eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #a9f0d1;
+        content: "";
+      }
+      .home-hero h1 {
+        max-width: 630px;
+        margin: 0 0 12px;
+        font-size: clamp(30px, 4.2vw, 48px);
+        line-height: 1.04;
+        letter-spacing: -1.7px;
+      }
+      .home-hero p {
+        max-width: 560px;
+        margin: 0 0 20px;
+        color: #dedfff;
+        font-size: 14px;
+      }
+      .home-search {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: min(520px, 100%);
+        min-height: 48px;
+        margin-bottom: 14px;
+        padding: 0 14px;
+        border: 1px solid #ffffff50;
+        border-radius: 12px;
+        background: #fffffffa;
+        color: #667187;
+      }
+      .home-search-icon {
+        color: #5146e5;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .home-search input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #172033;
+        font-size: 13px;
+      }
+      .home-search input::placeholder {
+        color: #7a8598;
+      }
+      .home-actions {
+        flex-wrap: wrap;
+      }
+      .home-actions .ghost {
+        border-color: #ffffff50;
+        background: #ffffff12;
+        color: white;
+      }
+      .home-privacy {
+        margin-top: 13px;
+        color: #d3d5f7;
+        font-size: 11px;
+      }
+      .home-hero-art {
+        position: relative;
+        display: grid;
+        min-height: 220px;
+        place-items: center;
+      }
+      .home-hero-glow {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: #9c96ff30;
+        filter: blur(10px);
+      }
+      .home-hero-paper {
+        position: relative;
+        width: 168px;
+        min-height: 214px;
+        padding: 20px 17px;
+        transform: rotate(4deg);
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 18px 50px #100f3260;
+        color: #20283a;
+      }
+      .home-hero-paper::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 8px;
+        border-radius: 8px 8px 0 0;
+        background: #665ce9;
+        content: "";
+      }
+      .home-paper-avatar {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        margin-bottom: 11px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9e9ff;
+        color: #5146e5;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .home-paper-line {
+        height: 5px;
+        margin: 7px 0;
+        border-radius: 5px;
+        background: #e8ebf2;
+      }
+      .home-paper-line.strong {
+        width: 74%;
+        height: 8px;
+        background: #333d53;
+      }
+      .home-paper-line.accent {
+        width: 43%;
+        background: #8a83f4;
+      }
+      .home-paper-section {
+        width: 38%;
+        height: 4px;
+        margin-top: 15px;
+        border-radius: 4px;
+        background: #5146e5;
+      }
+      .home-section {
+        margin-top: 32px;
+      }
+      .home-section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .home-section-head h2 {
+        margin: 0;
+        color: #1b2539;
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      .home-section-head p {
+        margin: 3px 0 0;
+        color: #758096;
+        font-size: 12px;
+      }
+      .home-section-link {
+        padding: 7px 10px;
+        background: transparent;
+        color: #5146e5;
+        font-size: 12px;
+      }
+      .home-category-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .home-category-card {
+        display: flex;
+        min-height: 122px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 15px;
+        border: 1px solid #e5e8f0;
+        border-radius: 15px;
+        background: white;
+        color: #263149;
+        text-align: left;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+      .home-category-card:hover,
+      .home-template-card:hover,
+      .home-project-card:hover {
+        transform: translateY(-2px);
+        border-color: #c9c5ff;
+        box-shadow: 0 12px 28px #1f285014;
+      }
+      .home-category-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 10px;
+        background: #f0efff;
+        color: #5146e5;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .home-category-card strong {
+        font-size: 12px;
+      }
+      .home-category-card small {
+        color: #7a8599;
+        font-size: 10px;
+      }
+      .home-template-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .home-template-card {
+        min-width: 0;
+        padding: 11px;
+        border: 1px solid #e5e8f0;
+        border-radius: 15px;
+        background: white;
+        color: #263149;
+        text-align: left;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+      .home-template-paper {
+        display: flex;
+        height: 150px;
+        gap: 8px;
+        overflow: hidden;
+        padding: 13px 15px;
+        border: 1px solid #edf0f5;
+        border-radius: 9px;
+        background: #fff;
+      }
+      .home-template-rail {
+        width: 25%;
+        border-radius: 3px;
+        background: var(--template-accent, #5146e5);
+      }
+      .home-template-body {
+        flex: 1;
+        padding-top: 4px;
+      }
+      .home-template-line {
+        height: 5px;
+        margin: 7px 0;
+        border-radius: 5px;
+        background: #e7eaf0;
+      }
+      .home-template-line:first-child {
+        width: 70%;
+        height: 8px;
+        background: #384258;
+      }
+      .home-template-line.short {
+        width: 62%;
+      }
+      .home-template-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 11px 2px 2px;
+      }
+      .home-template-meta strong {
+        display: block;
+        font-size: 12px;
+      }
+      .home-template-meta small {
+        color: #778398;
+        font-size: 10px;
+      }
+      .home-use-link {
+        flex: 0 0 auto;
+        padding: 7px 9px;
+        border-radius: 8px;
+        background: #f0efff;
+        color: #5146e5;
+        font-size: 10px;
+      }
+      .home-project-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .home-project-card {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid #e5e8f0;
+        border-radius: 14px;
+        background: white;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+      .home-project-mark {
+        display: grid;
+        width: 40px;
+        height: 50px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #e4e6f4;
+        border-top: 4px solid #655be8;
+        border-radius: 5px;
+        background: #fafaff;
+        color: #5146e5;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .home-project-detail {
+        min-width: 0;
+        flex: 1;
+      }
+      .home-project-detail strong,
+      .home-project-detail small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .home-project-detail strong {
+        color: #253149;
+        font-size: 12px;
+      }
+      .home-project-detail small {
+        margin-top: 3px;
+        color: #7a8599;
+        font-size: 10px;
+      }
+      .home-project-card button {
+        flex: 0 0 auto;
+        padding: 7px 9px;
+        background: #f0efff;
+        color: #5146e5;
+        font-size: 10px;
+      }
+      .home-empty {
+        grid-column: 1 / -1;
+        padding: 21px;
+        border: 1px dashed #d6dae6;
+        border-radius: 14px;
+        background: #fff;
+        color: #758096;
+        font-size: 12px;
+      }
+      .home-empty[hidden] {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        .home-category-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .home-project-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 620px) {
+        .home-header {
+          grid-template-columns: 1fr auto;
+          gap: 8px;
+          min-height: 62px;
+          padding: 0 14px;
+        }
+        .home-nav {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          justify-content: center;
+          margin: 0 -14px;
+          padding: 4px 10px 8px;
+          border-top: 1px solid #eef0f5;
+        }
+        .home-nav button {
+          padding: 7px 10px;
+          font-size: 11px;
+        }
+        .home-header-actions {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .home-private-note {
+          display: none;
+        }
+        .home-main {
+          padding: 15px 14px 90px;
+        }
+        .home-hero {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          min-height: 0;
+          padding: 23px 20px;
+          border-radius: 20px;
+        }
+        .home-hero h1 {
+          font-size: 34px;
+        }
+        .home-hero p {
+          font-size: 12px;
+        }
+        .home-hero-art {
+          display: none;
+        }
+        .home-section {
+          margin-top: 25px;
+        }
+        .home-section-head h2 {
+          font-size: 16px;
+        }
+        .home-category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .home-category-card {
+          min-height: 104px;
+          padding: 12px;
+        }
+        .home-template-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .home-template-paper {
+          height: 120px;
+          padding: 10px;
+        }
+        .home-template-meta {
+          align-items: start;
+          flex-direction: column;
+        }
+        .home-use-link {
+          width: 100%;
+          text-align: center;
+        }
+        .home-project-list {
+          grid-template-columns: 1fr;
+        }
+        .home-section-head {
+          align-items: start;
+        }
+      }
       .hero {
         padding: 34px 4vw 24px;
-        background: linear-gradient(115deg, #171d3a, #343080 65%, #6b62ff);
+        background:
+          radial-gradient(ellipse at 86% 4%, #8179ff80 0, transparent 38%),
+          linear-gradient(115deg, #151b35, #2d2b69 65%, #5146e5);
         color: white;
       }
       .hero h1 {
@@ -97,7 +628,7 @@
       .wrap {
         max-width: 1500px;
         margin: auto;
-        padding: 24px 4vw 60px;
+        padding: 24px 4vw 120px;
       }
       .steps {
         display: flex;
@@ -127,9 +658,9 @@
       .panel {
         background: #fff;
         border: 1px solid var(--line);
-        border-radius: 17px;
+        border-radius: 18px;
         padding: 20px;
-        box-shadow: 0 5px 22px #1b27500a;
+        box-shadow: 0 8px 28px #1b27500c;
       }
       .panel h2 {
         font-size: 19px;
@@ -178,7 +709,7 @@
       .field input:focus,
       .field textarea:focus {
         border-color: var(--brand);
-        box-shadow: 0 0 0 3px #635bff18;
+        box-shadow: 0 0 0 3px #5146e51a;
       }
       .field textarea {
         min-height: 76px;
@@ -247,6 +778,18 @@
         margin: 0;
         font-size: 18px;
       }
+      .sample-badge {
+        display: inline-block;
+        margin-left: 5px;
+        padding: 3px 7px;
+        border-radius: 20px;
+        background: #eeedff;
+        color: #5146e5;
+        vertical-align: middle;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
       .preview-actions {
         display: flex;
         gap: 7px;
@@ -265,7 +808,7 @@
       .resume {
         --accent: #344b70;
         --accent2: #eaf0f7;
-        background: white;
+        background: var(--paper-bg, white);
         color: #222;
         min-height: 1050px;
         width: 100%;
@@ -293,9 +836,38 @@
         font-size: calc(10px * var(--text-scale, 1));
         color: #5d6675;
         display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
         margin-bottom: 22px;
+      }
+      .resume .contact-line {
+        display: flex;
+        gap: 7px;
+        align-items: baseline;
+        overflow-wrap: anywhere;
+      }
+      .resume .contact-line strong {
+        color: var(--accent);
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+      }
+      .resume .contact-icon {
+        display: inline-grid;
+        width: 15px;
+        flex: 0 0 15px;
+        place-items: center;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .resume .contact a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .resume .contact a:hover {
+        color: var(--accent);
+        text-decoration: underline;
       }
       .resume .r-photo-frame {
         display: block;
@@ -372,6 +944,37 @@
         color: var(--accent);
         padding: 4px 8px;
         border-radius: 20px;
+      }
+      .resume .r-image-layer {
+        margin: 12px 0;
+        text-align: center;
+      }
+      .resume .r-image-layer img {
+        display: block;
+        max-width: 100%;
+        max-height: 260px;
+        margin: auto;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+      .resume .r-shape-layer {
+        margin: 12px 0;
+        break-inside: avoid;
+      }
+      .resume .r-shape-layer[data-shape="line"] {
+        height: 3px;
+        background: var(--accent);
+      }
+      .resume .r-shape-layer[data-shape="box"] {
+        height: 24px;
+        border: 2px solid var(--accent);
+        border-radius: 5px;
+      }
+      .resume .r-shape-layer[data-shape="circle"] {
+        width: 42px;
+        height: 42px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
       }
       .resume[data-style="2"] {
         border-top: 12px solid var(--accent);
@@ -497,6 +1100,20 @@
       .resume[data-style="20"] .r-section {
         border-top: 1px dotted var(--accent);
         padding-top: 10px;
+      }
+      .resume[data-custom-background="true"] {
+        background: var(--paper-bg) !important;
+      }
+      .resume[data-heading-style="bar"] .r-section h2 {
+        border: 0;
+        border-radius: 4px;
+        background: var(--accent2);
+        padding: 5px 8px;
+      }
+      .resume[data-heading-style="rail"] .r-section h2 {
+        border: 0;
+        border-left: 3px solid var(--accent);
+        padding-left: 8px;
       }
       .resume[data-variant="2"] #resumeContent > div:first-child {
         margin: -42px -48px 20px;
@@ -644,6 +1261,263 @@
         flex-wrap: wrap;
         margin: 10px 0 14px;
       }
+      .design-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 12px;
+        align-items: end;
+        margin-top: 14px;
+      }
+      .design-controls .field {
+        margin: 0;
+      }
+      .design-toggle-option {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        color: #344054;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: none;
+      }
+      .design-toggle-option input {
+        margin: 0;
+        accent-color: #5149df;
+      }
+      .design-controls input[type="color"] {
+        width: 100%;
+        height: 40px;
+        padding: 4px;
+        border: 1px solid #dce2ed;
+        border-radius: 9px;
+        background: #fff;
+      }
+      .design-controls select {
+        width: 100%;
+        border: 1px solid #dce2ed;
+        border-radius: 9px;
+        padding: 9px 10px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .design-intro {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .editor-dock {
+        position: fixed;
+        z-index: 20;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+        pointer-events: none;
+      }
+      .dock-inner {
+        width: min(940px, 100%);
+        pointer-events: auto;
+      }
+      .dock-panel {
+        max-height: min(62vh, 640px);
+        margin-bottom: 10px;
+        padding: 14px;
+        overflow: auto;
+        background: #fff;
+        border: 1px solid #e1e5ef;
+        border-radius: 18px;
+        box-shadow: 0 16px 48px #18223530;
+      }
+      .dock-panel[hidden],
+      .dock-content[hidden] {
+        display: none !important;
+      }
+      .dock-content > .panel,
+      .dock-content > .editor-tools {
+        margin: 0;
+        box-shadow: none;
+      }
+      .dock-content > .panel + .panel {
+        margin-top: 12px;
+      }
+      .dock-nav {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+        padding: 8px;
+        background: #fff;
+        border: 1px solid #e1e5ef;
+        border-radius: 17px;
+        box-shadow: 0 8px 30px #18223524;
+      }
+      .dock-tab {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        min-width: 0;
+        padding: 7px 4px;
+        border-radius: 11px;
+        background: transparent;
+        color: #68758b;
+        font-size: 11px;
+      }
+      .dock-tab .dock-icon {
+        font-size: 17px;
+        line-height: 1.2;
+      }
+      .dock-tab[aria-selected="true"] {
+        background: #eeedff;
+        color: #4f46e5;
+      }
+      .dock-download {
+        background: var(--brand);
+        color: #fff;
+      }
+      .dock-download:hover {
+        background: #5149df;
+      }
+      .dock-content .design-controls {
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      }
+      .dock-heading {
+        margin: 0 0 10px;
+        font-size: 15px;
+      }
+      .layer-list,
+      .media-list,
+      .project-list {
+        display: grid;
+        gap: 8px;
+      }
+      .layer-card,
+      .media-card,
+      .project-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fff;
+      }
+      .layer-card > div:first-child,
+      .media-card > div:first-child,
+      .project-card > div:first-child {
+        min-width: 0;
+      }
+      .layer-card strong,
+      .media-card strong,
+      .project-card strong {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+      .layer-card small,
+      .media-card small,
+      .project-card small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .layer-actions,
+      .media-actions,
+      .project-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .layer-actions button,
+      .media-actions button,
+      .project-actions button {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .layer-card textarea {
+        width: 100%;
+        min-height: 55px;
+        margin-top: 6px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 7px;
+        font: inherit;
+        font-size: 12px;
+      }
+      .media-card img,
+      .media-card video {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        border-radius: 8px;
+        background: #f0f2f8;
+        object-fit: cover;
+      }
+      .media-upload {
+        margin: 8px 0 12px;
+        padding: 12px;
+        border: 1px dashed #c9cfe0;
+        border-radius: 11px;
+        background: #f9faff;
+      }
+      .media-upload input {
+        width: 100%;
+        margin-top: 7px;
+        font-size: 12px;
+      }
+      .export-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .modal-backdrop {
+        position: fixed;
+        z-index: 30;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #1118278c;
+        backdrop-filter: blur(4px);
+      }
+      .modal-backdrop[hidden] {
+        display: none !important;
+      }
+      .dashboard-modal {
+        width: min(760px, 100%);
+        max-height: min(82vh, 760px);
+        overflow: auto;
+        padding: 22px;
+        border: 1px solid #e6eaf2;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 25px 80px #11182745;
+      }
+      .dashboard-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .dashboard-head h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .dashboard-head p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .dashboard-empty {
+        padding: 30px 12px;
+        border: 1px dashed #ccd2df;
+        border-radius: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
       .template-tools input {
         flex: 1;
         min-width: 150px;
@@ -762,9 +1636,25 @@
         .grid2 {
           grid-template-columns: 1fr;
         }
+        .layout > section:first-child {
+          order: 2;
+        }
+        .layout > section:last-child {
+          order: 1;
+        }
         .resume {
           padding: 25px 22px;
-          min-width: 560px;
+          width: 100%;
+          min-width: 0;
+          min-height: 540px !important;
+          height: auto !important;
+        }
+        .paper-wrap {
+          min-height: 0;
+          padding: 10px;
+          overflow: hidden;
+          border: 1px solid #e1e6f0;
+          box-shadow: 0 4px 18px #1b27500a;
         }
         .resume[data-style="8"] .banner {
           padding: 22px;
@@ -774,6 +1664,25 @@
         }
         .templates {
           grid-template-columns: repeat(3, 1fr);
+        }
+        .editor-dock {
+          padding-right: 8px;
+          padding-left: 8px;
+        }
+        .dock-panel {
+          max-height: 58vh;
+          padding: 10px;
+        }
+        .dock-nav {
+          gap: 2px;
+          padding: 6px 4px;
+        }
+        .dock-tab {
+          padding: 7px 2px;
+          font-size: 10px;
+        }
+        .dock-tab .dock-icon {
+          font-size: 16px;
         }
       }
       @media print {
@@ -789,6 +1698,9 @@
         .edit-help,
         .template-tools,
         .templates,
+        .design-panel,
+        .editor-dock,
+        .modal-backdrop,
         .footer-note {
           display: none !important;
         }
@@ -849,12 +1761,193 @@
     </style>
   </head>
   <body>
+    <section class="home-screen" id="homeScreen" aria-label="Resume Studio home">
+      <header class="home-header">
+        <button class="home-brand" type="button" onclick="openHomeScreen()">
+          Resume<span>Studio</span>
+        </button>
+        <nav class="home-nav" aria-label="Main navigation">
+          <button type="button" aria-current="page" onclick="openHomeScreen()">
+            Home
+          </button>
+          <button type="button" onclick="openHomeProjects()">My resumes</button>
+          <button type="button" onclick="openHomeTemplates()">Templates</button>
+        </nav>
+        <div class="home-header-actions">
+          <span class="home-private-note">Private to this device</span>
+          <button class="primary" type="button" onclick="startNewResume()">
+            Create resume
+          </button>
+        </div>
+      </header>
+      <main class="home-main">
+        <section class="home-hero">
+          <div>
+            <div class="home-eyebrow">Your offline resume studio</div>
+            <h1>Make your next move look professional.</h1>
+            <p>
+              Start with a polished layout, add your experience, and make the
+              design yours. Your work stays in this browser.
+            </p>
+            <label class="home-search" for="homeSearch">
+              <span class="home-search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="homeSearch"
+                type="search"
+                placeholder="Search resume styles or saved projects"
+                oninput="filterHomeContent()"
+              />
+            </label>
+            <div class="home-actions">
+              <button class="primary" type="button" onclick="startNewResume()">
+                Start a resume
+              </button>
+              <button class="ghost" type="button" onclick="openHomeTemplates()">
+                Browse templates
+              </button>
+            </div>
+            <div class="home-privacy">
+              Your details and files are stored locally on this device.
+            </div>
+          </div>
+          <div class="home-hero-art" aria-hidden="true">
+            <div class="home-hero-glow"></div>
+            <div class="home-hero-paper">
+              <div class="home-paper-avatar">R</div>
+              <div class="home-paper-line strong"></div>
+              <div class="home-paper-line accent"></div>
+              <div class="home-paper-section"></div>
+              <div class="home-paper-line"></div>
+              <div class="home-paper-line"></div>
+              <div class="home-paper-section"></div>
+              <div class="home-paper-line"></div>
+              <div class="home-paper-line" style="width: 78%"></div>
+              <div class="home-paper-section"></div>
+              <div class="home-paper-line"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-section">
+          <div class="home-section-head">
+            <div>
+              <h2>Choose your resume direction</h2>
+              <p>Start from a format that fits your experience and role.</p>
+            </div>
+          </div>
+          <div class="home-category-grid">
+            <button class="home-category-card" type="button" data-home-search="ats friendly clean scan ready" onclick="openResumeTemplate(12)">
+              <span class="home-category-icon" aria-hidden="true">A</span>
+              <span><strong>ATS-friendly</strong><br /><small>Clean and scan-ready</small></span>
+            </button>
+            <button class="home-category-card" type="button" data-home-search="modern fresh layouts" onclick="openResumeTemplate(2)">
+              <span class="home-category-icon" aria-hidden="true">M</span>
+              <span><strong>Modern</strong><br /><small>Fresh, confident layouts</small></span>
+            </button>
+            <button class="home-category-card" type="button" data-home-search="creative color details" onclick="openResumeTemplate(13)">
+              <span class="home-category-icon" aria-hidden="true">C</span>
+              <span><strong>Creative</strong><br /><small>Color with restraint</small></span>
+            </button>
+            <button class="home-category-card" type="button" data-home-search="executive classic formal" onclick="openResumeTemplate(1)">
+              <span class="home-category-icon" aria-hidden="true">E</span>
+              <span><strong>Executive</strong><br /><small>Classic and polished</small></span>
+            </button>
+            <button class="home-category-card" type="button" data-home-search="developer skills projects" onclick="openResumeTemplate(20)">
+              <span class="home-category-icon" aria-hidden="true">&lt;/&gt;</span>
+              <span><strong>Developer</strong><br /><small>Skills and projects first</small></span>
+            </button>
+            <button class="home-category-card" type="button" data-home-search="fresher student graduate education" onclick="openResumeTemplate(6)">
+              <span class="home-category-icon" aria-hidden="true">F</span>
+              <span><strong>Fresher</strong><br /><small>Education-first structure</small></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="home-section">
+          <div class="home-section-head">
+            <div>
+              <h2>Recommended templates</h2>
+              <p>Choose a starting point; every detail remains editable.</p>
+            </div>
+            <button class="home-section-link" type="button" onclick="openHomeTemplates()">
+              View all designs
+            </button>
+          </div>
+          <div class="home-template-grid">
+            <button class="home-template-card" type="button" data-home-search="executive classic formal" onclick="openResumeTemplate(1)">
+              <div class="home-template-paper" style="--template-accent: #5146e5">
+                <div class="home-template-rail"></div>
+                <div class="home-template-body">
+                  <div class="home-template-line"></div><div class="home-template-line short"></div>
+                  <div class="home-template-line"></div><div class="home-template-line"></div>
+                  <div class="home-template-line short"></div><div class="home-template-line"></div>
+                </div>
+              </div>
+              <div class="home-template-meta"><span><strong>Executive</strong><small>Design 01 · classic</small></span><span class="home-use-link">Use template</span></div>
+            </button>
+            <button class="home-template-card" type="button" data-home-search="modern clean" onclick="openResumeTemplate(2)">
+              <div class="home-template-paper" style="--template-accent: #168d8a">
+                <div class="home-template-rail"></div>
+                <div class="home-template-body">
+                  <div class="home-template-line"></div><div class="home-template-line short"></div>
+                  <div class="home-template-line"></div><div class="home-template-line"></div>
+                  <div class="home-template-line short"></div><div class="home-template-line"></div>
+                </div>
+              </div>
+              <div class="home-template-meta"><span><strong>Modern</strong><small>Design 02 · photo-ready</small></span><span class="home-use-link">Use template</span></div>
+            </button>
+            <button class="home-template-card" type="button" data-home-search="professional ats friendly" onclick="openResumeTemplate(12)">
+              <div class="home-template-paper" style="--template-accent: #315f91">
+                <div class="home-template-rail"></div>
+                <div class="home-template-body">
+                  <div class="home-template-line"></div><div class="home-template-line short"></div>
+                  <div class="home-template-line"></div><div class="home-template-line"></div>
+                  <div class="home-template-line short"></div><div class="home-template-line"></div>
+                </div>
+              </div>
+              <div class="home-template-meta"><span><strong>Professional</strong><small>Design 12 · versatile</small></span><span class="home-use-link">Use template</span></div>
+            </button>
+            <button class="home-template-card" type="button" data-home-search="timeline developer projects" onclick="openResumeTemplate(20)">
+              <div class="home-template-paper" style="--template-accent: #a25b42">
+                <div class="home-template-rail"></div>
+                <div class="home-template-body">
+                  <div class="home-template-line"></div><div class="home-template-line short"></div>
+                  <div class="home-template-line"></div><div class="home-template-line"></div>
+                  <div class="home-template-line short"></div><div class="home-template-line"></div>
+                </div>
+              </div>
+              <div class="home-template-meta"><span><strong>Timeline</strong><small>Design 20 · experience-led</small></span><span class="home-use-link">Use template</span></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="home-section">
+          <div class="home-section-head">
+            <div>
+              <h2>Recent resumes</h2>
+              <p>Your saved projects, available on this device.</p>
+            </div>
+            <button class="home-section-link" type="button" onclick="openHomeProjects()">
+              All projects
+            </button>
+          </div>
+          <div class="home-project-list" id="homeRecent" aria-live="polite"></div>
+        </section>
+        <p class="home-empty" id="homeNoResults" hidden>
+          No matching resume projects or templates. Try a different search.
+        </p>
+      </main>
+    </section>
+    <div id="editorScreen" hidden>
     <header class="top">
       <div class="logo">Resume<span>Studio</span></div>
       <div class="top-actions">
+        <button class="ghost" type="button" onclick="openHomeScreen()">Home</button>
         <button class="ghost" onclick="resetForm()">Reset</button
-        ><button class="primary" onclick="window.print()">
-          Download PDF ↗
+        ><button class="soft" type="button" onclick="openDashboard()">
+          My designs
+        </button><button class="primary" type="button" onclick="saveProject()">
+          Save project
         </button>
       </div>
     </header>
@@ -875,7 +1968,7 @@
         <section class="panel">
           <h2>Build your resume</h2>
           <p class="sub">
-            Fill in what you know. You can leave optional sections blank.
+            Personalize this example profile with your details.
           </p>
           <div class="section" style="border: 0; padding: 0; margin: 0">
             <h3>Personal information</h3>
@@ -884,14 +1977,13 @@
                 id="photoPreview"
                 class="avatar"
                 alt="Profile photo"
-                src=""
-                style="display: none"
+                src="imranPhoto.jpeg"
               />
-              <div id="photoPlaceholder" class="avatar">＋</div>
+              <div id="photoPlaceholder" class="avatar" style="display: none">＋</div>
               <div>
                 <b style="font-size: 13px">Profile photo (optional)</b>
                 <div class="hint" id="photoSourceNote">
-                  JPG or PNG · Stored in this browser only
+                  Imran's demo photo · upload your own photo to replace it
                 </div>
                 <input
                   type="file"
@@ -936,7 +2028,7 @@
                 />
               </div>
               <div class="field">
-                <label>LOCATION</label
+                <label>ADDRESS / LOCATION</label
                 ><input
                   id="location"
                   placeholder="City, Country"
@@ -950,6 +2042,14 @@
                   placeholder="linkedin.com/in/you"
                   oninput="render()"
                 />
+              </div>
+              <div class="field">
+                <label>MORE LINKS (UP TO 4 TOTAL)</label>
+                <button class="add" type="button" onclick="addProfileLink()">
+                  ＋ Add another link
+                </button>
+                <div id="extraLinksFields"></div>
+                <div class="hint">Add GitHub, portfolio, LinkedIn, or other professional links.</div>
               </div>
               <div class="field">
                 <label>DATE OF BIRTH (OPTIONAL)</label
@@ -1042,6 +2142,14 @@
               ></textarea>
             </div>
             <div class="field">
+              <label>ACHIEVEMENTS</label
+              ><textarea
+                id="achievements"
+                placeholder="Describe a measurable result, recognition, or milestone..."
+                oninput="render()"
+              ></textarea>
+            </div>
+            <div class="field">
               <label>LANGUAGES</label
               ><input
                 id="languages"
@@ -1057,8 +2165,14 @@
         </section>
         <section>
           <div class="preview-head">
-            <h2>Live resume preview</h2>
+            <h2>Live resume preview <span class="sample-badge">LIVE</span></h2>
             <div class="preview-actions">
+              <button class="ghost" id="undoEditor" type="button" disabled onclick="undoEditor()">
+                Undo
+              </button>
+              <button class="ghost" id="redoEditor" type="button" disabled onclick="redoEditor()">
+                Redo
+              </button>
               <button
                 class="ghost"
                 id="editToggle"
@@ -1067,10 +2181,13 @@
               >
                 Edit preview
               </button>
+              <button class="soft" type="button" onclick="shareResume()">
+                Share PNG
+              </button>
               <button class="soft" onclick="window.print()">↓ Save PDF</button>
             </div>
           </div>
-          <div class="panel editor-tools">
+          <div class="panel editor-tools" id="editorTools">
             <label
               >Paper size
               <select id="paperSize" onchange="updatePreviewSettings()">
@@ -1114,15 +2231,6 @@
               </select>
             </label>
             <label
-              >Font
-              <select id="resumeFont" onchange="updatePreviewSettings()">
-                <option value="Arial, sans-serif">Arial</option>
-                <option value="Georgia, serif">Georgia</option>
-                <option value="Verdana, sans-serif">Verdana</option>
-                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
-              </select>
-            </label>
-            <label
               >Text size
               <select id="resumeTextSize" onchange="updatePreviewSettings()">
                 <option value="0.9">Compact</option>
@@ -1130,7 +2238,7 @@
                 <option value="1.1">Large</option>
               </select>
             </label>
-            <button class="ghost" type="button" onclick="clearPreviewEdits()">
+            <button class="ghost" id="resetPreviewEdits" type="button" onclick="clearPreviewEdits()">
               Reset preview edits
             </button>
             <div
@@ -1184,6 +2292,86 @@
               </button>
               <button
                 class="ghost"
+                id="lineUnderline"
+                type="button"
+                aria-pressed="false"
+                onclick="toggleSelectedTextStyle('underline')"
+              >
+                Underline
+              </button>
+              <label
+                >Text color
+                <input
+                  id="lineColor"
+                  type="color"
+                  value="#172033"
+                  onchange="applySelectedTextStyle('color', this.value)"
+                />
+              </label>
+              <label
+                >Alignment
+                <select
+                  id="lineAlign"
+                  onchange="applySelectedTextStyle('textAlign', this.value)"
+                >
+                  <option value="">Design default</option>
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                  <option value="justify">Justify</option>
+                </select>
+              </label>
+              <label
+                >Line spacing
+                <select
+                  id="lineSpacing"
+                  onchange="applySelectedTextStyle('lineHeight', this.value)"
+                >
+                  <option value="">Design default</option>
+                  <option value="1">Compact</option>
+                  <option value="1.2">Tight</option>
+                  <option value="1.5">Comfortable</option>
+                  <option value="1.8">Relaxed</option>
+                  <option value="2">Double</option>
+                </select>
+              </label>
+              <label
+                >Letter spacing
+                <select
+                  id="lineLetterSpacing"
+                  onchange="applySelectedTextStyle('letterSpacing', this.value)"
+                >
+                  <option value="">Design default</option>
+                  <option value="0">Normal</option>
+                  <option value="0.03em">Wide</option>
+                  <option value="0.08em">Wider</option>
+                  <option value="0.15em">Maximum</option>
+                </select>
+              </label>
+              <label
+                >Text opacity
+                <input
+                  id="lineOpacity"
+                  type="range"
+                  min="25"
+                  max="100"
+                  step="5"
+                  value="100"
+                  oninput="applySelectedTextStyle('opacity', this.value)"
+                />
+              </label>
+              <button
+                class="ghost"
+                id="lineBullet"
+                type="button"
+                aria-pressed="false"
+                disabled
+                onclick="toggleSelectedTextStyle('bullet')"
+              >
+                Bullet
+              </button>
+              <button
+                class="ghost"
                 id="removeSelectedLine"
                 type="button"
                 disabled
@@ -1191,6 +2379,22 @@
               >
                 Remove line
               </button>
+              <button class="soft" type="button" onclick="addTextLayer()">
+                ＋ Add text
+              </button>
+              <button class="soft" type="button" onclick="addShapeLayer('line')">
+                ＋ Divider
+              </button>
+              <button class="soft" type="button" onclick="addShapeLayer('box')">
+                ＋ Box
+              </button>
+              <button class="soft" type="button" onclick="addShapeLayer('circle')">
+                ＋ Circle
+              </button>
+            </div>
+            <div class="line-tools">
+              <h3 class="dock-heading">Layers</h3>
+              <div id="layerList" class="layer-list"></div>
             </div>
             <div
               class="editor-tools photo-tools"
@@ -1266,7 +2470,7 @@
               </button>
             </div>
           </div>
-          <p class="hint edit-help">
+          <p class="hint edit-help" id="editHelp">
             Choose “Edit preview”, then click a line to change its font or size,
             or remove it. Select a line and use “Remove line / entry”; photo
             crop and size controls also apply to the PDF. “Reset preview edits”
@@ -1278,16 +2482,69 @@
               margin: 0;
             }
           </style>
-          <div class="panel" style="margin-bottom: 12px">
+          <div class="panel design-panel" style="margin-bottom: 12px">
+            <div id="designStudio">
+              <div class="rowhead">
+                <div>
+                  <b style="font-size: 15px">Customize your design</b>
+                  <p class="design-intro">
+                    Choose a layout, colors, heading treatment, and font. Changes update your resume preview and PDF.
+                  </p>
+                </div>
+                <button class="ghost" type="button" onclick="resetCustomDesign()">
+                  Reset design
+                </button>
+              </div>
+              <div class="design-controls">
+                <div class="field">
+                  <label for="designLayout">TEMPLATE LAYOUT</label>
+                  <select id="designLayout" onchange="choose(Number(this.value))"></select>
+                </div>
+                <div class="field">
+                  <label for="accentColor">ACCENT COLOR</label>
+                  <input id="accentColor" type="color" value="#344b70" oninput="updateCustomDesign()" />
+                </div>
+                <div class="field">
+                  <label for="paperColor">PAGE BACKGROUND</label>
+                  <input id="paperColor" type="color" value="#ffffff" oninput="updateCustomDesign()" />
+                </div>
+                <div class="field">
+                  <label for="headingStyle">SECTION HEADING STYLE</label>
+                  <select id="headingStyle" onchange="updateCustomDesign()">
+                    <option value="underline">Classic underline</option>
+                    <option value="bar">Color band</option>
+                    <option value="rail">Accent rail</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="contactIcons">CONTACT ICONS</label>
+                  <label class="design-toggle-option">
+                    <input id="contactIcons" type="checkbox" onchange="updateCustomDesign()" />
+                    Show icons
+                  </label>
+                </div>
+                <div class="field">
+                  <label for="resumeFont">FONT FAMILY</label>
+                  <select id="resumeFont" onchange="updatePreviewSettings()">
+                    <option value="Arial, sans-serif">Arial</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="Verdana, sans-serif">Verdana</option>
+                    <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel design-panel" style="margin-bottom: 12px">
             <div class="rowhead">
               <div>
                 <b style="font-size: 13px">Choose your design</b>
                 <div class="hint">
-                  10 unique layouts · 5 photo and 5 no-photo
+                  20 professional layouts · 10 photo and 10 no-photo
                 </div>
               </div>
               <div class="rowhead">
-                <span class="hint" id="countLabel">Design 01 / 10</span>
+                <span class="hint" id="countLabel">Design 01 / 20</span>
                 <button
                   class="soft"
                   id="openGallery"
@@ -1324,10 +2581,80 @@
         </section>
       </div>
     </main>
+    <aside class="editor-dock" id="editorDock" aria-label="Resume design tools">
+      <div class="dock-inner">
+        <div class="dock-panel" id="dockPanel" hidden>
+          <div class="dock-content" data-dock-content="templates" hidden></div>
+          <div class="dock-content" data-dock-content="style" hidden></div>
+          <div class="dock-content" data-dock-content="font" hidden></div>
+          <div class="dock-content" data-dock-content="page" hidden></div>
+          <div class="dock-content" data-dock-content="text" hidden></div>
+          <div class="dock-content" data-dock-content="media" hidden></div>
+          <div class="dock-content" data-dock-content="export" hidden></div>
+        </div>
+        <nav class="dock-nav" aria-label="Design toolbar">
+          <button class="dock-tab" type="button" data-dock-tab="templates" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">▤</span><span>Templates</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="style" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">◉</span><span>Style</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="font" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">Aa</span><span>Font</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="page" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">▣</span><span>Page</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="text" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">✎</span><span>Text</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="media" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">▧</span><span>Media</span>
+          </button>
+          <button class="dock-tab" type="button" data-dock-tab="export" aria-selected="false" aria-controls="dockPanel">
+            <span class="dock-icon" aria-hidden="true">↓</span><span>Export</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div class="modal-backdrop" id="dashboardModal" hidden>
+      <section
+        class="dashboard-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dashboardTitle"
+      >
+        <div class="dashboard-head">
+          <div>
+            <h2 id="dashboardTitle">My resume projects</h2>
+            <p>Your saved designs stay in this browser on this device.</p>
+          </div>
+          <button class="ghost" type="button" onclick="closeDashboard()">
+            Close
+          </button>
+        </div>
+        <div class="rowhead" style="margin-bottom: 12px">
+          <span class="hint" id="projectCount"></span>
+          <button class="primary" type="button" onclick="createNewProject()">
+            ＋ New resume
+          </button>
+        </div>
+        <div id="projectList" class="project-list"></div>
+      </section>
+    </div>
+    <script src="html2canvas.min.js"></script>
     <script>
       const $ = (id) => document.getElementById(id);
-      let photoData = "",
+      const demoPhotoPath = "imranPhoto.jpeg";
+      const projectsStorageKey = "resume-studio-projects-v1";
+      const openedFromTemplateDemo = new URLSearchParams(window.location.search).has("demo");
+      let photoData = demoPhotoPath,
         selected = 1,
+        extraLinks = [],
+        customLayers = [],
+        mediaAssets = [],
+        activeProjectId = "",
+        activeProjectName = "",
         entries = { experience: [], education: [], projects: [] },
         previewEditing = false,
         previewTextEdits = {},
@@ -1336,6 +2663,11 @@
         deletedPreviewSections = new Set(),
         selectedPreviewKey = null,
         galleryTemplate = null;
+      let editorHistory = [],
+        editorHistoryIndex = -1,
+        editorHistoryTimer = 0,
+        restoringEditorHistory = false;
+      const customDesign = { accent: "", paper: "", heading: "underline", contactIcons: false };
       const defaultPhotoSettings = {
         size: 86,
         zoom: 100,
@@ -1369,10 +2701,40 @@
           $("photoPlaceholder").style.display = "none";
           $("photoSourceNote").textContent =
             "Your photo stays in this browser only · choose another file to replace";
+          addMediaAsset(f.name, "image", photoData);
           syncPhotoControls();
           render();
         };
         r.readAsDataURL(f);
+      }
+      function addProfileLink() {
+        if (extraLinks.length >= 3) {
+          alert("You can add up to 4 professional links in total.");
+          return;
+        }
+        extraLinks.push("");
+        drawExtraLinkFields();
+        render();
+      }
+      function removeProfileLink(index) {
+        extraLinks.splice(index, 1);
+        drawExtraLinkFields();
+        render();
+      }
+      function drawExtraLinkFields() {
+        const host = $("extraLinksFields");
+        host.innerHTML = "";
+        extraLinks.forEach((value, index) => {
+          const field = document.createElement("div");
+          field.className = "repeat";
+          field.innerHTML = `<div class="rowhead"><label for="extraLink${index}">LINK ${index + 2}</label><button class="remove" type="button">Remove</button></div><input id="extraLink${index}" type="url" placeholder="github.com/you or https://..." value="${esc(value)}">`;
+          field.querySelector(".remove").onclick = () => removeProfileLink(index);
+          field.querySelector("input").oninput = (event) => {
+            extraLinks[index] = event.target.value;
+            render();
+          };
+          host.appendChild(field);
+        });
       }
       function addEntry(type) {
         const id = Date.now() + Math.random();
@@ -1421,33 +2783,83 @@
             })[c],
         );
       }
-      function createDemoAvatarDataUri(name, accent) {
-        const initials =
-          String(name)
-            .match(/[A-Za-z0-9]/g)
-            ?.slice(0, 2)
-            .join("") || "CV";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${accent}"/><circle cx="50" cy="38" r="20" fill="#ffffff" fill-opacity=".92"/><path d="M12 100c3-26 17-39 38-39s35 13 38 39" fill="#ffffff" fill-opacity=".92"/><text x="50" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="${accent}">${initials}</text></svg>`;
-        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-      }
       function section(title, body) {
         return body
           ? `<section class="r-section"><h2>${title}</h2>${body}</section>`
           : "";
       }
+      function safeExternalUrl(value) {
+        const candidate = value.trim();
+        if (!candidate) return "";
+        try {
+          const url = new URL(
+            /^[a-z][a-z\d+.-]*:\/\//i.test(candidate)
+              ? candidate
+              : `https://${candidate}`,
+          );
+          return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+        } catch {
+          return "";
+        }
+      }
+      function renderCustomLayers() {
+        return customLayers
+          .filter((layer) => layer.visible !== false)
+          .map((layer) => {
+            if (layer.type === "text") {
+              return `<section class="r-section" data-custom-layer-id="${esc(layer.id)}"><h2>Additional note</h2><p data-custom-layer-id="${esc(layer.id)}">${esc(layer.text)}</p></section>`;
+            }
+            if (layer.type === "image") {
+              return `<div class="r-image-layer" data-custom-layer-id="${esc(layer.id)}"><img src="${esc(layer.data)}" alt="${esc(layer.name || "Added image")}"></div>`;
+            }
+            return `<div class="r-shape-layer" data-custom-layer-id="${esc(layer.id)}" data-shape="${esc(layer.shape)}" aria-label="${esc(layer.shape)} shape"></div>`;
+          })
+          .join("");
+      }
       function render() {
         const activeStyle = galleryTemplate ? galleryTemplate.layout : selected;
         const name = val("name") || "Your Name",
           role = val("role") || "Your Professional Title";
-        let contacts = [
-          val("email"),
-          val("phone"),
-          val("location"),
-          val("link"),
-        ]
+        const contactLines = [];
+        const email = val("email");
+        const phone = val("phone");
+        const location = val("location");
+        const contactIcon = (symbol) =>
+          customDesign.contactIcons
+            ? `<span class="contact-icon" aria-hidden="true">${symbol}</span>`
+            : "";
+        if (email) {
+          contactLines.push(
+            `<div class="contact-line">${contactIcon("✉")}<strong>Email</strong><a href="mailto:${esc(email)}">${esc(email)}</a></div>`,
+          );
+        }
+        if (phone) {
+          const phoneHref = phone.replace(/[^\d+*#,;]/g, "");
+          const phoneContent = phoneHref
+            ? `<a href="tel:${esc(phoneHref)}">${esc(phone)}</a>`
+            : `<span>${esc(phone)}</span>`;
+          contactLines.push(
+            `<div class="contact-line">${contactIcon("☎")}<strong>Phone</strong>${phoneContent}</div>`,
+          );
+        }
+        if (location) {
+          contactLines.push(
+            `<div class="contact-line">${contactIcon("⌖")}<strong>Address</strong><span>${esc(location)}</span></div>`,
+          );
+        }
+        [val("link"), ...extraLinks]
+          .map((link) => link.trim())
           .filter(Boolean)
-          .map(esc)
-          .join(" · ");
+          .forEach((link, index) => {
+            const href = safeExternalUrl(link);
+            const label = index === 0 ? "Link" : `Link ${index + 1}`;
+            const value = href
+              ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(link)}</a>`
+              : `<span>${esc(link)}</span>`;
+            contactLines.push(
+              `<div class="contact-line">${contactIcon("↗")}<strong>${label}</strong>${value}</div>`,
+            );
+          });
         const exp = entries.experience
           .map((x) =>
             x.title || x.place || x.detail
@@ -1480,8 +2892,13 @@
           .filter(Boolean)
           .map((s) => `<li>${esc(s)}</li>`)
           .join("");
+        const achievements = val("achievements")
+          .split("\n")
+          .filter(Boolean)
+          .map((s) => `<li>${esc(s)}</li>`)
+          .join("");
         const photo =
-          photoData && selected % 2 === 0
+          photoData && (galleryTemplate ? selected % 2 === 0 : selected % 2 === 0)
             ? `<span class="r-photo-frame" data-shape="${photoSettings.shape}" style="width:${photoSettings.size}px;height:${photoSettings.size}px;--photo-zoom:${photoSettings.zoom / 100};--photo-x:${photoSettings.x}%;--photo-y:${photoSettings.y}%"><img class="r-photo" src="${photoData}" alt="Profile photo"></span>`
             : "";
         const personalDetails = [
@@ -1498,17 +2915,19 @@
           .filter(([, value]) => value)
           .map(([label, value]) => `${label}: ${esc(value)}`)
           .join(" · ");
-        const content = `<div class="${activeStyle === 8 ? "banner" : ""}">${photo}<h1>${esc(name)}</h1><div class="role">${esc(role)}</div><div class="contact">${contacts || "Email · Phone · Location · LinkedIn"}</div></div>${activeStyle === 8 ? '<div class="inner">' : ""}
+        const content = `<div class="${activeStyle === 8 ? "banner" : ""}">${photo}<h1>${esc(name)}</h1><div class="role">${esc(role)}</div>${contactLines.length ? `<div class="contact">${contactLines.join("")}</div>` : ""}</div>${activeStyle === 8 ? '<div class="inner">' : ""}
 ${section("Profile", `<p>${esc(val("summary") || "Add a concise professional summary to introduce your experience, strengths and career goals.")}</p>`)}
 ${section("Experience", exp)}${section("Education", edu)}${section("Selected Projects", pro)}${section("Core Skills", skills ? `<div class="skills">${skills}</div>` : "")}
-${section("Certifications", certs ? `<ul>${certs}</ul>` : "")}${section("Languages", val("languages") ? `<p>${esc(val("languages"))}</p>` : "")}${section("Personal details", personalDetails ? `<p>${personalDetails}</p>` : "")}
-${activeStyle === 8 ? "</div>" : ""}`;
+${section("Certifications", certs ? `<ul>${certs}</ul>` : "")}${section("Achievements", achievements ? `<ul>${achievements}</ul>` : "")}${section("Languages", val("languages") ? `<p>${esc(val("languages"))}</p>` : "")}${section("Personal details", personalDetails ? `<p>${personalDetails}</p>` : "")}
+${renderCustomLayers()}${activeStyle === 8 ? "</div>" : ""}`;
         $("resumeContent").innerHTML = content;
         const resumeSections =
           $("resumeContent").querySelectorAll(".r-section");
         resumeSections.forEach((section) => {
           const heading = section.querySelector("h2")?.textContent.trim() || "";
-          section.dataset.editSectionKey = `section:${heading}`;
+          section.dataset.editSectionKey = section.dataset.customLayerId
+            ? `layer:${section.dataset.customLayerId}`
+            : `section:${heading}`;
           section.hidden = deletedPreviewSections.has(
             section.dataset.editSectionKey,
           );
@@ -1518,7 +2937,7 @@ ${activeStyle === 8 ? "</div>" : ""}`;
           });
         });
         const editableNodes = $("resumeContent").querySelectorAll(
-          "h1, .role, .contact, .r-section h2, .r-section p, .entry-top span, .entry-meta, .entry p, .skills span, .r-section li",
+          "h1, .role, .r-section h2, .r-section p, .entry-top span, .entry-meta, .entry p, .skills span, .r-section li",
         );
         editableNodes.forEach((node, index) => {
           node.dataset.editable = "true";
@@ -1533,10 +2952,25 @@ ${activeStyle === 8 ? "</div>" : ""}`;
           node.style.fontSize = textStyle.fontSize || "";
           node.style.fontWeight = textStyle.fontWeight || "";
           node.style.fontStyle = textStyle.fontStyle || "";
+          node.style.textDecoration = textStyle.textDecoration || "";
+          node.style.color = textStyle.color || "";
+          node.style.textAlign = textStyle.textAlign || "";
+          node.style.lineHeight = textStyle.lineHeight || "";
+          node.style.letterSpacing = textStyle.letterSpacing || "";
+          node.style.opacity = textStyle.opacity || "";
+          node.dataset.bullet = String(Boolean(textStyle.bullet));
+          node.style.display = textStyle.bullet ? "list-item" : "";
+          node.style.listStyleType = textStyle.bullet ? "disc" : "";
+          node.style.marginInlineStart = textStyle.bullet ? "1.2em" : "";
           node.contentEditable = String(previewEditing);
           node.spellcheck = previewEditing;
           node.oninput = () => {
-            previewTextEdits[key] = node.textContent;
+            const layer = customLayers.find(
+              (item) => item.id === node.dataset.customLayerId,
+            );
+            if (layer) layer.text = node.textContent;
+            else previewTextEdits[key] = node.textContent;
+            scheduleEditorHistory();
           };
           node.onclick = () => {
             if (previewEditing) selectPreviewLine(node);
@@ -1552,24 +2986,300 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         r.dataset.variant = String(galleryTemplate?.variant || 1);
         const pal = galleryTemplate
           ? palettes[galleryTemplate.paletteIndex % palettes.length]
-          : palettes[selected - 1];
-        r.style.setProperty("--accent", pal[0]);
+          : palettes[(selected - 1) % palettes.length];
+        const accent = customDesign.accent || pal[0];
+        r.style.setProperty("--accent", accent);
         r.style.setProperty("--accent2", pal[1]);
+        r.style.setProperty("--paper-bg", customDesign.paper || "#ffffff");
+        r.dataset.customBackground = String(Boolean(customDesign.paper));
+        r.dataset.headingStyle = customDesign.heading;
+        syncDesignControls(activeStyle, accent);
         r.classList.toggle("is-editing", previewEditing);
         syncSelectedTextControls();
         $("countLabel").textContent = galleryTemplate
           ? `Demo ${String(galleryTemplate.id).padStart(3, "0")} / 120`
-          : `Design ${String(selected).padStart(2, "0")} / 10`;
+          : `Design ${String(selected).padStart(2, "0")} / 20`;
         document
           .querySelectorAll(".tpl")
           .forEach((b) =>
             b.classList.toggle("active", Number(b.dataset.n) === selected),
           );
+        drawLayerList();
+        drawMediaLibrary();
+        scheduleEditorHistory();
       }
       function choose(n) {
         selected = n;
         galleryTemplate = null;
         render();
+      }
+      function syncDesignControls(activeStyle, accent) {
+        $("designLayout").value = String(activeStyle);
+        $("accentColor").value = customDesign.accent || accent;
+        $("paperColor").value = customDesign.paper || "#ffffff";
+        $("headingStyle").value = customDesign.heading;
+        $("contactIcons").checked = Boolean(customDesign.contactIcons);
+      }
+      function updateCustomDesign() {
+        customDesign.accent = $("accentColor").value;
+        customDesign.paper = $("paperColor").value;
+        customDesign.heading = $("headingStyle").value;
+        customDesign.contactIcons = $("contactIcons").checked;
+        render();
+      }
+      function resetCustomDesign() {
+        customDesign.accent = "";
+        customDesign.paper = "";
+        customDesign.heading = "underline";
+        customDesign.contactIcons = false;
+        $("headingStyle").value = "underline";
+        $("resumeFont").value = "Arial, sans-serif";
+        $("resumeTextSize").value = "1";
+        render();
+        updatePreviewSettings();
+      }
+      function addTextLayer() {
+        const text = prompt("Text for the new resume layer:", "Add a highlight");
+        if (text === null || !text.trim()) return;
+        customLayers.push({
+          id: `layer-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type: "text",
+          text: text.trim(),
+          visible: true,
+        });
+        render();
+      }
+      function addShapeLayer(shape) {
+        if (!["line", "box", "circle"].includes(shape)) return;
+        customLayers.push({
+          id: `layer-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type: "shape",
+          shape,
+          visible: true,
+        });
+        render();
+      }
+      function addImageLayer(assetId) {
+        const asset = mediaAssets.find((item) => item.id === assetId);
+        if (!asset || asset.type !== "image") return;
+        customLayers.push({
+          id: `layer-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type: "image",
+          name: asset.name,
+          data: asset.data,
+          visible: true,
+        });
+        render();
+      }
+      function updateLayer(layerId, action, value) {
+        const index = customLayers.findIndex((layer) => layer.id === layerId);
+        if (index < 0) return;
+        if (action === "visibility") {
+          customLayers[index].visible = customLayers[index].visible === false;
+        } else if (action === "remove") {
+          customLayers.splice(index, 1);
+        } else if (action === "shape" && ["line", "box", "circle"].includes(value)) {
+          customLayers[index].shape = value;
+        } else if (action === "up" && index > 0) {
+          [customLayers[index - 1], customLayers[index]] = [
+            customLayers[index],
+            customLayers[index - 1],
+          ];
+        } else if (action === "down" && index < customLayers.length - 1) {
+          [customLayers[index + 1], customLayers[index]] = [
+            customLayers[index],
+            customLayers[index + 1],
+          ];
+        }
+        render();
+      }
+      function drawLayerList() {
+        const host = $("layerList");
+        if (!host) return;
+        if (!customLayers.length) {
+          host.innerHTML = '<p class="hint">No added layers yet. Add text, a divider, a shape, or an image.</p>';
+          return;
+        }
+        host.innerHTML = customLayers
+          .map((layer, index) => {
+            const typeLabel =
+              layer.type === "text"
+                ? "Text layer"
+                : layer.type === "image"
+                  ? "Image layer"
+                  : `${layer.shape} shape`;
+            const title =
+              layer.type === "text"
+                ? layer.text
+                : layer.type === "image"
+                  ? layer.name
+                  : typeLabel;
+            const shapePicker =
+              layer.type === "shape"
+                ? `<select aria-label="Shape type" data-shape-for="${esc(layer.id)}"><option value="line" ${layer.shape === "line" ? "selected" : ""}>Divider</option><option value="box" ${layer.shape === "box" ? "selected" : ""}>Box</option><option value="circle" ${layer.shape === "circle" ? "selected" : ""}>Circle</option></select>`
+                : "";
+            const textEditor =
+              layer.type === "text"
+                ? `<textarea aria-label="Edit text layer" data-text-for="${esc(layer.id)}">${esc(layer.text)}</textarea>`
+                : "";
+            return `<div class="layer-card"><div><strong>${esc(title)}</strong><small>${esc(typeLabel)} · ${index + 1}</small>${shapePicker}${textEditor}</div><div class="layer-actions"><button type="button" data-layer-action="up" data-layer-id="${esc(layer.id)}" aria-label="Move layer up">↑</button><button type="button" data-layer-action="down" data-layer-id="${esc(layer.id)}" aria-label="Move layer down">↓</button><button type="button" data-layer-action="visibility" data-layer-id="${esc(layer.id)}">${layer.visible === false ? "Show" : "Hide"}</button><button class="remove" type="button" data-layer-action="remove" data-layer-id="${esc(layer.id)}">Delete</button></div></div>`;
+          })
+          .join("");
+        host.querySelectorAll("[data-layer-action]").forEach((button) => {
+          button.onclick = () =>
+            updateLayer(button.dataset.layerId, button.dataset.layerAction);
+        });
+        host.querySelectorAll("[data-shape-for]").forEach((select) => {
+          select.onchange = () =>
+            updateLayer(select.dataset.shapeFor, "shape", select.value);
+        });
+        host.querySelectorAll("[data-text-for]").forEach((textarea) => {
+          textarea.onchange = () => {
+            const layer = customLayers.find(
+              (item) => item.id === textarea.dataset.textFor,
+            );
+            if (layer) {
+              layer.text = textarea.value;
+              render();
+            }
+          };
+        });
+      }
+      function addMediaAsset(name, type, data) {
+        if (mediaAssets.some((asset) => asset.name === name && asset.data === data)) {
+          drawMediaLibrary();
+          return;
+        }
+        mediaAssets.push({
+          id: `asset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name,
+          type,
+          data,
+        });
+        drawMediaLibrary();
+      }
+      async function loadUploadedFont(asset) {
+        const fontName = asset.name
+          .replace(/\.[^.]+$/, "")
+          .replace(/[^a-zA-Z0-9 _-]/g, "")
+          .trim();
+        if (!fontName) {
+          alert("That font file needs a usable file name.");
+          return;
+        }
+        try {
+          const font = new FontFace(fontName, `url(${asset.data})`);
+          await font.load();
+          document.fonts.add(font);
+          const select = $("resumeFont");
+          const value = `"${fontName}", sans-serif`;
+          if (!Array.from(select.options).some((option) => option.value === value)) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = `${fontName} · Uploaded`;
+            select.appendChild(option);
+          }
+          select.value = value;
+          updatePreviewSettings();
+        } catch (error) {
+          console.error("Could not load the uploaded font.", error);
+          alert("The font file could not be loaded. Try a valid TTF, OTF, WOFF, or WOFF2 file.");
+        }
+      }
+      function handleMediaUpload(event) {
+        const files = Array.from(event.target.files || []);
+        files.forEach((file) => {
+          const extension = file.name.split(".").pop().toLowerCase();
+          const isFont = ["ttf", "otf", "woff", "woff2"].includes(extension);
+          const type = file.type.startsWith("image/")
+            ? "image"
+            : file.type.startsWith("video/")
+              ? "video"
+              : isFont
+                ? "font"
+                : "";
+          if (!type) {
+            alert(`${file.name}: choose an image, video, or TTF/OTF/WOFF font.`);
+            return;
+          }
+          if (file.size > 600000) {
+            alert(`${file.name}: keep each local media file under 600 KB so projects fit browser storage.`);
+            return;
+          }
+          if (mediaAssets.length >= 8) {
+            alert("The local media library supports up to 8 files per project.");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const asset = {
+              id: `asset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              name: file.name,
+              type,
+              data: reader.result,
+            };
+            mediaAssets.push(asset);
+            if (type === "font") await loadUploadedFont(asset);
+            drawMediaLibrary();
+            render();
+          };
+          reader.onerror = () => {
+            console.error(`Could not read local media file: ${file.name}`);
+            alert(`${file.name} could not be read.`);
+          };
+          reader.readAsDataURL(file);
+        });
+        event.target.value = "";
+      }
+      function removeMediaAsset(assetId) {
+        const asset = mediaAssets.find((item) => item.id === assetId);
+        if (!asset) return;
+        mediaAssets = mediaAssets.filter((item) => item.id !== assetId);
+        if (asset.type === "font") {
+          const fontName = asset.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[^a-zA-Z0-9 _-]/g, "")
+            .trim();
+          const value = `"${fontName}", sans-serif`;
+          const option = Array.from($("resumeFont").options).find(
+            (item) => item.value === value,
+          );
+          if (option) option.remove();
+          if ($("resumeFont").value === value) {
+            $("resumeFont").value = "Arial, sans-serif";
+            updatePreviewSettings();
+          }
+        }
+        drawMediaLibrary();
+      }
+      function drawMediaLibrary() {
+        const host = $("mediaLibraryList");
+        if (!host) return;
+        if (!mediaAssets.length) {
+          host.innerHTML = '<p class="hint">Your uploaded images, videos, and fonts will appear here.</p>';
+          return;
+        }
+        host.innerHTML = mediaAssets
+          .map((asset) => {
+            const preview =
+              asset.type === "image"
+                ? `<img src="${esc(asset.data)}" alt="">`
+                : asset.type === "video"
+                  ? `<video src="${esc(asset.data)}" controls muted preload="metadata"></video>`
+                  : '<span aria-hidden="true">Aa</span>';
+            const addButton =
+              asset.type === "image"
+                ? `<button type="button" data-add-image="${esc(asset.id)}">Add to resume</button>`
+                : "";
+            return `<div class="media-card">${preview}<div><strong>${esc(asset.name)}</strong><small>${esc(asset.type)} · stored in this project</small></div><div class="media-actions">${addButton}<button type="button" data-remove-asset="${esc(asset.id)}">Remove</button></div></div>`;
+          })
+          .join("");
+        host.querySelectorAll("[data-add-image]").forEach((button) => {
+          button.onclick = () => addImageLayer(button.dataset.addImage);
+        });
+        host.querySelectorAll("[data-remove-asset]").forEach((button) => {
+          button.onclick = () => removeMediaAsset(button.dataset.removeAsset);
+        });
       }
       function togglePreviewEdit() {
         previewEditing = !previewEditing;
@@ -1610,10 +3320,21 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         $("selectedLineLabel").textContent = node
           ? `Selected: ${node.textContent.trim().slice(0, 36) || "empty line"}`
           : "Select a resume line to edit it";
-        $("lineFont").disabled = !node;
-        $("lineFontSize").disabled = !node;
-        $("lineBold").disabled = !node;
-        $("lineItalic").disabled = !node;
+        [
+          "lineFont",
+          "lineFontSize",
+          "lineBold",
+          "lineItalic",
+          "lineUnderline",
+          "lineColor",
+          "lineAlign",
+          "lineSpacing",
+          "lineLetterSpacing",
+          "lineOpacity",
+        ].forEach((id) => {
+          $(id).disabled = !node;
+        });
+        $("lineBullet").disabled = !node || !node.matches("p");
         $("removeSelectedLine").disabled = !node;
         $("removeSelectedLine").textContent = node
           ? node.matches(".r-section h2")
@@ -1625,27 +3346,63 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         if (!node) {
           $("lineBold").setAttribute("aria-pressed", "false");
           $("lineItalic").setAttribute("aria-pressed", "false");
+          $("lineUnderline").setAttribute("aria-pressed", "false");
+          $("lineBullet").setAttribute("aria-pressed", "false");
+          $("lineOpacity").value = "100";
           return;
         }
+        const computed = getComputedStyle(node);
         $("lineFont").value = node.style.fontFamily || "";
         $("lineFontSize").value = String(
-          Math.round(Number.parseFloat(getComputedStyle(node).fontSize)),
+          Math.round(Number.parseFloat(computed.fontSize)),
         );
         $("lineBold").setAttribute(
           "aria-pressed",
-          String(Number.parseInt(getComputedStyle(node).fontWeight, 10) >= 600),
+          String(Number.parseInt(computed.fontWeight, 10) >= 600),
         );
         $("lineItalic").setAttribute(
           "aria-pressed",
-          String(getComputedStyle(node).fontStyle === "italic"),
+          String(computed.fontStyle === "italic"),
+        );
+        $("lineUnderline").setAttribute(
+          "aria-pressed",
+          String(computed.textDecorationLine.includes("underline")),
+        );
+        $("lineBullet").setAttribute(
+          "aria-pressed",
+          String(node.dataset.bullet === "true"),
+        );
+        $("lineColor").value = colorToHex(computed.color);
+        $("lineAlign").value = node.style.textAlign || "";
+        $("lineSpacing").value = node.style.lineHeight || "";
+        $("lineLetterSpacing").value = node.style.letterSpacing || "";
+        $("lineOpacity").value = String(
+          Math.round(Number(computed.opacity) * 100),
         );
       }
+      function colorToHex(color) {
+        const channels = color.match(/\d+/g);
+        if (!channels || channels.length < 3) return "#172033";
+        return `#${channels
+          .slice(0, 3)
+          .map((channel) => Number(channel).toString(16).padStart(2, "0"))
+          .join("")}`;
+      }
       function saveSelectedTextStyle(node) {
-        previewTextStyles[node.dataset.editKey] = {
+        const key = node.dataset.editKey;
+        previewTextStyles[key] = {
+          ...previewTextStyles[key],
           fontFamily: node.style.fontFamily,
           fontSize: node.style.fontSize,
           fontWeight: node.style.fontWeight,
           fontStyle: node.style.fontStyle,
+          textDecoration: node.style.textDecoration,
+          color: node.style.color,
+          textAlign: node.style.textAlign,
+          lineHeight: node.style.lineHeight,
+          letterSpacing: node.style.letterSpacing,
+          opacity: node.style.opacity,
+          bullet: node.dataset.bullet === "true",
         };
       }
       function applySelectedTextStyle(property, value) {
@@ -1661,9 +3418,38 @@ ${activeStyle === 8 ? "</div>" : ""}`;
           node.style.fontSize = `${size}px`;
         } else if (property === "fontFamily") {
           node.style.fontFamily = value;
+        } else if (property === "color" && /^#[0-9a-f]{6}$/i.test(value)) {
+          node.style.color = value;
+        } else if (
+          property === "textAlign" &&
+          ["", "left", "center", "right", "justify"].includes(value)
+        ) {
+          node.style.textAlign = value;
+        } else if (
+          property === "lineHeight" &&
+          ["", "1", "1.2", "1.5", "1.8", "2"].includes(value)
+        ) {
+          node.style.lineHeight = value;
+        } else if (
+          property === "letterSpacing" &&
+          ["", "0", "0.03em", "0.08em", "0.15em"].includes(value)
+        ) {
+          node.style.letterSpacing = value;
+        } else if (property === "opacity") {
+          const opacity = Number(value);
+          if (!Number.isFinite(opacity) || opacity < 25 || opacity > 100) return;
+          node.style.opacity = String(opacity / 100);
+        } else if (property === "bullet") {
+          node.dataset.bullet = String(Boolean(value));
+          node.style.display = value ? "list-item" : "";
+          node.style.listStyleType = value ? "disc" : "";
+          node.style.marginInlineStart = value ? "1.2em" : "";
+        } else {
+          return;
         }
         saveSelectedTextStyle(node);
         syncSelectedTextControls();
+        scheduleEditorHistory();
       }
       function toggleSelectedTextStyle(property) {
         const node = getSelectedPreviewLine();
@@ -1675,9 +3461,21 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         } else if (property === "italic") {
           node.style.fontStyle =
             getComputedStyle(node).fontStyle === "italic" ? "normal" : "italic";
+        } else if (property === "underline") {
+          node.style.textDecoration =
+            getComputedStyle(node).textDecorationLine.includes("underline")
+              ? "none"
+              : "underline";
+        } else if (property === "bullet" && node.matches("p")) {
+          applySelectedTextStyle(
+            "bullet",
+            node.dataset.bullet !== "true",
+          );
+          return;
         }
         saveSelectedTextStyle(node);
         syncSelectedTextControls();
+        scheduleEditorHistory();
       }
       function removeSelectedPreviewContent() {
         const node = getSelectedPreviewLine();
@@ -1699,6 +3497,7 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         }
         selectedPreviewKey = null;
         syncSelectedTextControls();
+        scheduleEditorHistory();
       }
       function hideEmptyPreviewSection(section) {
         const hasContent = Array.from(
@@ -1807,6 +3606,93 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         $("paper-wrap").dataset.zoom = $("previewZoom").value;
         $("printPageRule").textContent =
           `@page { size: ${width}mm ${height}mm; margin: 0; }`;
+        scheduleEditorHistory();
+      }
+      async function renderResumeCanvas() {
+        if (typeof html2canvas !== "function") {
+          throw new Error("The image export component did not load. Reload the page and try again.");
+        }
+        return html2canvas($("resume"), {
+            scale: 2,
+            backgroundColor: "#ffffff",
+            logging: false,
+            onclone: (clonedDocument) => {
+              const clonedResume = clonedDocument.getElementById("resume");
+              if (!clonedResume) throw new Error("The resume preview could not be prepared.");
+              clonedResume.classList.remove("is-editing");
+              clonedResume.querySelectorAll("[contenteditable]").forEach((node) => {
+                node.removeAttribute("contenteditable");
+                node.classList.remove("selected-line");
+              });
+            },
+          });
+      }
+      function resumeFileName(extension) {
+        const safeName = (val("name") || "resume")
+          .replace(/[^a-z0-9_-]+/gi, "-")
+          .replace(/^-|-$/g, "")
+          .toLowerCase();
+        return `${safeName || "resume"}.${extension}`;
+      }
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+      async function exportResumeImage(format) {
+        if (!["png", "jpg"].includes(format)) return;
+        try {
+          const canvas = await renderResumeCanvas();
+          const mime = format === "jpg" ? "image/jpeg" : "image/png";
+          const output = canvas.toDataURL(mime, 0.94);
+          if (!output.startsWith(`data:${mime}`)) {
+            throw new Error("The browser could not encode the resume image.");
+          }
+          const link = document.createElement("a");
+          link.href = output;
+          link.download = resumeFileName(format);
+          link.click();
+        } catch (error) {
+          console.error("Could not export the resume image.", error);
+          alert(`Image export failed: ${error.message}`);
+        }
+      }
+      async function shareResume() {
+        try {
+          const canvas = await renderResumeCanvas();
+          const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(
+              (result) =>
+                result
+                  ? resolve(result)
+                  : reject(new Error("The browser could not create the resume image.")),
+              "image/png",
+            );
+          });
+          const file = new File([blob], resumeFileName("png"), {
+            type: "image/png",
+          });
+          if (
+            typeof navigator.share === "function" &&
+            typeof navigator.canShare === "function" &&
+            navigator.canShare({ files: [file] })
+          ) {
+            await navigator.share({
+              files: [file],
+              title: `${val("name") || "Resume"} resume`,
+            });
+            return;
+          }
+          downloadBlob(blob, file.name);
+          alert("Direct sharing is not available in this browser. The PNG was downloaded so you can share it manually.");
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          console.error("Could not share the resume image.", error);
+          alert(`Resume sharing failed: ${error.message}`);
+        }
       }
       function buildTemplates() {
         const host = $("templates");
@@ -1822,19 +3708,194 @@ ${activeStyle === 8 ? "</div>" : ""}`;
           "Banner",
           "Accent",
           "Signature",
+          "Bold Header",
+          "Professional",
+          "Studio",
+          "Balanced",
+          "Corporate",
+          "Elegant",
+          "Accent Rail",
+          "Dotted",
+          "Soft Corner",
+          "Timeline",
         ];
-        for (let i = 1; i <= 10; i++) {
+        const layoutSelect = $("designLayout");
+        layoutSelect.innerHTML = "";
+        for (let i = 1; i <= 20; i++) {
+          const option = document.createElement("option");
+          option.value = String(i);
+          option.textContent = `Design ${String(i).padStart(2, "0")} · ${layouts[i - 1]}`;
+          layoutSelect.appendChild(option);
+        }
+        for (let i = 1; i <= 20; i++) {
           const b = document.createElement("button");
           b.className = "tpl";
           b.dataset.n = i;
           b.dataset.photo = i % 2 === 0 ? "photo" : "no";
           const layout = i;
           b.dataset.layout = layouts[layout - 1].toLowerCase();
-          const p = palettes[i - 1];
+          const p = palettes[(i - 1) % palettes.length];
           b.innerHTML = `<div class="mini" data-layout="${layout}" style="--c:${p[0]}"><div style="width:25%;background:${p[0]};border-radius:2px"></div><div style="flex:1;padding:3px"><i></i><i style="width:65%;margin-top:5px"></i><i style="width:85%;margin-top:8px"></i><i style="width:75%;margin-top:4px"></i></div></div><b>Design ${String(i).padStart(2, "0")} · ${layouts[layout - 1]}</b><small>Palette ${String(i).padStart(2, "0")} · ${i % 2 === 0 ? "Photo ready" : "No photo"}</small>`;
           b.onclick = () => choose(i);
           host.appendChild(b);
         }
+      }
+      function loadStarterExample() {
+        const sample = {
+          name: "Imran Ahmad",
+          role: "Salesforce Developer",
+          email: "imran.ahmad@example.com",
+          phone: "+91 98765 43210",
+          location: "New Delhi, India",
+          link: "linkedin.com/in/imran-ahmad",
+          summary:
+            "Salesforce developer focused on building clear, dependable CRM experiences through thoughtful automation, maintainable code, and user-centered problem solving.",
+          skills:
+            "Salesforce, Apex, Lightning Web Components, SOQL, Flows, JavaScript, REST APIs",
+          certs: "Salesforce Platform Developer I",
+          achievements: "",
+          languages: "English, Hindi",
+        };
+        Object.entries(sample).forEach(([id, value]) => {
+          $(id).value = value;
+        });
+        extraLinks = ["github.com/imran-ahmad", "portfolio.example/imran"];
+        entries = {
+          experience: [
+            {
+              id: "sample-exp-1",
+              title: "Salesforce Developer",
+              place: "Northstar Digital",
+              date: "2022 – Present",
+              detail:
+                "Build CRM features, automate routine workflows, and partner with teams to improve the customer service experience.",
+            },
+            {
+              id: "sample-exp-2",
+              title: "Junior Salesforce Developer",
+              place: "BluePeak Systems",
+              date: "2020 – 2022",
+              detail:
+                "Supported Salesforce configuration, Apex development, data quality improvements, and release testing.",
+            },
+          ],
+          education: [
+            {
+              id: "sample-edu-1",
+              title: "Bachelor of Computer Applications",
+              place: "City University",
+              date: "2017 – 2020",
+              detail: "Coursework in software development and information systems.",
+            },
+          ],
+          projects: [
+            {
+              id: "sample-project-1",
+              title: "Service Cloud Workflow",
+              place: "Portfolio project",
+              date: "2024",
+              detail:
+                "Designed an example case-management flow with clear status tracking and automated follow-up steps.",
+            },
+          ],
+        };
+        selected = 2;
+        drawExtraLinkFields();
+        ["experience", "education", "projects"].forEach(drawEntryFields);
+      }
+      function initializeEditorDock() {
+        const contentFor = (tab) =>
+          document.querySelector(`[data-dock-content="${tab}"]`);
+        const createGroup = (tab, title) => {
+          const group = document.createElement("section");
+          group.className = "panel editor-tools";
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          group.appendChild(heading);
+          contentFor(tab).appendChild(group);
+          return group;
+        };
+        const moveLabel = (id, target) => {
+          const label = $(id).closest("label");
+          if (label) target.appendChild(label);
+        };
+
+        const pageGroup = createGroup("page", "Page & preview");
+        ["paperSize", "paperWidth", "paperHeight", "previewZoom"].forEach(
+          (id) => moveLabel(id, pageGroup),
+        );
+        const fontGroup = createGroup("font", "Typography");
+        const fontField = $("resumeFont").closest(".field");
+        if (fontField) fontGroup.appendChild(fontField);
+        moveLabel("resumeTextSize", fontGroup);
+
+        const tools = $("editorTools");
+        const textGroup = createGroup("text", "Text editing");
+        textGroup.appendChild($("resetPreviewEdits"));
+        textGroup.appendChild(tools.querySelector(".line-tools"));
+        textGroup.appendChild($("layerList").parentElement);
+        textGroup.appendChild($("editHelp"));
+
+        const mediaGroup = createGroup("media", "Photo & media library");
+        mediaGroup.appendChild(tools.querySelector(".photo-tools"));
+        const upload = document.createElement("div");
+        upload.className = "media-upload";
+        upload.innerHTML =
+          '<strong>Upload to this project</strong><div class="hint">Images, videos, and TTF / OTF / WOFF fonts · up to 600 KB each</div><input id="mediaUpload" type="file" accept="image/*,video/*,.ttf,.otf,.woff,.woff2" multiple>';
+        upload.querySelector("input").onchange = handleMediaUpload;
+        mediaGroup.appendChild(upload);
+        const mediaList = document.createElement("div");
+        mediaList.id = "mediaLibraryList";
+        mediaList.className = "media-list";
+        mediaGroup.appendChild(mediaList);
+        tools.remove();
+
+        const panels = document.querySelectorAll(".design-panel");
+        contentFor("style").appendChild(panels[0]);
+        contentFor("templates").appendChild(panels[1]);
+        const exportGroup = createGroup("export", "Export your resume");
+        const exportOptions = document.createElement("div");
+        exportOptions.className = "export-options";
+        exportOptions.innerHTML =
+          '<button class="primary" type="button" onclick="exportResumeImage(\'png\')">Download PNG</button><button class="soft" type="button" onclick="exportResumeImage(\'jpg\')">Download JPG</button><button class="ghost" type="button" onclick="window.print()">Save as PDF</button>';
+        exportGroup.appendChild(exportOptions);
+        const exportHint = document.createElement("p");
+        exportHint.className = "hint";
+        exportHint.textContent =
+          "PNG and JPG download the full resume as a high-resolution image. PDF opens the browser print dialog.";
+        exportGroup.appendChild(exportHint);
+
+        document.querySelectorAll("[data-dock-tab]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const isCurrent = button.getAttribute("aria-selected") === "true";
+            const selectedTab = isCurrent ? "" : button.dataset.dockTab;
+            $("dockPanel").hidden = !selectedTab;
+            document.querySelectorAll("[data-dock-content]").forEach((panel) => {
+              panel.hidden = panel.dataset.dockContent !== selectedTab;
+            });
+            document.querySelectorAll("[data-dock-tab]").forEach((tab) => {
+              tab.setAttribute(
+                "aria-selected",
+                String(tab.dataset.dockTab === selectedTab),
+              );
+            });
+          });
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            $("dockPanel").hidden = true;
+            document.querySelectorAll("[data-dock-content]").forEach((panel) => {
+              panel.hidden = true;
+            });
+            document.querySelectorAll("[data-dock-tab]").forEach((tab) => {
+              tab.setAttribute("aria-selected", "false");
+            });
+            closeDashboard();
+          }
+        });
+        $("dashboardModal").addEventListener("click", (event) => {
+          if (event.target === $("dashboardModal")) closeDashboard();
+        });
       }
       function filterTemplates() {
         const q = $("templateSearch").value.toLowerCase(),
@@ -1850,32 +3911,447 @@ ${activeStyle === 8 ? "</div>" : ""}`;
               : "none";
         });
       }
-      function resetForm() {
-        if (!confirm("Clear all entered details and start again?")) return;
+      function showEditor() {
+        $("homeScreen").hidden = true;
+        $("editorScreen").hidden = false;
+        window.scrollTo(0, 0);
+      }
+      function openHomeScreen() {
+        closeDashboard();
+        $("homeSearch").value = "";
+        $("editorScreen").hidden = true;
+        $("homeScreen").hidden = false;
+        window.scrollTo(0, 0);
+        drawHomeScreen();
+      }
+      function openHomeProjects() {
+        showEditor();
+        openDashboard();
+      }
+      function openTemplateDock() {
+        $("dockPanel").hidden = false;
+        document.querySelectorAll("[data-dock-content]").forEach((panel) => {
+          panel.hidden = panel.dataset.dockContent !== "templates";
+        });
+        document.querySelectorAll("[data-dock-tab]").forEach((tab) => {
+          tab.setAttribute(
+            "aria-selected",
+            String(tab.dataset.dockTab === "templates"),
+          );
+        });
+      }
+      function openHomeTemplates() {
+        showEditor();
+        openTemplateDock();
+      }
+      function openResumeTemplate(layout) {
+        showEditor();
+        choose(layout);
+        openTemplateDock();
+      }
+      function startNewResume() {
+        createNewProject(true);
+      }
+      function openHomeProject(projectId) {
+        const project = readSavedProjects().find((item) => item.id === projectId);
+        if (!project) {
+          alert("That saved project could not be found.");
+          drawHomeScreen();
+          return;
+        }
+        showEditor();
+        loadProject(project);
+      }
+      function drawHomeScreen() {
+        const host = $("homeRecent");
+        const projects = readSavedProjects()
+          .sort((a, b) => {
+            const aTime = Date.parse(a.updatedAt) || 0;
+            const bTime = Date.parse(b.updatedAt) || 0;
+            return bTime - aTime;
+          })
+          .slice(0, 3);
+        if (!projects.length) {
+          host.innerHTML =
+            '<div class="home-empty">Your saved resumes will show up here. Create a resume and save it to this device.</div>';
+        } else {
+          host.innerHTML = projects
+            .map((project) => {
+              const role = project.form?.role || "Resume design";
+              const updated = Number.isFinite(Date.parse(project.updatedAt))
+                ? new Date(project.updatedAt).toLocaleDateString()
+                : "Saved on this device";
+              return `<article class="home-project-card" data-home-search="${esc(`${project.name || "Untitled resume"} ${role}`)}"><span class="home-project-mark" aria-hidden="true">R</span><span class="home-project-detail"><strong>${esc(project.name || "Untitled resume")}</strong><small>${esc(role)} · ${esc(updated)}</small></span><button type="button" data-open-project="${esc(project.id)}">Open</button></article>`;
+            })
+            .join("");
+          host.querySelectorAll("[data-open-project]").forEach((button) => {
+            button.addEventListener("click", () =>
+              openHomeProject(button.dataset.openProject),
+            );
+          });
+        }
+        filterHomeContent();
+      }
+      function filterHomeContent() {
+        const query = $("homeSearch").value.trim().toLowerCase();
+        let visibleCount = 0;
+        document.querySelectorAll("#homeScreen [data-home-search]").forEach((card) => {
+          const visible = !query || card.dataset.homeSearch.toLowerCase().includes(query);
+          card.style.display = visible ? "" : "none";
+          if (visible) visibleCount++;
+        });
+        $("homeNoResults").hidden = !query || visibleCount > 0;
+      }
+      function readSavedProjects() {
+        try {
+          const projects = JSON.parse(
+            localStorage.getItem(projectsStorageKey) || "[]",
+          );
+          if (!Array.isArray(projects)) {
+            throw new Error("Saved project data is not a list.");
+          }
+          return projects;
+        } catch (error) {
+          console.error("Could not read local resume projects.", error);
+          alert("Saved projects could not be read from this browser.");
+          return [];
+        }
+      }
+      function writeSavedProjects(projects) {
+        try {
+          const serialized = JSON.stringify(projects);
+          if (serialized.length > 2000000) {
+            alert("These projects exceed the local browser storage limit. Remove large media files and try again.");
+            return false;
+          }
+          localStorage.setItem(projectsStorageKey, serialized);
+          return true;
+        } catch (error) {
+          console.error("Could not save resume projects locally.", error);
+          alert("The browser could not save this project. Remove large media files or free browser storage, then try again.");
+          return false;
+        }
+      }
+      function getCurrentProjectData() {
+        const form = {};
+        [
+          "name",
+          "role",
+          "email",
+          "phone",
+          "location",
+          "link",
+          "dob",
+          "fatherName",
+          "nationality",
+          "maritalStatus",
+          "summary",
+          "skills",
+          "certs",
+          "achievements",
+          "languages",
+          "paperSize",
+          "paperWidth",
+          "paperHeight",
+          "previewZoom",
+          "resumeFont",
+          "resumeTextSize",
+        ].forEach((id) => {
+          form[id] = $(id).value;
+        });
+        return {
+          id: activeProjectId || `project-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: activeProjectName,
+          updatedAt: new Date().toISOString(),
+          form,
+          entries: JSON.parse(JSON.stringify(entries)),
+          extraLinks: [...extraLinks],
+          photoData,
+          photoSettings: { ...photoSettings },
+          selected,
+          galleryTemplate: galleryTemplate
+            ? { ...galleryTemplate }
+            : null,
+          customDesign: { ...customDesign },
+          customLayers: JSON.parse(JSON.stringify(customLayers)),
+          mediaAssets: JSON.parse(JSON.stringify(mediaAssets)),
+          previewTextEdits: { ...previewTextEdits },
+          previewTextStyles: JSON.parse(JSON.stringify(previewTextStyles)),
+          deletedPreviewKeys: [...deletedPreviewKeys],
+          deletedPreviewSections: [...deletedPreviewSections],
+        };
+      }
+      function getEditorHistorySnapshot() {
+        const state = getCurrentProjectData();
+        state.id = activeProjectId;
+        state.name = activeProjectName;
+        delete state.updatedAt;
+        state.selectedPreviewKey = selectedPreviewKey;
+        return JSON.stringify(state);
+      }
+      function updateHistoryButtons() {
+        $("undoEditor").disabled = editorHistoryIndex <= 0;
+        $("redoEditor").disabled =
+          editorHistoryIndex < 0 || editorHistoryIndex >= editorHistory.length - 1;
+      }
+      function resetEditorHistory() {
+        clearTimeout(editorHistoryTimer);
+        editorHistory = [getEditorHistorySnapshot()];
+        editorHistoryIndex = 0;
+        updateHistoryButtons();
+      }
+      function recordEditorHistory() {
+        clearTimeout(editorHistoryTimer);
+        if (restoringEditorHistory || editorHistoryIndex < 0) return;
+        const snapshot = getEditorHistorySnapshot();
+        if (editorHistory[editorHistoryIndex] === snapshot) return;
+        editorHistory = editorHistory.slice(0, editorHistoryIndex + 1);
+        editorHistory.push(snapshot);
+        if (editorHistory.length > 20) editorHistory.shift();
+        editorHistoryIndex = editorHistory.length - 1;
+        updateHistoryButtons();
+      }
+      function scheduleEditorHistory() {
+        if (restoringEditorHistory || editorHistoryIndex < 0) return;
+        clearTimeout(editorHistoryTimer);
+        editorHistoryTimer = window.setTimeout(recordEditorHistory, 450);
+      }
+      async function restoreEditorHistory(index) {
+        if (index < 0 || index >= editorHistory.length) return;
+        const state = JSON.parse(editorHistory[index]);
+        restoringEditorHistory = true;
+        try {
+          await loadProject(state);
+          selectedPreviewKey = state.selectedPreviewKey || null;
+          render();
+          editorHistoryIndex = index;
+          updateHistoryButtons();
+        } catch (error) {
+          console.error("Could not restore the resume edit.", error);
+          alert("That edit could not be restored. Your current resume is unchanged.");
+        } finally {
+          restoringEditorHistory = false;
+        }
+      }
+      async function undoEditor() {
+        recordEditorHistory();
+        if (editorHistoryIndex > 0) {
+          await restoreEditorHistory(editorHistoryIndex - 1);
+        }
+      }
+      async function redoEditor() {
+        recordEditorHistory();
+        if (editorHistoryIndex < editorHistory.length - 1) {
+          await restoreEditorHistory(editorHistoryIndex + 1);
+        }
+      }
+      function saveProject() {
+        const defaultName =
+          activeProjectName || `${val("name") || "My"} resume`;
+        const name = prompt("Name this resume project:", defaultName);
+        if (name === null) return;
+        if (!name.trim()) {
+          alert("Enter a project name before saving.");
+          return;
+        }
+        const projects = readSavedProjects();
+        const project = getCurrentProjectData();
+        project.name = name.trim();
+        project.updatedAt = new Date().toISOString();
+        const index = projects.findIndex((item) => item.id === project.id);
+        if (index >= 0) projects[index] = project;
+        else projects.unshift(project);
+        if (!writeSavedProjects(projects)) return;
+        activeProjectId = project.id;
+        activeProjectName = project.name;
+        drawDashboard();
+        alert(`“${project.name}” is saved on this device.`);
+      }
+      function openDashboard() {
+        drawDashboard();
+        $("dashboardModal").hidden = false;
+      }
+      function closeDashboard() {
+        $("dashboardModal").hidden = true;
+      }
+      function drawDashboard() {
+        const host = $("projectList");
+        const projects = readSavedProjects();
+        $("projectCount").textContent =
+          `${projects.length} saved ${projects.length === 1 ? "project" : "projects"}`;
+        if (!projects.length) {
+          host.innerHTML =
+            '<div class="dashboard-empty">No saved resumes yet. Choose “Save project” to keep a design on this device.</div>';
+          return;
+        }
+        host.innerHTML = projects
+          .map((project) => {
+            const date = Number.isFinite(Date.parse(project.updatedAt))
+              ? new Date(project.updatedAt).toLocaleDateString()
+              : "Saved locally";
+            const role = project.form?.role || "Resume design";
+            return `<article class="project-card"><div><strong>${esc(project.name || "Untitled resume")}</strong><small>${esc(role)} · Updated ${esc(date)}${project.id === activeProjectId ? " · Open" : ""}</small></div><div class="project-actions"><button class="primary" type="button" data-project-action="open" data-project-id="${esc(project.id)}">Open</button><button type="button" data-project-action="rename" data-project-id="${esc(project.id)}">Rename</button><button type="button" data-project-action="duplicate" data-project-id="${esc(project.id)}">Copy</button><button class="remove" type="button" data-project-action="delete" data-project-id="${esc(project.id)}">Delete</button></div></article>`;
+          })
+          .join("");
+        host.querySelectorAll("[data-project-action]").forEach((button) => {
+          button.onclick = () =>
+            runProjectAction(button.dataset.projectAction, button.dataset.projectId);
+        });
+      }
+      function runProjectAction(action, projectId) {
+        const projects = readSavedProjects();
+        const project = projects.find((item) => item.id === projectId);
+        if (!project) {
+          alert("That saved project could not be found.");
+          drawDashboard();
+          return;
+        }
+        if (action === "open") {
+          loadProject(project);
+          return;
+        }
+        if (action === "rename") {
+          const name = prompt("Rename this project:", project.name);
+          if (name === null || !name.trim()) return;
+          project.name = name.trim();
+          project.updatedAt = new Date().toISOString();
+        } else if (action === "duplicate") {
+          const copy = JSON.parse(JSON.stringify(project));
+          copy.id = `project-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+          copy.name = `${project.name} copy`;
+          copy.updatedAt = new Date().toISOString();
+          projects.unshift(copy);
+        } else if (action === "delete") {
+          if (!confirm(`Delete “${project.name}” from this device?`)) return;
+          const remaining = projects.filter((item) => item.id !== projectId);
+          if (activeProjectId === projectId) {
+            activeProjectId = "";
+            activeProjectName = "";
+          }
+          writeSavedProjects(remaining);
+          drawDashboard();
+          return;
+        }
+        if (writeSavedProjects(projects)) drawDashboard();
+      }
+      async function loadProject(project) {
+        if (!project.form || !project.entries) {
+          alert("This saved project is incomplete and cannot be opened.");
+          return;
+        }
+        const fields = Object.keys(project.form);
+        $("achievements").value =
+          typeof project.form.achievements === "string"
+            ? project.form.achievements
+            : "";
+        fields.forEach((id) => {
+          if ($(id) && typeof project.form[id] === "string") {
+            $(id).value = project.form[id];
+          }
+        });
+        entries = project.entries;
+        extraLinks = Array.isArray(project.extraLinks)
+          ? project.extraLinks.filter((link) => typeof link === "string").slice(0, 3)
+          : [];
+        photoData = typeof project.photoData === "string" ? project.photoData : "";
+        photoSettings = { ...defaultPhotoSettings, ...project.photoSettings };
+        selected =
+          Number.isInteger(project.selected) && project.selected >= 1 && project.selected <= 20
+            ? project.selected
+            : 1;
+        galleryTemplate = project.galleryTemplate || null;
+        Object.assign(customDesign, {
+          accent: "",
+          paper: "",
+          heading: "underline",
+          ...project.customDesign,
+        });
+        customLayers = Array.isArray(project.customLayers)
+          ? project.customLayers
+          : [];
+        mediaAssets = Array.isArray(project.mediaAssets)
+          ? project.mediaAssets
+          : [];
+        previewTextEdits = project.previewTextEdits || {};
+        previewTextStyles = project.previewTextStyles || {};
+        deletedPreviewKeys = new Set(project.deletedPreviewKeys || []);
+        deletedPreviewSections = new Set(project.deletedPreviewSections || []);
+        activeProjectId = project.id;
+        activeProjectName = project.name;
+        $("photo").value = "";
+        $("photoPreview").src = photoData || "";
+        $("photoPreview").style.display = photoData ? "block" : "none";
+        $("photoPlaceholder").style.display = photoData ? "none" : "grid";
+        $("photoSourceNote").textContent = photoData
+          ? "Project photo · stored in this browser"
+          : "JPG or PNG · Stored in this browser only";
+        drawExtraLinkFields();
+        ["experience", "education", "projects"].forEach(drawEntryFields);
+        syncPhotoControls();
+        drawDashboard();
+        closeDashboard();
+        await Promise.all(
+          mediaAssets
+            .filter((asset) => asset.type === "font")
+            .map((asset) => loadUploadedFont(asset)),
+        );
+        if ($("resumeFont").value !== project.form.resumeFont) {
+          $("resumeFont").value = project.form.resumeFont;
+        }
+        render();
+        updatePreviewSettings();
+      }
+      function createNewProject(fromHome = false) {
+        if (!confirm("Start a new blank resume? Unsaved edits in this resume will be cleared.")) {
+          return;
+        }
+        if (fromHome) showEditor();
+        resetForm(true);
+        closeDashboard();
+      }
+      function resetForm(skipConfirmation = false) {
+        if (
+          !skipConfirmation &&
+          !confirm("Clear all entered details and start again?")
+        ) return;
         document
           .querySelectorAll(
             ".layout > .panel input:not([type=file]), .layout > .panel textarea",
           )
           .forEach((x) => (x.value = ""));
         $("photo").value = "";
-        photoData = "";
-        $("photoPreview").style.display = "none";
-        $("photoPlaceholder").style.display = "grid";
+        photoData = demoPhotoPath;
+        $("photoPreview").src = demoPhotoPath;
+        $("photoPreview").style.display = "block";
+        $("photoPlaceholder").style.display = "none";
         $("photoSourceNote").textContent =
-          "JPG or PNG · Stored in this browser only";
+          "Imran's demo photo · upload your own photo to replace it";
         photoSettings = { ...defaultPhotoSettings };
         entries = { experience: [], education: [], projects: [] };
+        extraLinks = [];
+        customLayers = [];
+        mediaAssets = [];
+        activeProjectId = "";
+        activeProjectName = "";
+        selected = 1;
+        drawExtraLinkFields();
         ["experience", "education", "projects"].forEach(drawEntryFields);
         previewTextEdits = {};
         previewTextStyles = {};
         deletedPreviewKeys.clear();
         deletedPreviewSections.clear();
         selectedPreviewKey = null;
+        customDesign.accent = "";
+        customDesign.paper = "";
+        customDesign.heading = "underline";
+        $("resumeFont").value = "Arial, sans-serif";
+        $("resumeTextSize").value = "1";
         previewEditing = false;
         galleryTemplate = null;
         $("editToggle").textContent = "Edit preview";
         syncPhotoControls();
         render();
+        updatePreviewSettings();
       }
       function loadGalleryDemoFromUrl() {
         const rawDemo = new URLSearchParams(window.location.search).get("demo");
@@ -1927,11 +4403,25 @@ ${activeStyle === 8 ? "</div>" : ""}`;
             }
             $(id).value = resumeData[id];
           });
+          $("achievements").value =
+            typeof resumeData.achievements === "string"
+              ? resumeData.achievements
+              : "";
           entries = {
             experience: resumeData.entries.experience,
             education: resumeData.entries.education,
             projects: resumeData.entries.projects,
           };
+          extraLinks = Array.isArray(resumeData.links)
+            ? resumeData.links.slice(1, 4).filter((link) => typeof link === "string")
+            : [];
+          $("link").value =
+            typeof resumeData.link === "string"
+              ? resumeData.link
+              : Array.isArray(resumeData.links)
+                ? resumeData.links[0] || ""
+                : "";
+          drawExtraLinkFields();
           ["experience", "education", "projects"].forEach(drawEntryFields);
           selected = demo.photoReady ? 2 : 1;
           galleryTemplate = {
@@ -1940,18 +4430,13 @@ ${activeStyle === 8 ? "</div>" : ""}`;
             variant: demo.variant,
             paletteIndex: demo.paletteIndex,
           };
-          photoData = demo.photoReady
-            ? createDemoAvatarDataUri(
-                resumeData.name,
-                palettes[demo.paletteIndex][0],
-              )
-            : "";
+          photoData = demo.photoReady ? demoPhotoPath : "";
           $("photo").value = "";
           $("photoPreview").src = photoData;
           $("photoPreview").style.display = photoData ? "block" : "none";
           $("photoPlaceholder").style.display = photoData ? "none" : "grid";
           $("photoSourceNote").textContent = photoData
-            ? "Demo avatar · upload your photo to replace it"
+            ? "Imran's demo photo · upload your own photo to replace it"
             : "JPG or PNG · Stored in this browser only";
           photoSettings = { ...defaultPhotoSettings };
           previewTextEdits = {};
@@ -1971,10 +4456,17 @@ ${activeStyle === 8 ? "</div>" : ""}`;
         }
       }
       buildTemplates();
+      loadStarterExample();
       loadGalleryDemoFromUrl();
+      initializeEditorDock();
       render();
       syncPhotoControls();
       updatePreviewSettings();
+      drawHomeScreen();
+      resetEditorHistory();
+      window.scrollTo(0, 0);
+      if (openedFromTemplateDemo) showEditor();
     </script>
+    </div>
   </body>
 </html>

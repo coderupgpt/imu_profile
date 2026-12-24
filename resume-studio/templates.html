@@ -970,15 +970,6 @@
               "'": "&#39;",
             })[char],
         );
-      function demoAvatar(name, accent) {
-        const initials =
-          name
-            .match(/[A-Za-z0-9]/g)
-            ?.slice(0, 2)
-            .join("") || "CV";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${accent}"/><circle cx="50" cy="38" r="20" fill="#ffffff" fill-opacity=".92"/><path d="M12 100c3-26 17-39 38-39s35 13 38 39" fill="#ffffff" fill-opacity=".92"/><text x="50" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="${accent}">${initials}</text></svg>`;
-        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-      }
       const demos = Array.from({ length: 120 }, (_, index) => {
         const layout = (index % 20) + 1;
         const variant = Math.floor(index / 20) + 1;
@@ -1032,7 +1023,7 @@
               <span class="badge">${demo.photoReady ? "PHOTO-READY" : "NO-PHOTO"}</span>
             </div>
             <div class="mock-sheet ${demo.photoReady ? "" : "mock-photo-free"}" data-layout="${demo.layout}" data-variant="${demo.variant}" style="--accent:${colors[0]};--soft:${colors[1]}">
-              <div class="mock-header">${demo.photoReady ? `<img class="mock-photo" src="${demoAvatar(demo.profile.name, colors[0])}" alt="Demo avatar">` : ""}<div><b>${esc(demo.profile.name)}</b><small>${esc(demo.profile.role)}</small></div></div>
+              <div class="mock-header">${demo.photoReady ? `<img class="mock-photo" src="imranPhoto.jpeg" alt="Demo profile photo">` : ""}<div><b>${esc(demo.profile.name)}</b><small>${esc(demo.profile.role)}</small></div></div>
               <div class="mock-contact"></div>
               <div class="mock-section"><b>Profile</b><i></i><i></i><i></i></div>
               <div class="mock-section"><b>Experience</b><i></i><i></i><i></i></div>
